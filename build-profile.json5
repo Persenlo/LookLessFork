@@ -1,0 +1,80 @@
+{
+  "app": {
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "C:\\Users\\y2663\\.ohos\\config\\default_Lookless_NqxKbnT1S0VJv560KFR8tyxNClSaf1TpcQsmaI9cd-8=.cer",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001BECBF01098E955FB292174B2A117D10529A6F570B1C5A59F887F5BB2FD31939A16BE50B91D2EBD1",
+          "profile": "C:\\Users\\y2663\\.ohos\\config\\default_Lookless_NqxKbnT1S0VJv560KFR8tyxNClSaf1TpcQsmaI9cd-8=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "C:\\Users\\y2663\\.ohos\\config\\default_Lookless_NqxKbnT1S0VJv560KFR8tyxNClSaf1TpcQsmaI9cd-8=.p12",
+          "storePassword": "0000001B3E54E33B566C76F3D27B2F25FC9C35A242555892731C35F4AFD663C52BB5B240E4B75ABED249A7"
+        }
+      }
+    ],
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "targetSdkVersion": "5.1.1(19)",
+        "compatibleSdkVersion": "5.0.5(17)",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          }
+        }
+      }
+    ],
+    "buildModeSet": [
+      {
+        "name": "debug",
+      },
+      {
+        "name": "release"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Live2d",
+      "srcPath": "./feature/Live2d",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Blurs",
+      "srcPath": "./feature/Blurs",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    }
+  ]
+}

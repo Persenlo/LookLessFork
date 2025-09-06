@@ -1,0 +1,24 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "module description"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "description"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "云宫"
+    },
+    {
+      "name": "reasonINTERNET",
+      "value": "使应用能够通过网络请求调用模型API"
+    },
+    {
+      "name": "reasonWINDOW_TOPMOST",
+      "value": "供用户将窗口置顶"
+    }
+  ]
+}

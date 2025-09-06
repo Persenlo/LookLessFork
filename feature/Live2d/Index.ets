@@ -1,0 +1,1 @@
+export { Live2D } from './src/main/ets/Live2d';

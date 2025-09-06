@@ -1,0 +1,48 @@
+{
+  "color": [
+    {
+      "name": "start_window_background",
+      "value": "#8B393939"
+    },
+    {
+      "name": "BoxColor",
+      "value": "#9F4C4C4C"
+    },
+    {
+      "name": "AdaptiveGray",
+      "value": "#CCCBCACA"
+    },
+    {
+      "name": "AdaptiveTextColor",
+      "value": "#FFFFFFFF"
+    },
+    {
+      "name": "AdaptiveWB_Color",
+      "value": "#56000000"
+    },
+    {
+      "name": "AdaptiveWB_Transparent",
+      "value": "#80000000"
+    },
+    {
+      "name": "AdaptiveBW_Transparent",
+      "value": "#2CFFFFFF"
+    },
+    {
+      "name": "Adaptive_Background",
+      "value": "#FF1C1C1C"
+    },
+    {
+      "name": "Adaptive_Pin",
+      "value": "#BE797979"
+    },
+    {
+      "name": "Adaptive_BackgroundTransparent",
+      "value": "#8D000000"
+    },
+    {
+      "name": "Adaptive_SubTitle",
+      "value": "#66FFFFFF"
+    }
+  ]
+}
