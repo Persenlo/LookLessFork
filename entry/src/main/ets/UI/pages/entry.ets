@@ -16,6 +16,8 @@ import { fileIo as fs } from "@kit.CoreFileKit"
 import { DragLayer } from '../component/DragLayer'
 import { Dot } from '../../Definition/base/Point'
 import { View } from '../component/View'
+import { Preview } from './preview'
+import { ParamInstance } from '../../Class/NodeParam'
 
 const TAG = "entry"
 
@@ -24,10 +26,11 @@ const TAG = "entry"
 struct entry {
   isHover:boolean = false
   isTouch:boolean = false
+  pinch:number = 0
 
   @Local initDone:boolean = false
-
   @Local fontSize:number = 25
+
 
   clint:SweetMusicClint|undefined
 
@@ -37,28 +40,40 @@ struct entry {
       this.initDone = true
       cLog.info(TAG,"blurs init done")
     });
-    // const sever = SweetMusicSever.init({
-    //   onPlay:(data:string)=>{ return "Success"}
-    // })
-    //
-    // this.clint = SweetMusicClint.init({})
-    // this.clint?.operate("get","ee" as command,(data)=>{
-    //   console.error(`cover data:${data}`)
-    // });
+
+    cLog.error(TAG,`tttt: ${JSON.stringify([ new ParamInstance,new ParamInstance()])}`)
+
   }
+
 
 
   build() {
     Stack(){
       //TODO 背景组件
-      Image($r("app.media.test"))
-        .size({width:"105%",height:"105%"})
-        .focusable(true)
-        .focusOnTouch(true)
+
 
       if(this.initDone){
         View()
+          .clip(true)
+          .offset({bottom:Show.preview ? 25 : 0})
+          .scale({x:Show.preview ? 0.75 : 1,y:Show.preview ? 0.75 : 1})
+          .borderRadius(Show.preview ? 25 : 0)
+          .borderWidth(Show.preview ? 3 : 0)
+          .borderColor("#32ffffff")
+          .hitTestBehavior(Show.preview ? HitTestMode.Block : HitTestMode.Transparent)
+          .onClick(()=>{
+            if (Show.preview) {
+              animateToImmediately({duration:200,curve:Personal.springCurve},()=>{
+                Show.preview = false
+              })
+            }
+          })
       }
+
+      if (Show.preview){
+        Preview()
+      }
+
 
       DragLayer()
 
@@ -67,6 +82,20 @@ struct entry {
     }
     .size({width:"100%",height:"100%"})
     .alignContent(Alignment.TopStart)
+    .gesture(
+      PinchGesture({ fingers: 2 }) // 三指捏合手势，用于缩放操作
+        .onActionUpdate((event)=>{
+          this.pinch = event.scale
+        })
+        .onActionEnd((event: GestureEvent) => {
+          if (this.pinch < 1) {
+            animateToImmediately({duration:200,curve:Personal.springCurve},()=>{
+              Show.preview = true
+            })
+          }
+          console.info('Pinch end')
+        })
+    )
   }
 }
 

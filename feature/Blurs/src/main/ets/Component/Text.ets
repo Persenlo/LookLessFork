@@ -1,4 +1,5 @@
 import { Blurs } from "../Blurs"
+import { deviceInfo } from "@kit.BasicServicesKit"
 
 
 @ComponentV2
@@ -24,9 +25,6 @@ export struct BlurText{
     paragraphs.forEach((text)=>{
       this.textSplit = this.textSplit.concat(this.toParagraph(text,this.maxWidth))
     })
-    if (this.textSplit.length > 1) {
-      this.textSplit[0] = "    "+this.textSplit[0]
-    }
     this.shapes = []
     this.Sizes = []
     this.textSplit.forEach((str)=>{
@@ -48,15 +46,12 @@ export struct BlurText{
     w += this.fontSize*2
     //const extra = Math.ceil((w-max)/this.fontSize)
     //const mutiple = Math.ceil(w/max)
-    let sumText = "  "+text
+    let sumText = text
     let chunkSize = Math.round(max/this.fontSize)
     const result: string[] = [];
     for (let i = 0; i < sumText.length; i += chunkSize) {
       const endIndex = i + chunkSize;
       let chunk = sumText.substring(i, endIndex > sumText.length ? sumText.length : endIndex);
-      if (i==0) {
-        chunk = "  "+chunk
-      }
       result.push(chunk);
     }
     return result;
@@ -91,11 +86,11 @@ export struct BlurText{
   }
 
   build() {
-    Column(){
+    Column({space:3}){
       if (this.text != '' && this.text != undefined){
         ForEach(this.shapes,(shape:PathShape,index:number)=>{
           this.Text(shape,this.Sizes[index])
-        },(item:PathShape,index:number)=>{return this.text[index]+Date.now().toString()})
+        },(item:PathShape,index:number)=>{return index.toString()+Date.now().toString()})
       }
     }
     .alignItems(this.toAlign(this.textAlign))
@@ -104,11 +99,16 @@ export struct BlurText{
   @Builder
   Text(shape:PathShape,size:Size){
     Column()
-      .size({width:size.width,height:size.height})
+      .id(this.text)
       .backgroundEffect(this.effect)
       .shadow(ShadowStyle.OUTER_DEFAULT_XS)
       .clipShape(shape)
-      .offset({top:size.height})
+      .size({width:size.width,height: size.height - (
+        deviceInfo.deviceType == 'phone' ? size.height/8 : size.height/8
+      )})
+      .offset({top:size.height - (
+        deviceInfo.deviceType == 'phone' ? size.height/7.5 : size.height/15
+      )})
   }
 
 

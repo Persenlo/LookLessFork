@@ -6,12 +6,17 @@ const TAG = "View"
 @ComponentV2
 export struct View{
 
+
   build() {
-    Row(){
+    Stack(){
+      Image($r("app.media.test"))
+        .draggable(false)
+        .size({width:"105%",height:"105%"})
+
       Desk({desk:ViewCtrl.deskCurrant})
     }
-    .alignItems(VerticalAlign.Center)
-    .justifyContent(FlexAlign.Center)
+   .alignContent(Alignment.Center)
     .size({width:"100%",height:"100%"})
+
   }
 }

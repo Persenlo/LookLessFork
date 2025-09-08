@@ -36,6 +36,7 @@ class _WindowUtil {
 
     this.windowState = this.mainW.getWindowStatus()
     this.set(this.mainW)
+
     if(deviceInfo.deviceType !== "phone"){
       this.pcMode(context)
     }
@@ -47,6 +48,7 @@ class _WindowUtil {
     this.BottomAvoidHeight = Global.UIcontext.px2vp(this.mainW.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR).bottomRect.height)
 
     this.mainW.on('windowSizeChange', (size) => {
+      //WindowUtil.maximize()
       this.updateScreenSize(size)
     })
     this.mainW.on('windowStatusChange', (state) => {
@@ -67,18 +69,14 @@ class _WindowUtil {
   private pcMode(context: Context) {
     const wetherPCmode = ()=>{return settings.getValueSync(context, 'window_pcmode_switch_status', 'false', settings.domainName.USER_PROPERTY) === 'true'}
     const update = ()=>{
-      if(this.freeWindow){
-        this.set(this.mainW!)
-      }else {
-        this.mainW?.setImmersiveModeEnabledState(true)
-        this.mainW?.setWindowLayoutFullScreen(true)
-        this.mainW?.setWindowSystemBarEnable([])
-      }
+        WindowUtil.maximize()
+
     }
 
     if (deviceInfo.deviceType == 'PC' || deviceInfo.deviceType == '2IN1') {
       this.layoutMode = "PC"
       this.freeWindow = true
+      update()
     } else {
       this.freeWindow = wetherPCmode()
       update()
@@ -89,38 +87,22 @@ class _WindowUtil {
     }
   }
 
-  private layout(){
-    if(deviceInfo.deviceType == "2in1" || deviceInfo.deviceType == "PC"){
-      WindowUtil.layoutMode = 'PC'
-    }else {
-      WindowUtil.layoutMode = (WindowUtil.Width/WindowUtil.Height > 1.15 && (WindowUtil.Width > 600) )? 'PC' : 'Phone'
-    }
-  }
 
   private set(main:window.Window){
     main.setTitleAndDockHoverShown(true,true)
     let Limits = main.getWindowLimits()
-    if(deviceInfo.deviceType == "2in1" || deviceInfo.deviceType == "PC"){
-      Limits.minWidth = 900
-      Limits.minHeight = 600
-    }else {
-      Limits.minWidth = 600
-      Limits.minHeight = 900
-    }
     main.setWindowLimits(Limits)
 
     main.setWindowBackgroundColor("#ff000000")
-    if(deviceInfo.deviceType !== "phone"){
-      main.setWindowLayoutFullScreen(true)
-      this.mainW?.setWindowSystemBarEnable(['status', 'navigation'])
-    }
+    main.setWindowLayoutFullScreen(true)
+    main.setImmersiveModeEnabledState(false)
+
+    main.setWindowSystemBarEnable([])
 
     try{
       main.setWindowDecorVisible(false)
       main.setWindowTitleButtonVisible(false, false, false)
-     // main.setWindowDecorHeight(68)
     }catch {}
-    //main.setWindowCornerRadius(0)
   }
 
   private updateAvoidArea(data:window.AvoidAreaOptions) {
@@ -132,7 +114,6 @@ class _WindowUtil {
   private updateScreenSize(Size:window.Size) {
     WindowUtil.Width = (Global.UIcontext as UIContext).px2vp(Size.width)
     WindowUtil.Height = (Global.UIcontext as UIContext).px2vp(Size.height)
-    this.layout()
   }
 
 
@@ -162,35 +143,14 @@ class _WindowUtil {
   }
 
   public maximize(){
-    if (this.windowState == window.WindowStatusType.MAXIMIZE ||
-      this.windowState == window.WindowStatusType.FULL_SCREEN) {
-      WindowUtil.mainW?.recover()
-      Show.isWindowMaximize = false
-    }else {
       WindowUtil.mainW?.maximize()
       Show.isWindowMaximize = true
-    }
   }
 
   public minimize(){
     WindowUtil.mainW?.minimize()
   }
 
-
-  @Monitor("layoutMode")
-  private onLayoutModeChange():void {
-    try {
-      // if (this.layoutMode == 'PC') {
-      //   this.mainW?.setWindowDecorVisible(false)
-      //   this.mainW?.setWindowTitleButtonVisible(false,false,false)
-      // } else {
-      //   this.mainW?.setWindowDecorVisible(true)
-      //   this.mainW?.setWindowTitleButtonVisible(true,true,true)
-      // }
-    } catch (error) {
-      console.error(`CloudUI 设备不支持#setWindowDecorVisible 与 #setWindowTitleButtonVisible ${error}`)
-    }
-  }
 }
 
 const WindowUtil = new _WindowUtil()

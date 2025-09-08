@@ -1,8 +1,8 @@
 import { NodeCtrl } from "../../Class/NodeCtrl"
 import { cLog } from "../../Util/cLog"
-import { TextTimeMenu, TextTimeNodeCtrl } from "./common/time"
+import { TextTimeMenu } from "./common/time"
 import { DragCtrl } from "./DragLayer"
-import { BuilderNode, componentUtils } from "@kit.ArkUI"
+import { BuilderNode, componentUtils, LengthMetrics, LengthMetricsUnit, LengthUnit } from "@kit.ArkUI"
 import WindowUtil from "../../Util/WindowUtil"
 import { get } from "../../Util/SweetMusicController"
 import { NodeParam } from "../../Class/NodeParam"
@@ -15,8 +15,8 @@ const TAG = "DragMenus"
 
 export type MenuLayoutMode = "t"|"b"|"l"|"r"
 
-const MenuSize:Map<string,Size> = new Map([
-  ["TextTime",{width:8,height:7} as Size]
+const MenuRawSize:Map<string,Size> = new Map([
+  ["TextTime",{width:330,height:250} as Size]
 ])
 
 @Entry
@@ -37,13 +37,14 @@ export struct DragMenus{
         Column(){
           if (DragCtrl.currantNode == undefined){}
           else if (DragCtrl.currantNode.type == "TextTime"){
-            TextTimeMenu({node:DragCtrl.currantNode as TextTimeNodeCtrl,layoutMode:this.layoutMode})
+            TextTimeMenu({node:DragCtrl.currantNode,layoutMode:this.layoutMode})
           }else if (DragCtrl.currantNode.type == "Live2D"){
             Column()
               .size({width:300,height:300})
               .backgroundColor(Color.Pink)
           }
         }
+       // .backgroundColor("#270041ff")
         .defaultFocus(true)
         .offset(this.offsets)
         .focusable(true)
@@ -53,34 +54,32 @@ export struct DragMenus{
         })
       }
     }
-    .focusable(true)
-    .size({width:`calc(${this.w}px + 20vp)`,height:`calc(${this.h}px + 20vp)`})
+    //.backgroundColor("#27ff0000")
+    .size({width:this.w.toString()+'px',height:this.h.toString()+'px'})
     .alignItems(this.horizon)
     .justifyContent(this.vertical)
     .onAreaChange((o,area)=>{
-      if (DragCtrl.menu == undefined) { return }
-      if (DragCtrl.currantNode == undefined) { return }
-      const s = MenuSize.get(DragCtrl.currantNode.type)??{width:0,height:0}
-      cLog.detail(TAG,`MenuSize: ${JSON.stringify(s)}`)
-      this.w = this.getUIContext().vp2px(s.width*50 + 20)
-      this.h = this.getUIContext().vp2px(s.height*50 + 20)
-      DragCtrl.menu.resize(this.w,this.h)
+
     })
   }
 
   menuAlignInit(show:boolean):boolean{
-    if (DragCtrl.currantNode == undefined ) {
-      return false
-    }
-    if (show == false) {
-      return false
-    }
+    if (show == false) { return false }
+    if (DragCtrl.menu == undefined) { return false }
+    if (DragCtrl.currantNode == undefined ) { return false }
+
+    this.offsets = {}
+    const s = MenuRawSize.get(DragCtrl.currantNode.type)??{width:0,height:0}
+    cLog.detail(TAG,`MenuSize: ${JSON.stringify(s)}`)
+    this.w = this.getUIContext().vp2px(s.width )
+    this.h = this.getUIContext().vp2px(s.height )
+    DragCtrl.menu.resize(this.w,this.h)
     // 此函数内统一使用 px 为单位
 
     // Menu
-    const M = MenuSize.get(DragCtrl.currantNode.type)??{width:0,height:0}
-    const Mw = this.getUIContext().vp2px(M.width*50 + 20)
-    const Mh = this.getUIContext().vp2px(M.height*50 + 20)
+    const M = MenuRawSize.get(DragCtrl.currantNode.type)??{width:0,height:0}
+    const Mw = this.getUIContext().vp2px(M.width)
+    const Mh = this.getUIContext().vp2px(M.height)
     // 屏幕宽高
     const Dw = WindowUtil.DisplayWidthPx
     const Dh = WindowUtil.DisplayHeightPx
@@ -128,10 +127,11 @@ export struct DragMenus{
       }
     }
     // 菜单区域
-    const sX:number = Math.max(Re.screenOffset.x,0)
-    const sY:number = Math.max(Re.screenOffset.y,0)
+    const sX:number = Re.screenOffset.x
+    const sY:number = Re.screenOffset.y
     const cX:number = (Re.size.width - Mw)/2 + sX
     const cY:number = (Re.size.height - Mh)/2 + sY
+    cLog.detail(TAG,`s: {x:${sX},y:${sY}}`+"\n"+`c: {x:${cX},y:${cY}}`)
     const tMR:Zone.rectangle = {
       TL:{
         x:cX + 1 ,
@@ -149,7 +149,7 @@ export struct DragMenus{
       },
       BR:{
         x:cX + Mw - 1,
-        y:Dh - 1
+        y:sY + Re.size.height + Mh - 1
       }
     }
     const lMR:Zone.rectangle = {
@@ -173,12 +173,20 @@ export struct DragMenus{
       }
     }
 
+    if (tMR.TL.x < 0 || bMR.TL.x < 0){
+      const delta = -tMR.TL.x + this.getUIContext().vp2px(10)
+      tMR.TL.x += delta
+      tMR.BR.x += delta
+      bMR.TL.x += delta
+      bMR.BR.x += delta
+    }
+
 
     const toTop = ()=>{
       DragCtrl.menu?.moveWindowTo(tMR.TL.x,tMR.TL.y);
       this.horizon = HorizontalAlign.Center
       this.vertical = FlexAlign.End
-      this.offsets = {bottom:30}
+      this.offsets = {bottom:15}
       this.layoutMode = "t"
     }
     const toLeft = ()=>{
@@ -186,7 +194,7 @@ export struct DragMenus{
       DragCtrl.currantNode
       this.horizon = HorizontalAlign.End
       this.vertical = FlexAlign.Center
-      this.offsets = {right:30}
+      this.offsets = {right:15}
       this.layoutMode = "l"
     }
     const toRight = ()=>{
@@ -200,7 +208,7 @@ export struct DragMenus{
       DragCtrl.menu?.moveWindowTo(bMR.TL.x,bMR.TL.y);
       this.horizon = HorizontalAlign.Center
       this.vertical = FlexAlign.Start
-      this.offsets = {top:30}
+      this.offsets = {top:15}
       this.layoutMode = "b"
     }
 
@@ -208,7 +216,8 @@ export struct DragMenus{
     if (Zone.contain(tMR,tR,{x:true,y:false})) {
       cLog.detail(TAG,"in TOP !!!")
       toTop()
-    }else if (Zone.contain(rMR,rR,{x:true,y:false}) && Zone.contain(lMR,lR,{x:true,y:false})){
+    }
+    else if (Zone.contain(rMR,rR,{x:true,y:false}) && Zone.contain(lMR,lR,{x:true,y:false})){
       if (sX > (Dw - sX - Re.size.width)) {
         cLog.detail(TAG,"in Left !!!")
         toLeft()
@@ -216,15 +225,23 @@ export struct DragMenus{
         cLog.detail(TAG,"in Right !!!")
         toRight()
       }
-    }else if (Zone.contain(rMR,rR,{x:true,y:false})){
+    }
+    else if (Zone.contain(rMR,rR,{x:true,y:false})){
       cLog.detail(TAG,"in Right !!!")
       toRight()
-    }else if (Zone.contain(lMR,lR,{x:true,y:false})){
+    }
+    else if (Zone.contain(lMR,lR,{x:true,y:false})){
       cLog.detail(TAG,"in Left !!!")
       toLeft()
-    }else if (Zone.contain(bMR,bR,{x:true,y:false})){
+    }
+    else if (Zone.contain(bMR,bR,{x:true,y:false})){
       cLog.detail(TAG,"in Bottom !!!")
+      cLog.detail(TAG,`bMR: ${JSON.stringify(bMR)}`+"\n"+`bR: ${JSON.stringify(bR)}`)
       toBottom()
+    }
+    else {
+      cLog.detail(TAG,`无法容纳菜单`)
+      toTop()
     }
 
 
@@ -242,7 +259,7 @@ export struct DragMenus_ {
       if (this.update(DragCtrl.currantNode)){}
       else if (DragCtrl.currantNode == undefined){}
       else if (DragCtrl.currantNode.type == "TextTime"){
-        TextTimeMenu({node:DragCtrl.currantNode as TextTimeNodeCtrl,layoutMode:"t"})
+        TextTimeMenu({node:DragCtrl.currantNode,layoutMode:"t"})
       }
     }
     .borderWidth(3)
@@ -259,7 +276,7 @@ export struct DragMenus_ {
   }
 
   update(node:NodeCtrl|undefined):boolean{
-    this.param.size = MenuSize.get(node?.type??'')??{width:0,height:0}
+    //this.param.size = MenuRawSize.get(node?.type??'')??{width:0,height:0}
     return false
   }
 }
@@ -272,6 +289,10 @@ function Builder_(param:MenusParam) {
 @ObservedV2
 export class MenusParam extends NodeParam{
   override type: string = "DragMenus"
+  public register = (()=>{
+    NodeCtrl.paramMap.set(this.type,()=>{return new MenusParam()})
+    NodeCtrl.builderMap.set(this.type,wrapBuilder<[NodeParam]>(Builder_))
+  })()
 
   constructor() {
     super()

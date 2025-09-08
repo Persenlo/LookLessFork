@@ -7,7 +7,7 @@
   "license": "",
   "dependencies": {
     "live2d": "file:../feature/Live2d",
-    "blurs" : "file:../feature/Blurs"
+    "blurs" : "file:../feature/Blurs",
   }
 }
 

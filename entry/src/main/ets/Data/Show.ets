@@ -9,7 +9,7 @@ export default class Show{
   /**
    * 非常亮组件是否显示
    * */
-  @Trace static isBlur: boolean = false;
+  @Trace static preview: boolean = false;
 
   /**
    * 侧边栏开关
@@ -37,19 +37,6 @@ export default class Show{
   @Trace static isWindowMaximize:boolean = false
 
 
-  /**
-   * 控制侧边栏按钮背景显隐动画
-   */
-  private static timer:number = 0
-  @Monitor('SideBar')
-  private static showSideBarBack(){
-    clearTimeout(Show.timer)
-    Show.timer =  setTimeout(()=>{
-      animateTo({duration:200},()=>{
-        Show.SideBarBack = Show.SideBar
-      })
-    },200)
-  }
 
   /**
    * 关闭侧边栏与其模态页面

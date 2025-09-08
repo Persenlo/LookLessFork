@@ -10,7 +10,7 @@ export struct SymStd{
   @Param pressState:boolean = false
   @Param angle:number = 0
   @Param style:"circle"|"square" = "circle"
-  @Param type:"normal"|"small" = "normal"
+  @Param type:"normal"|"small"|"large" = "normal"
   @Param blendModE:BlendMode|undefined = undefined
   @Event OnClick:(event:ClickEvent)=>void = (event:ClickEvent)=>{}
   @Event OnHover:(isHover: boolean, event: HoverEvent) => void = (isHover: boolean, event: HoverEvent)=>{}
@@ -31,7 +31,7 @@ export struct SymStd{
   build() {
     Button({stateEffect:this.pressState,type:ButtonType.Normal}){
       SymbolGlyph(this.symbolV)
-        .fontSize(this.type == "normal"? 25 : 19)
+        .fontSize(this.type == "normal"? 25 : ( this.type == "large"? 26 : 19))
         .fontWeight(400)
         .fontColor(this.fontColor)
         //.systemBarEffect()
@@ -48,7 +48,7 @@ export struct SymStd{
         })
     }
     .backgroundColor(this.isHover && this.hoverColor != undefined ? this.hoverColor: this.backColor)
-    .size(this.type == "normal"?{width:37.5,height:37.5}:{width:25,height:25})
+    .size(this.type == "normal"?{width:37.5,height:37.5}:( this.type == "large"? {width:46,height:46} : {width:25,height:25} ))
     .borderRadius(this.style == "circle"? 25 : 10 )
     .pixelRound({
       start : PixelRoundCalcPolicy.FORCE_CEIL,

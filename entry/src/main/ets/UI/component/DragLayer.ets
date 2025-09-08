@@ -21,8 +21,9 @@ export class DragCtrl{
   @Trace static menuOffset:Edges = {}
   @Trace static menuAlign:AlignRuleOption = {}
   static menuDirection:"t"|"b"|"l"|"r" = "t"
-  //static menuInit:boolean = false
   static menu:window.Window|undefined
+
+  static dragInitDone:boolean = false
 
   // common
 
@@ -137,8 +138,8 @@ export struct DragLayer{
   cY:number = 0 //用于缓存上一次手指信息
 
   Timer:number = 0
-
   taskCount:number = 0
+  timeStart:number = 0
 
   aboutToAppear(): void {
     DragCtrl.initMenu()
@@ -196,9 +197,7 @@ export struct DragLayer{
   }
 
   down(event: globalThis.TouchEvent) {
-
-    DragCtrl.openMenu()
-
+    this.timeStart = Date.now()
     if (DragCtrl.currantNode != undefined) {
       cLog.detail(TAG,`update rectangle`)
       DragCtrl.currantNode.param.rectangle = this.getUIContext().getComponentUtils().getRectangleById(DragCtrl.currantNode.id)
@@ -225,6 +224,14 @@ export struct DragLayer{
   }
 
   upOrCancel(event: globalThis.TouchEvent) {
+    const delta = Date.now() - this.timeStart
+    if (delta < 500 && this.oX < 30 && this.oY < 30){
+      if (DragCtrl.menuShow) {
+        DragCtrl.closeMenu()
+      }else {
+        DragCtrl.openMenu()
+      }
+    }
     this.getUIContext().animateTo({duration:200},()=>{
       this.touch = false
       this.oX = 0
@@ -260,7 +267,7 @@ export struct DragLayer{
     if (taskID !== this.taskCount) {
       return
     }
-    //cLog.error(TAG,`changePosition`)
+    cLog.error(TAG,`changePosition`)
     const re = ViewCtrl.deskCurrant.rectangle
     //组件在窗口坐标上的顶点
     const wOX = this.px2Vp(re?.windowOffset.x??0)
@@ -288,8 +295,8 @@ export struct DragLayer{
       }
       const index = ViewCtrl.deskCurrant.nodes.indexOf(undefined)
       if (Dot.equal(position,{
-        x:ViewCtrl.deskCurrant.positionMap.get(index)?.x??0,
-        y:ViewCtrl.deskCurrant.positionMap.get(index)?.y??0
+        x:DragCtrl.currantNode?.param.position?.x??0,
+        y:DragCtrl.currantNode?.param.position?.y??0
       })) { return }
 
       if (index != -1) {
@@ -297,7 +304,6 @@ export struct DragLayer{
           if(DragCtrl.currantNode != undefined){
             DragCtrl.currantNode.param.position = position
           }
-          ViewCtrl.deskCurrant.positionMap.set(index,position)
         })
       }else {
         cLog.error(TAG,`node not exist index:${index}`)

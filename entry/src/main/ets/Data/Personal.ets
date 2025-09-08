@@ -11,7 +11,7 @@ class _Personal{
   @Trace isOpenThinking:boolean = true
   @Trace springCurve:curves.ICurve = curves.springMotion(0.500,0.625)
 
-  backEffect:BackgroundEffectOptions = {radius:80,brightness:1.07,saturation:1.2}
+  backEffect:BackgroundEffectOptions = {radius:80,brightness:1.05,saturation:1.1}
   public forVersion:string = ''
 
   @Monitor("isBlur_Background")

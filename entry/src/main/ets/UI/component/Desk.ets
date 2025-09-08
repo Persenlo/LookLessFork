@@ -19,8 +19,9 @@ export struct Desk{
   scroller:Scroller = new Scroller()
 
   aboutToAppear(): void {
-    this.desk.size.width = Math.floor(WindowUtil.Width/50)-1
-    this.desk.size.height = Math.floor(WindowUtil.Height/50)-1
+    this.desk.size.width = Math.floor(this.getUIContext().px2vp(WindowUtil.DisplayWidthPx)/50)-1
+    this.desk.size.height = Math.floor(this.getUIContext().px2vp(WindowUtil.DisplayHeightPx)/50)-1
+    cLog.detail(TAG,`deskSize: ${JSON.stringify(this.desk.size)}`)
     this.draw = new DotsDraw(this.desk.size,this.getUIContext())
   }
 
@@ -30,11 +31,8 @@ export struct Desk{
           Row() {
             this.node(node)
           }
-          .size({
-            width:(this.desk.sizeMap.get(index)?.width??0)*50,
-            height:(this.desk.sizeMap.get(index)?.height??0)*50
-          })
-          .alignRules(this.rule(this.desk.positionMap.get(index)))
+          .size(this.sizeOption(node))
+          .alignRules(this.rule(node))
 
         },(node:NodeCtrl|undefined,index:number)=>{
           if (node) { node.index = index }
@@ -58,13 +56,14 @@ export struct Desk{
   node(node:NodeCtrl|undefined){
     if (node !== undefined) {
       NodeContainer(node)
+        .size({width:node.param.size.width*50,height:node.param.size.height*50})
         .gesture(
           LongPressGesture({ repeat: false })
             .onAction((event: GestureEvent) => {
+              cLog.detail(TAG,'press')
               if (event && node) {
                 DragCtrl.moveTo(this.getUIContext(),node)
                 vibrator.startVibration({type:"preset",effectId:'h'},{usage:'notification'},(e:BusinessError)=>{
-
                 })
               }
             })
@@ -75,15 +74,32 @@ export struct Desk{
         .borderRadius(25)
         .borderWidth(3)
         .borderColor("#4dffffff")
-        //.backgroundColor("#27ffffff")
     }
   }
 
-  rule(position:Dot.Point|undefined):AlignRuleOption{
-    //cLog.error(TAG,`rule position: ${JSON.stringify(position)}`)
+  rule(node:NodeCtrl|undefined):AlignRuleOption{
+    if (node == undefined) {
+      return {
+        left: { anchor: `guidelineX${DragCtrl.currantNode?.param.position.x??0}`, align: HorizontalAlign.Start },
+        top: { anchor: `guidelineY${DragCtrl.currantNode?.param.position.y??0}`, align: VerticalAlign.Top }
+      }
+    }
     return {
-      left: { anchor: `guidelineX${position?.x??0}`, align: HorizontalAlign.Start },
-      top: { anchor: `guidelineY${position?.y??0}`, align: VerticalAlign.Top }
+      left: { anchor: `guidelineX${node.param.position?.x??0}`, align: HorizontalAlign.Start },
+      top: { anchor: `guidelineY${node.param.position?.y??0}`, align: VerticalAlign.Top }
+    }
+  }
+
+  sizeOption(node:NodeCtrl|undefined):SizeOptions{
+    if (node == undefined) {
+      return {
+        width:(DragCtrl.currantNode?.param?.size.width??0)*50,
+        height:(DragCtrl.currantNode?.param?.size.height??0)*50
+      }
+    }
+    return {
+      width:(node?.param?.size.width??0)*50,
+      height:(node?.param?.size.height??0)*50
     }
   }
 

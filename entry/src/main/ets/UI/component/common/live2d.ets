@@ -11,6 +11,12 @@ const TAG = "Live2D"
 @ObservedV2
 export class Live2DParam extends NodeParam{
   override type: string = "Live2D"
+  public register = (()=>{
+    NodeCtrl.paramMap.set(this.type,()=>{return new Live2DParam()})
+    NodeCtrl.builderMap.set(this.type,wrapBuilder<[NodeParam]>(Builder_))
+  })()
+
+
   @Trace baseDir:string ="/storage/Users/currentUser/Download/ai.Lookless.Liquid/Resources/"
   @Trace model:string ="Hiyori"
 
@@ -50,25 +56,6 @@ export struct Live2D_ {
 }
 
 @Builder
-function Builder_(param:Live2DParam) {
-  Live2D_({param:param})
-}
-
-export class Live2DNodeCtrl extends NodeCtrl {
-  public override type: string = "Live2D"
-  public override node: BuilderNode<[Live2DParam]> | null = null;
-  public override param:Live2DParam
-
-
-  constructor(param:Live2DParam) {
-    super(param);
-    this.param = param
-    this.param.id = this.id
-  }
-
-  makeNode(context: UIContext): FrameNode | null {
-    this.node = new BuilderNode(context);
-    this.node.build(wrapBuilder<[Live2DParam]>(Builder_),this.param)
-    return this.node.getFrameNode();
-  }
+function Builder_(param:NodeParam) {
+  Live2D_({param:param as Live2DParam})
 }

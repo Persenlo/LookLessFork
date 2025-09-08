@@ -1,55 +1,67 @@
-import { Live2DNodeCtrl, Live2DParam } from "../UI/component/common/live2d"
-import { TextTimeNodeCtrl, TextTimeParam } from "../UI/component/common/time"
+import { TextTimeParam } from "../UI/component/common/time"
 import { NodeCtrl } from "./NodeCtrl"
 import { cLog } from "../Util/cLog"
 import { componentUtils } from "@kit.ArkUI"
 import { Dot } from "../Definition/base/Point"
 import { DragMenus_NodeCtrl, MenusParam } from "../UI/component/Menus"
+import { BackGround } from "./BackGround"
+import Global from "../Data/Global"
+import { fileIo as fs } from '@kit.CoreFileKit'
+import { NodeParam, ParamInstance } from "./NodeParam"
+import { DragCtrl } from "../UI/component/DragLayer"
+import { JSON } from "@kit.ArkTS"
 
 const TAG = "Desktop"
 @ObservedV2
 export class Desktop{
-  id:string = `desk${Date.now()}${Math.floor(Math.random()*1000)}`
+  id:string = `desk${Date.now()}}`
   public rectangle:componentUtils.ComponentInfo|undefined
-  public size:Size = { width: 1, height: 1 }
+  @Trace public size:Size = { width: 1, height: 1 }
+  @Trace public background:BackGround|undefined
 
-  @Trace sizeMap:Map<number,Size> = new Map()
-  @Trace positionMap:Map<number,Dot.Point> = new Map()
+
   @Trace nodes: Array<NodeCtrl |undefined> = [
-    new TextTimeNodeCtrl(new TextTimeParam()),
+    new NodeCtrl(new TextTimeParam()),
     //new DragMenus_NodeCtrl(new MenusParam()),
     //new Live2DNodeCtrl(new Live2DParam()),
-   // new TextTimeNodeCtrl(new TextTimeParam()),
-    //new TextTimeNodeCtrl(new TextTimeParam()),
-    // new TextTimeNodeCtrl(new TextTimeParam()),
-    // new TextTimeNodeCtrl(new TextTimeParam()),
-    // new TextTimeNodeCtrl(new TextTimeParam()),
-    // new TextTimeNodeCtrl(new TextTimeParam()),
-    // new TextTimeNodeCtrl(new TextTimeParam()),
-    // new TextTimeNodeCtrl(new TextTimeParam()),
-    // new TextTimeNodeCtrl(new TextTimeParam()),
-
   ]
 
-  constructor() {
-    this.updateNodeInfo()
+  constructor(ID?:string) {
+    if (ID != undefined) { this.id = ID }
+    return
+    const path = `${Global.FilesURI}Desk/${this.id}/`
+    this.background = new BackGround(path)
+    if ( ! fs.accessSync(path+'desk')) {
+      this.save()
+    }
+    const json = JSON.parse(fs.readTextSync(path+'desk')) as object
   }
 
-  public updateNodeInfo(){
-    this.sizeMap.clear()
-    this.positionMap
-    this.nodes.forEach((node,index)=>{
-      this.sizeMap.set(index,node?.param.size??{width:0,height:0})
-      this.positionMap.set(index,node?.param.position??{x:0,y:0})
-      // cLog.error(TAG,`position: ${JSON.stringify(this.positionMap.get(index))}`)
-      // cLog.error(TAG,`size: ${JSON.stringify(this.sizeMap.get(index))}`)
-    })
+  public save(){
+    const path = `${Global.FilesURI}Desk/${this.id}/`
+    const file = fs.openSync(path+'desk',fs.OpenMode.CREATE|fs.OpenMode.READ_WRITE|fs.OpenMode.TRUNC)
+    const json = JSON.parse("{}") as object
+    json["id"] = this.id
+    json["size"] = this.size
+    json["node"] = this.nodeToJson()
+    json["background"] = this.background?.toJson()
+    fs.writeSync(file.fd,JSON.stringify(json))
+    fs.close(file)
   }
 
-  alignNodes(){
-
+  nodeToJson(){
+    let json:object[] = []
     this.nodes.forEach((node)=>{
-
+      json.push(node?.toJson()??(DragCtrl.currantNode?.toJson()??JSON.parse(`{"type":"ParamInstance","size":{"width":0,"height":0},"position":{"x":0,"y":0}}`)as object))
     })
+    return json
+  }
+
+  static jsonToNode(objs:object[]):Array<NodeCtrl>{
+    const nodes:Array<NodeCtrl> = []
+    objs.forEach((obj)=>{
+      nodes.push(NodeCtrl.fromJson(obj))
+    })
+    return nodes
   }
 }
