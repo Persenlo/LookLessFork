@@ -9,7 +9,8 @@ export class BackGround{
   @Trace offset:Dot.Point = {x:0,y:0}
   @Trace scale:number = 1
 
-  constructor(path:string,jsonStr?:string) {
+  constructor(path?:string,json?:object) {
+    if (path==undefined){ return }
     if (!fs.accessSync(path+"Pictures")) {
       fs.mkdirSync(path+"Pictures",true)
     }
@@ -18,8 +19,7 @@ export class BackGround{
       this.pictures.push(path+"Pictures/"+pic)
     })
 
-    if (jsonStr != undefined) {
-      const json = JSON.parse(jsonStr) as object
+    if (json != undefined) {
       this.color = json["color"]
       this.offset = json["offset"]
       this.scale = json["scale"]

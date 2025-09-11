@@ -5,6 +5,7 @@ import Global from '../Data/Global'
 import { pointer } from '@kit.InputKit'
 import Show from '../Data/Show'
 import { cLog } from './cLog'
+import backgroundBlurModifier from '../UI/Effect/backGroundEffect'
 
 const TAG = "WindowUtil"
 
@@ -22,7 +23,7 @@ class _WindowUtil {
   @Trace public layoutMode:'Phone'|'PC' = 'Phone'
   @Trace public windowState:window.WindowStatusType = window.WindowStatusType.UNDEFINED
   @Trace public freeWindow:boolean = false
-  @Trace public currantColorMode:ConfigurationConstant.ColorMode = 0
+  @Trace public isDark:boolean = false
 
   public async init(context: common.UIAbilityContext) {
     this.mainW = await context.windowStage.getMainWindow()
@@ -149,6 +150,16 @@ class _WindowUtil {
 
   public minimize(){
     WindowUtil.mainW?.minimize()
+  }
+
+
+  @Monitor("isDark")
+  onColorModeChange(){
+    if (this.isDark == false) {
+      backgroundBlurModifier.isDark = false
+    }else {
+      backgroundBlurModifier.isDark = true
+    }
   }
 
 }

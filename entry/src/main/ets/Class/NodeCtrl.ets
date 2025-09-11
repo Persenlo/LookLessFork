@@ -51,7 +51,7 @@ export class NodeCtrl extends NodeController {
 
   private static getKeys(obj:object){
     const keys = Object.keys(obj)
-    const ignore = ["rectangle","register","id"]
+    const ignore = ["rectangle","register","id","isDrag"]
     keys.forEach((key,index)=>{
       const prop = key.replace("__ob_","")
       keys[index] = prop
@@ -62,7 +62,7 @@ export class NodeCtrl extends NodeController {
         keys.splice(index,1)
       }
     })
-    console.error(`object Keys: ${JSON.stringify(keys)}`)
+    //console.error(`object Keys: ${JSON.stringify(keys)}`)
     return keys
   }
 }

@@ -11,7 +11,7 @@ class _backgroundBlurModifier implements AttributeModifier<CommonAttribute> {
 
   applyNormalAttribute(instance: CommonAttribute): void {
     if (this.isBlur_UI && this.isDark) {
-      this.backgroundColor = "#80292929" //模糊背景黑
+      this.backgroundColor = "#b2292929" //模糊背景黑
     }else if (this.isBlur_UI && !this.isDark){
       this.backgroundColor = '#b2e7e9ec' //模糊背景白
     }else if (!this.isBlur_UI && this.isDark){

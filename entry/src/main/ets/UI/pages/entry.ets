@@ -6,18 +6,25 @@ import { TopBar } from '../component/TopBar'
 import { Personal } from '../../Data/Personal'
 import { resourceManager } from '@kit.LocalizationKit'
 import { Blurs, BlurText } from 'blurs'
-import { ForeDrag } from '../component/base/ForeDrag'
-import { DragCorner } from '../component/base/DragCorner'
-import { TextTime_ } from '../component/common/time'
 import { command, get, SweetMusicClint, SweetMusicSever } from '../../Util/SweetMusicController'
 import { cLog } from '../../Util/cLog'
 import { drawing } from '@kit.ArkGraphics2D'
-import { fileIo as fs } from "@kit.CoreFileKit"
+import { fileIo as fs, fileUri } from "@kit.CoreFileKit"
 import { DragLayer } from '../component/DragLayer'
 import { Dot } from '../../Definition/base/Point'
 import { View } from '../component/View'
 import { Preview } from './preview'
 import { ParamInstance } from '../../Class/NodeParam'
+import { AppInit } from '../../entryability/AppInit'
+import Global from '../../Data/Global'
+import { DeskCtrl } from '../../Class/DeskCtrl'
+import { ImageUtil } from '../../Util/imageUtil'
+import { Desktop } from '../../Class/Desktop'
+import { Mutiple } from './mutiple'
+import { LiquidLogo } from '../component/base/LiquidLogo'
+import { NodeCtrl } from '../../Class/NodeCtrl'
+import { HalfSheet } from './sheet'
+import { deviceInfo } from '@kit.BasicServicesKit'
 
 const TAG = "entry"
 
@@ -27,53 +34,84 @@ struct entry {
   isHover:boolean = false
   isTouch:boolean = false
   pinch:number = 0
+  times:number = 0
 
-  @Local initDone:boolean = false
+  @Local borderCo:boolean = true
+  @Local Mutiple:boolean = false
+  @Local View:boolean = true
+  @Local AppInitDone:boolean = false
+  @Local BlurInitDone:boolean = false
   @Local fontSize:number = 25
-
+  //@Local backUpdate:number = 0
 
   clint:SweetMusicClint|undefined
 
   aboutToAppear() {
+    cLog.error(TAG,`file path: ${Global.FilesURI}`)
     resourceManager.getSystemResourceManager().getSymbol($r("sys.symbol.plus"))
     Blurs.init(this.getUIContext()).then(()=>{
-      this.initDone = true
+      this.BlurInitDone = true
       cLog.info(TAG,"blurs init done")
     });
-
-    cLog.error(TAG,`tttt: ${JSON.stringify([ new ParamInstance,new ParamInstance()])}`)
-
+    AppInit()
+      .then(()=>{
+        animateToImmediately({duration:200},()=>{
+          this.AppInitDone = true
+        })
+      })
   }
 
-
-
   build() {
+    if (this.AppInitDone){
+      this.main()
+    }else {
+      this.await()
+    }
+  }
+
+  @Builder
+  main(){
     Stack(){
-      //TODO 背景组件
 
+      Back({desk:DeskCtrl.deskCurrant})
 
-      if(this.initDone){
-        View()
-          .clip(true)
-          .offset({bottom:Show.preview ? 25 : 0})
-          .scale({x:Show.preview ? 0.75 : 1,y:Show.preview ? 0.75 : 1})
-          .borderRadius(Show.preview ? 25 : 0)
-          .borderWidth(Show.preview ? 3 : 0)
-          .borderColor("#32ffffff")
-          .hitTestBehavior(Show.preview ? HitTestMode.Block : HitTestMode.Transparent)
-          .onClick(()=>{
-            if (Show.preview) {
-              animateToImmediately({duration:200,curve:Personal.springCurve},()=>{
-                Show.preview = false
-              })
-            }
-          })
+      RelativeContainer(){
+        if(this.BlurInitDone && Global.deskTops.length > 0){
+          if (Show.mutiple) {
+            Mutiple({onEnter:(desk:Desktop)=>{
+              DeskCtrl.deskCurrant = desk
+              this.showMutiple()
+            }})
+          }
+
+          View()
+            .clip(true)
+            .opacity(this.View?1:0)
+            .offset({bottom:Show.preview ? 25 : 0})
+            .hitTestBehavior(HitTestMode.Transparent)
+            .scale({x:Show.preview ? (Show.mutiple? 0.597 :0.75) : 1,y:Show.preview ? (Show.mutiple? 0.597 :0.75) : 1})
+            .borderRadius(Show.preview ? 25 : 15)
+            .borderWidth(Show.preview ? 3 : 0)
+            .borderColor("#32ffffff")
+
+        }
       }
+      .size({width:"100%",height:"100%"})
+      .hitTestBehavior( HitTestMode.Transparent)
+      .onClick(()=>{
+        if (Show.mutiple){return}
+        this.showMutiple()
+        if (Show.preview) {
+          DeskCtrl.updatePreview(this.getUIContext())
+          animateToImmediately({duration:200,curve:Personal.springCurve},()=>{
+            Show.preview = false
+          })
+        }
+      })
 
       if (Show.preview){
         Preview()
       }
-
 
       DragLayer()
 
@@ -83,20 +121,170 @@ struct entry {
     .size({width:"100%",height:"100%"})
     .alignContent(Alignment.TopStart)
     .gesture(
-      PinchGesture({ fingers: 2 }) // 三指捏合手势，用于缩放操作
+      PinchGesture({ fingers: 2 })
         .onActionUpdate((event)=>{
           this.pinch = event.scale
         })
         .onActionEnd((event: GestureEvent) => {
           if (this.pinch < 1) {
-            animateToImmediately({duration:200,curve:Personal.springCurve},()=>{
-              Show.preview = true
-            })
+            if (!Show.preview) {
+              DeskCtrl.updatePreview(this.getUIContext())
+              animateToImmediately({duration:400,curve:Personal.springCurve},()=>{
+                Show.preview = true
+              })
+              return
+            }
+            if (!Show.mutiple) {
+              this.Mutiple = true
+              this.getUIContext().animateTo({duration:400,
+              onFinish:()=>{
+                this.Mutiple = true
+                this.View = false
+              },
+              },()=>{
+                DeskCtrl.updatePreview(this.getUIContext())
+                Show.mutiple = true
+              })
+            }
           }
           console.info('Pinch end')
         })
     )
+    .bindSheet(!!Show.Sheet,this.sheet(), {
+      height: deviceInfo.deviceType !== "phone" ? "93%" :"80%",//SheetSize.LARGE, 200,SheetSize.MEDIUM
+      width:deviceInfo.deviceType !== "phone"? "75%" :"100%",
+      backgroundColor: Color.Transparent,
+      maskColor:Color.Transparent,
+      blurStyle: BlurStyle.NONE,
+      uiContext: this.getUIContext(),
+      mode: SheetMode.EMBEDDED,
+      preferType:SheetType.CENTER,
+      shadow:ShadowStyle.OUTER_DEFAULT_LG,
+      showClose: false ,
+      shouldDismiss:()=>{},  //此处置空为防止关闭后模态页面反弹抽搐
+      scrollSizeMode:ScrollSizeMode.CONTINUOUS,
+      onWillDismiss:((DismissSheetAction) => {
+        DismissSheetAction.dismiss()
+        this.getUIContext().animateTo({curve:Personal.springCurve},()=>{
+          Show.closeAll()
+        })
+      }),
+      onDisappear: (() => { }),  //此处为防止关闭后模态页面反弹抽搐
+      onWillSpringBackWhenDismiss:()=>{}  //此处置空为防止关闭后模态页面反弹抽搐
+    })
+    .bindContentCover(!!Show.AniOverlay, this.overlayNode, {
+      // 模态页面设置为无转场
+      transition: TransitionEffect.IDENTITY,
+      backgroundColor:Color.Transparent,
+      onDisappear:()=>{
+        Show.AniOverlay = false
+      }
+    })
   }
+
+  @Builder
+  await(){
+    Column({space:15}){
+      Image($r("app.media.startIcon"))
+        .size({width:100,height:100})
+      Text("Lookless正在加载中，请稍后...")
+        .fontSize(25)
+        .fontColor(Color.White)
+    }
+    .justifyContent(FlexAlign.Center)
+    .size({width:"100%",height:"100%"})
+  }
+
+  showMutiple(){
+    if (Show.mutiple) {
+      this.getUIContext().animateTo({
+        duration:5,
+        onFinish:()=>{
+          animateToImmediately({duration:300,
+            onFinish:()=>{
+              this.View = true
+              animateToImmediately({duration:200},()=>{
+                this.Mutiple = false
+              })
+            }},()=>{
+            Show.mutiple = false
+          })
+        }
+      },()=>{
+        this.View = true
+      })
+      return
+    }
+  }
+
+  @Builder
+  sheet(){
+    HalfSheet()
+  }
+
+  @Builder
+  overlayNode(){
+    Column(){
+      AniOverlay()
+    }
+  }
+
+}
+
+@ComponentV2
+struct Back{
+  @Require @Param desk:Desktop
+
+  @Local update:number = 0
+
+  @Monitor("desk")
+  oncahnge(){
+    this.getUIContext().animateTo({duration:500},()=>{
+      this.update++
+    })
+  }
+
+  build() {
+    if (this.update%2 == 0){
+      Image(this.desk.Preview)
+        .draggable(false)
+        .size({width:"105%",height:"105%"})
+        .foregroundBlurStyle(BlurStyle.Regular,{colorMode:ThemeColorMode.DARK})
+        .transition(TransitionEffect.opacity(0))
+    }else {
+      Image(this.desk.Preview)
+        .draggable(false)
+        .size({width:"105%",height:"105%"})
+        .foregroundBlurStyle(BlurStyle.Regular,{colorMode:ThemeColorMode.DARK})
+        .transition(TransitionEffect.opacity(0))
+    }
+  }
+}
+
+@ObservedV2
+export class AniOverlayCtrl {
+  @Trace static currantNode: NodeCtrl | undefined = undefined
+
+  @Trace static x:number = 0
+  @Trace static y:number = 0
+}
+
+@ComponentV2
+export struct AniOverlay{
+
+  build() {
+    Stack({ alignContent: Alignment.TopStart }) {
+      NodeContainer(AniOverlayCtrl.currantNode)
+        .offset({
+          x:`${AniOverlayCtrl.x}px`,
+          y:`${AniOverlayCtrl.y}px`
+        })
+    }
+    .hitTestBehavior(HitTestMode.Block)
+    //.backgroundColor(Color.Blue)
+    .size({width:"100%",height:"100%"})
+  }
+
 }
 
 // Live2D({

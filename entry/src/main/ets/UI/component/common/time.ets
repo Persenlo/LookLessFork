@@ -7,6 +7,7 @@ import { SymStd } from "../base/SymStd";
 import { Personal } from "../../../Data/Personal";
 import { MenuLayoutMode } from "../Menus";
 import { SolarDay } from "tyme4oh";
+import { DeskCtrl } from "../../../Class/DeskCtrl";
 
 const TAG = "TextTime"
 
@@ -36,11 +37,12 @@ export class TextTimeParam extends NodeParam {
   @Trace fontSize:number = 25
   @Trace font:string = "default"
   @Trace signature:string = ''
-  @Trace effect:BackgroundEffectOptions = {radius:40,saturation:1.3,brightness:1.4,color:"#34ffffff"}
+  @Trace effect:BackgroundEffectOptions = {radius:0,saturation:1.3,brightness:1.4,color:"#34ffffff"}//{radius:40,saturation:1.3,brightness:1.4,color:"#34ffffff"}
   @Trace custom:customOptions|undefined = undefined
 
-  constructor() {
+  constructor(style?:string) {
     super()
+    this.style = style??'Horizon_mess:2'
   }
 }
 
@@ -152,11 +154,11 @@ export struct TextTime_{
         if (size == 1) {
           this.param.size = {width:4,height:2}
           this.param.fontSize = 12
-          this.timeMuti = 6
+          this.timeMuti = 5
         }
         if (size == 2) {
-          this.param.size = {width:8,height:4}
-          this.param.fontSize = 20
+          this.param.size = {width:6,height:3}
+          this.param.fontSize = 14
         }
         if (size == 3) {
           this.param.size = {width:10,height:5}
@@ -165,13 +167,13 @@ export struct TextTime_{
         break
       case "Horizon_mutiple" :
         if (size == 1) {
-          this.param.size = {width:5,height:3}
-          this.param.fontSize = 16
-          this.timeMuti = 5.4
+          this.param.size = {width:4,height:2}
+          this.param.fontSize = 12
+          this.timeMuti = 5
         }
         if (size == 2) {
-          this.param.size = {width:8,height:4}
-          this.param.fontSize = 20
+          this.param.size = {width:6,height:3}
+          this.param.fontSize = 14
         }
         if (size == 3) {
           this.param.size = {width:10,height:5}
@@ -578,14 +580,14 @@ export struct TextTime_{
     .id(this.param.id)
     .padding(10)
     .hitTestBehavior(HitTestMode.Transparent)
-    .overlay(this.back,{align:Alignment.TopStart})
+    //.overlay(this.back,{align:Alignment.TopStart})
     .size({width:this.param.size.width*50,height:this.param.size.height*50})
     .guideLine([
       { id: `X`, direction: Axis.Horizontal, position: { start: this.param.size.height*50/2 - 10 } },
       { id: `Y`, direction: Axis.Vertical, position: { start: this.param.size.width*50/2 - 10} }
     ])
     .onAppear(()=>{
-      this.param.rectangle = this.getUIContext().getComponentUtils().getRectangleById(this.param.id)
+      this.param.updateRectangle(this.getUIContext())
     })
   }
 
@@ -676,11 +678,11 @@ export struct TextTime_{
       .alignRules(this.signatureAlign)
   }
 
-  @Builder
-  back(){
-    ForeDrag({Show:this.param.isDrag})
-      .size({width:`calc(${this.param.rectangle?.size.width}px + 10vp)`,height:`calc(${this.param.rectangle?.size.height}px + 10vp)`})
-  }
+  // @Builder
+  // back(){
+  //   ForeDrag({Show:this.param.isDrag})
+  //     .size({width:`calc(${this.param.rectangle?.size.width}px + 10vp)`,height:`calc(${this.param.rectangle?.size.height}px + 10vp)`})
+  // }
 
 }
 
@@ -699,6 +701,8 @@ export struct TextTimeMenu {
 
   ctrl:SwiperController = new SwiperController()
   fonts:string[] = []
+
+  timer:number = 0
 
   aboutToAppear(): void {
     this.param = this.node.param as TextTimeParam
@@ -824,6 +828,7 @@ export struct TextTimeMenu {
             .onClick(()=>{
               this.getUIContext().animateTo({duration:200},()=>{
                 this.param.style = `${style}:${this.param.style.split(":")[1]}`
+                DeskCtrl.deskCurrant.save()
               })
             })
         }
@@ -965,8 +970,11 @@ export struct TextTimeMenu {
             .margin({top:5})
             .padding({left:10,right:10,top:3,bottom:3})
             .onChange((str)=>{
+              clearTimeout(this.timer)
               this.param.signature = str
-
+              this.timer = setTimeout(()=>{
+                DeskCtrl.deskCurrant.save()
+              },100)
             })
         }.alignItems(HorizontalAlign.Start)
 
@@ -984,6 +992,7 @@ export struct TextTimeMenu {
               if (s) {
                 animateToImmediately({duration:200,curve:Personal.springCurve},()=>{
                   this.param.style = this.param.style.split(":")[0] + ":1"
+                  DeskCtrl.deskCurrant.save()
                 })
               }
             })
@@ -998,6 +1007,7 @@ export struct TextTimeMenu {
               if (s) {
                 animateToImmediately({duration:200,curve:Personal.springCurve},()=>{
                   this.param.style = this.param.style.split(":")[0] + ":2"
+                  DeskCtrl.deskCurrant.save()
                 })
               }
             })
@@ -1012,6 +1022,7 @@ export struct TextTimeMenu {
               if (s) {
                 animateToImmediately({duration:200,curve:Personal.springCurve},()=>{
                   this.param.style = this.param.style.split(":")[0] + ":3"
+                  DeskCtrl.deskCurrant.save()
                 })
               }
             })
@@ -1020,7 +1031,6 @@ export struct TextTimeMenu {
         .justifyContent(FlexAlign.Start)
         .margin({top:5})
       }.alignItems(HorizontalAlign.Start)
-
     }
     .alignItems(HorizontalAlign.Start)
     .padding(15)
@@ -1028,6 +1038,7 @@ export struct TextTimeMenu {
 
   toTime(){
     this.param.effect = {radius:this._radius,saturation:this._saturation,brightness:this._brightness,color:this._color}
+    DeskCtrl.deskCurrant.save()
   }
 
 }

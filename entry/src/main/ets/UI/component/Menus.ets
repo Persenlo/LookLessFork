@@ -2,14 +2,12 @@ import { NodeCtrl } from "../../Class/NodeCtrl"
 import { cLog } from "../../Util/cLog"
 import { TextTimeMenu } from "./common/time"
 import { DragCtrl } from "./DragLayer"
-import { BuilderNode, componentUtils, LengthMetrics, LengthMetricsUnit, LengthUnit } from "@kit.ArkUI"
+import { BuilderNode, componentUtils} from "@kit.ArkUI"
 import WindowUtil from "../../Util/WindowUtil"
-import { get } from "../../Util/SweetMusicController"
 import { NodeParam } from "../../Class/NodeParam"
 import { ForeDrag } from "./base/ForeDrag"
 import { Dot } from '../../Definition/base/Point'
 import { Zone } from '../../Definition/base/Zone'
-import json from "@ohos.util.json"
 
 const TAG = "DragMenus"
 
@@ -249,71 +247,3 @@ export struct DragMenus{
   }
 }
 
-
-@ComponentV2
-export struct DragMenus_ {
-  @Require @Param param:MenusParam
-
-  build() {
-    Column(){
-      if (this.update(DragCtrl.currantNode)){}
-      else if (DragCtrl.currantNode == undefined){}
-      else if (DragCtrl.currantNode.type == "TextTime"){
-        TextTimeMenu({node:DragCtrl.currantNode,layoutMode:"t"})
-      }
-    }
-    .borderWidth(3)
-    .borderColor("#65000000")
-    .borderRadius(25)
-    .size({width:this.param.size.width*50,height:this.param.size.height*50})
-  }
-
-  @Builder
-  back(){
-    ForeDrag({Show:this.param.isDrag})
-      .size({width:`calc(${this.param.rectangle?.size.width}px + 20vp)`,height:`calc(${this.param.rectangle?.size.height}px + 20vp)`})
-      .offset({bottom:10,right:10})
-  }
-
-  update(node:NodeCtrl|undefined):boolean{
-    //this.param.size = MenuRawSize.get(node?.type??'')??{width:0,height:0}
-    return false
-  }
-}
-
-@Builder
-function Builder_(param:MenusParam) {
-  DragMenus_({param:param})
-}
-
-@ObservedV2
-export class MenusParam extends NodeParam{
-  override type: string = "DragMenus"
-  public register = (()=>{
-    NodeCtrl.paramMap.set(this.type,()=>{return new MenusParam()})
-    NodeCtrl.builderMap.set(this.type,wrapBuilder<[NodeParam]>(Builder_))
-  })()
-
-  constructor() {
-    super()
-  }
-}
-
-export class DragMenus_NodeCtrl extends NodeCtrl {
-  public override type: string = "DragMenus"
-  public override node: BuilderNode<[MenusParam]> | null = null;
-  public override param:MenusParam
-
-
-  constructor(param:MenusParam) {
-    super(param);
-    this.param = param
-    this.param.id = this.id
-  }
-
-  makeNode(context: UIContext): FrameNode | null {
-    this.node = new BuilderNode(context);
-    this.node.build(wrapBuilder<[MenusParam]>(Builder_),this.param)
-    return this.node.getFrameNode();
-  }
-}

@@ -1,0 +1,12 @@
+{
+  "routerMap": [
+    {
+      "name": "Component_Time",
+      "pageSourceFile": "src/main/ets/UI/pages/component/data.ets",
+      "buildFunction": "Component_TimeBuilder",
+      "data": {
+        "description": ""
+      }
+    }
+  ]
+}

@@ -1,7 +1,9 @@
 import { componentUtils } from '@kit.ArkUI'
 import { Dot } from '../Definition/base/Point'
+import { cLog } from '../Util/cLog'
 import { NodeCtrl } from './NodeCtrl'
 
+const TAG = "NodeParam"
 
 @ObservedV2
 export abstract class NodeParam{
@@ -14,6 +16,13 @@ export abstract class NodeParam{
 
   @Trace public isDrag:boolean = false
   @Trace public rectangle:componentUtils.ComponentInfo|undefined = undefined
+
+  updateRectangle(uiContext:UIContext){
+    this.rectangle = uiContext.getComponentUtils().getRectangleById(this.id)
+    cLog.detail(TAG,`rectangle changed: ${JSON.stringify(this.rectangle)}`)
+  }
+
+
 }
 
 

@@ -39,19 +39,19 @@ export struct Live2D_ {
     })
       .id(this.param.id)
       .size({width:this.param.size.width*50,height:this.param.size.height*50})
-      .overlay(this.back,{align:Alignment.TopStart})
+      //.overlay(this.back,{align:Alignment.TopStart})
       .hitTestBehavior(HitTestMode.Transparent)
       .onAppear(()=>{
-        this.param.rectangle = this.getUIContext().getComponentUtils().getRectangleById(this.param.id)
+        this.param.updateRectangle(this.getUIContext())
       })
   }
 
-  @Builder
-  back(){
-    ForeDrag({Show:this.param.isDrag})
-      .size({width:`calc(${this.param.rectangle?.size.width}px + 20vp)`,height:`calc(${this.param.rectangle?.size.height}px + 20vp)`})
-      .offset({bottom:10,right:10})
-  }
+  // @Builder
+  // back(){
+  //   ForeDrag({Show:this.param.isDrag})
+  //     .size({width:`calc(${this.param.rectangle?.size.width}px + 20vp)`,height:`calc(${this.param.rectangle?.size.height}px + 20vp)`})
+  //     .offset({bottom:10,right:10})
+  // }
 
 }
 

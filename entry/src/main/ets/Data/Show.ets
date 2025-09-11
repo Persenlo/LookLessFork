@@ -7,24 +7,21 @@ const TAG = 'Show'
 @ObservedV2
 export default class Show{
   /**
-   * 非常亮组件是否显示
+   *
    * */
   @Trace static preview: boolean = false;
 
   /**
-   * 侧边栏开关
-   */
-  @Trace static SideBar: boolean = false; //侧边栏开关
+   *
+   * */
+  @Trace static mutiple: boolean = false;
+
+  @Trace static AniOverlay: boolean = false;
 
   /**
-   * 侧边栏功能区背景开关
+   * 模态页面统一开关
    */
-  @Trace static SideBarBack: boolean = false;
-
-  /**
-   * 侧边栏所属模态页面统一开关
-   */
-  @Trace static SideSheet: boolean = false;
+  @Trace static Sheet: boolean = false;
 
 
   /**
@@ -42,8 +39,7 @@ export default class Show{
    * 关闭侧边栏与其模态页面
    */
   static closeAll(){
-    Show.SideBar = false;
-    Show.SideSheet = false;
+    Show.Sheet = false;
   }
 }
 

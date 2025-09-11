@@ -4,12 +4,13 @@ import { cLog } from "../../Util/cLog"
 import { get } from "../../Util/SweetMusicController"
 import { TouchEvent } from "@kit.InputKit"
 import { Personal } from "../../Data/Personal"
-import { ViewCtrl } from "../../Data/ViewCtrl"
+import { DeskCtrl } from "../../Class/DeskCtrl"
 import { Zone } from "../../Definition/base/Zone"
 import { Dot } from "../../Definition/base/Point"
 import WindowUtil from "../../Util/WindowUtil"
 import { componentUtils, promptAction, window } from "@kit.ArkUI"
 import { BusinessError } from "@kit.BasicServicesKit"
+import { ForeDrag } from "./base/ForeDrag"
 
 const TAG = "DragLayer"
 
@@ -29,10 +30,9 @@ export class DragCtrl{
 
   static moveTo(uiContext:UIContext,node:NodeCtrl){
     if(node){
-      node.param.rectangle = uiContext.getComponentUtils().getRectangleById(node?.id)
-      cLog.info(TAG,`node:${node.param.type}${node.param.id}  get rectangle:${JSON.stringify(node.param.rectangle)}`)
+      node.param.updateRectangle(uiContext)
     }
-    const nodes = ViewCtrl.deskCurrant.nodes
+    const nodes = DeskCtrl.deskCurrant.nodes
     const index = node.index
     if(DragCtrl.currantNode){
       nodes[index] = DragCtrl.currantNode
@@ -41,7 +41,7 @@ export class DragCtrl{
       setTimeout(()=>{
         uiContext.animateTo({duration:200},()=>{
           if (nodes[index] !== undefined) {
-            (nodes[index] as NodeCtrl).param.isDrag = !(nodes[index] as NodeCtrl).param.isDrag
+            (nodes[index] as NodeCtrl).param.isDrag = false
             cLog.error(TAG,"drag:"+String((nodes[index] as NodeCtrl).param.isDrag))
           }
         })
@@ -53,7 +53,7 @@ export class DragCtrl{
       setTimeout(()=>{
         uiContext.animateTo({duration:200},()=>{
           if (DragCtrl.currantNode) {
-            DragCtrl.currantNode.param.isDrag = !DragCtrl.currantNode.param.isDrag
+            DragCtrl.currantNode.param.isDrag = true
             cLog.error(TAG,"drag:"+String(DragCtrl.currantNode.param.isDrag))
           }
         })
@@ -134,8 +134,8 @@ export struct DragLayer{
   sX:number = 0 // 初始点击坐标
   sY:number = 0
 
-  cX:number = 0 // 移动时手指坐标
-  cY:number = 0 //用于缓存上一次手指信息
+  @Local cX:number = 0 // 移动时手指坐标
+  @Local cY:number = 0 //用于缓存上一次手指信息
 
   Timer:number = 0
   taskCount:number = 0
@@ -150,30 +150,32 @@ export struct DragLayer{
       RelativeContainer(){
         NodeContainer(DragCtrl.currantNode)
           .id("DragNode")
+          .hitTestBehavior(HitTestMode.Default)
           .clickEffect({level:ClickEffectLevel.LIGHT})
-          .hitTestBehavior(HitTestMode.Block)
-          .onTouch((event)=>{
-            switch (event.type){
-              case TouchType.Down :
-                this.down(event)
-                break
-              case TouchType.Move :
-                this.move(event)
-                break
-              case TouchType.Up :
-                this.upOrCancel(event)
-                break
-              case TouchType.Cancel :
-                this.upOrCancel(event)
-                break
-            }
-          })
+          .overlay(this.back(),{align:Alignment.TopStart})
       }
       .clip(false)
+      .hitTestBehavior(HitTestMode.Default)
       .size(this.toSize(DragCtrl.currantNode))
       .offset({
-        x: this.toOffset(this.oX,DragCtrl.currantNode,this.touch).x,
-        y: this.toOffset(this.oY,DragCtrl.currantNode,this.touch).y
+        x: this.toOffset(this.oX,DragCtrl.currantNode,this.touch).x ,//+ 32,
+        y: this.toOffset(this.oY,DragCtrl.currantNode,this.touch).y //+ 31
+      })
+      .onTouch((event)=>{
+        switch (event.type){
+          case TouchType.Down :
+            this.down(event)
+            break
+          case TouchType.Move :
+            this.move(event)
+            break
+          case TouchType.Up :
+            this.upOrCancel(event)
+            break
+          case TouchType.Cancel :
+            this.upOrCancel(event)
+            break
+        }
       })
 
     }
@@ -188,6 +190,13 @@ export struct DragLayer{
     })
   }
 
+  @Builder
+  back(){
+    ForeDrag({Show:DragCtrl.currantNode?.param.isDrag??false,node:DragCtrl.currantNode})
+      .size({width:`calc(${DragCtrl.currantNode?.param.rectangle?.size.width}px + 20vp)`,height:`calc(${DragCtrl.currantNode?.param.rectangle?.size.height}px + 20vp)`})
+      .offset({bottom:10,right:10})
+  }
+
   toSize(node:NodeCtrl|undefined):SizeOptions{
     if (node !== undefined) {
       return {width:node.param.size.width*50,height:node.param.size.height*50}
@@ -199,8 +208,7 @@ export struct DragLayer{
   down(event: globalThis.TouchEvent) {
     this.timeStart = Date.now()
     if (DragCtrl.currantNode != undefined) {
-      cLog.detail(TAG,`update rectangle`)
-      DragCtrl.currantNode.param.rectangle = this.getUIContext().getComponentUtils().getRectangleById(DragCtrl.currantNode.id)
+      DragCtrl.currantNode.param.updateRectangle(this.getUIContext())
     }
     this.sX = event.touches[0].x
     this.sY = event.touches[0].y
@@ -238,8 +246,7 @@ export struct DragLayer{
       this.oY = 0
     })
     if (DragCtrl.currantNode != undefined) {
-      cLog.detail(TAG,`update rectangle`)
-      DragCtrl.currantNode.param.rectangle = this.getUIContext().getComponentUtils().getRectangleById(DragCtrl.currantNode.id)
+      DragCtrl.currantNode.param.updateRectangle(this.getUIContext())
     }
   }
 
@@ -249,17 +256,19 @@ export struct DragLayer{
       return result
     }
 
+    //cLog.detail(TAG,`toOffset rectangle: ${JSON.stringify(DragCtrl.currantNode?.param.rectangle)}`)
     if (this.touch){
       result.x = this.px2Vp(DragCtrl.currantNode?.param.rectangle?.windowOffset.x??0) + this.oX
       result.y = this.px2Vp(DragCtrl.currantNode?.param.rectangle?.windowOffset.y??0)  + this.oY
     }else {
-      const re = ViewCtrl.deskCurrant.rectangle
+      const re = DeskCtrl.deskCurrant.rectangle
       const position = DragCtrl.currantNode?.param.position??{x:0,y:0}
 
       result.x = this.px2Vp(re?.windowOffset.x??0) + position.x * 50
       result.y = this.px2Vp(re?.windowOffset.y??0) + position.y * 50
     }
 
+    //cLog.detail(TAG,`toOffset result: ${JSON.stringify(result)}`)
     return result
   }
 
@@ -267,8 +276,8 @@ export struct DragLayer{
     if (taskID !== this.taskCount) {
       return
     }
-    cLog.error(TAG,`changePosition`)
-    const re = ViewCtrl.deskCurrant.rectangle
+    //cLog.error(TAG,`changePosition`)
+    const re = DeskCtrl.deskCurrant.rectangle
     //组件在窗口坐标上的顶点
     const wOX = this.px2Vp(re?.windowOffset.x??0)
     const wOY = this.px2Vp(re?.windowOffset.y??0)
@@ -293,7 +302,7 @@ export struct DragLayer{
         x:Math.round(dx/50) ,
         y:Math.round(dy/50)
       }
-      const index = ViewCtrl.deskCurrant.nodes.indexOf(undefined)
+      const index = DeskCtrl.deskCurrant.nodes.indexOf(undefined)
       if (Dot.equal(position,{
         x:DragCtrl.currantNode?.param.position?.x??0,
         y:DragCtrl.currantNode?.param.position?.y??0
@@ -303,6 +312,10 @@ export struct DragLayer{
         this.getUIContext().animateTo({duration:200},()=>{
           if(DragCtrl.currantNode != undefined){
             DragCtrl.currantNode.param.position = position
+            // clearTimeout(this.Timer)
+            // this.Timer = setTimeout(()=>{
+            //   DeskCtrl.deskCurrant.save()
+            // },100)
           }
         })
       }else {

@@ -1,0 +1,32 @@
+import PathSack from "../../Data/PathSatck";
+import { NavBase } from "../component/base/NavAnimateBaseV2";
+import { Background_Entry } from "./background/entry";
+import { Component_Entry } from "./component/entry";
+
+@ObservedV2
+export class HalfSheetCtrl{
+  @Trace public static title:string = ''
+  @Trace public static pageStack:NavPathStack = PathSack.Main
+}
+
+@ComponentV2
+export struct HalfSheet{
+
+  aboutToDisappear(): void {
+    HalfSheetCtrl.pageStack.clear()
+  }
+
+  build() {
+    this.content()
+  }
+
+  @Builder
+  content(){
+    if (HalfSheetCtrl.title == "壁纸"){
+      Background_Entry()
+    }
+    if (HalfSheetCtrl.title == "组件"){
+      Component_Entry()
+    }
+  }
+}

@@ -62,6 +62,7 @@ export struct Desk{
             .onAction((event: GestureEvent) => {
               cLog.detail(TAG,'press')
               if (event && node) {
+                node.param.updateRectangle(this.getUIContext())
                 DragCtrl.moveTo(this.getUIContext(),node)
                 vibrator.startVibration({type:"preset",effectId:'h'},{usage:'notification'},(e:BusinessError)=>{
                 })
@@ -118,6 +119,8 @@ export struct Desk{
     //cLog.error(TAG,JSON.stringify(a))
     return a
   }
+
+
 }
 
 

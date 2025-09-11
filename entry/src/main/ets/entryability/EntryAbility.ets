@@ -43,12 +43,13 @@ export default class EntryAbility extends UIAbility {
   }
 
   onConfigurationUpdate(newConfig: Configuration): void {
-    WindowUtil.currantColorMode = newConfig.colorMode !
-    // if (newConfig.colorMode === ConfigurationConstant.ColorMode.COLOR_MODE_LIGHT) {
-    //   //backgroundBlurModifier.isDark = false
-    // }else  if (newConfig.colorMode === ConfigurationConstant.ColorMode.COLOR_MODE_DARK) {
-    //   //backgroundBlurModifier.isDark = true
-    // }
+    if (newConfig.colorMode === ConfigurationConstant.ColorMode.COLOR_MODE_LIGHT) {
+      WindowUtil.isDark = false
+      //backgroundBlurModifier.isDark = false
+    }else  if (newConfig.colorMode === ConfigurationConstant.ColorMode.COLOR_MODE_DARK) {
+      WindowUtil.isDark = true
+      //backgroundBlurModifier.isDark = true
+    }
   }
 
 }
