@@ -19,13 +19,14 @@ export interface ComponentOption{
 
 @ComponentV2
 export struct ComponentPreview{
+  @Param title:string = ""
   @Param nodes:ComponentOption[] = []
 
   @Event onAdd?:(nodes:NodeCtrl)=>void
 
   build() {
     NavDes({
-      title:"时钟",
+      title:this.title,
       content:()=>{this.content()}
     })
   }

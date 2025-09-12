@@ -1,9 +1,10 @@
 import { BuilderNode, NodeController, UIContext } from "@kit.ArkUI";
 import { cLog } from "../Util/cLog";
-import { CPUUsageBuilder, CPUUsageParam } from '../UI/component/common/performance/CPU'
+import { CPUUsageBuilder, CPUUsageParam } from '../UI/component/common/performance/cpu'
 import { TextTimeParam, TextTimeParamBuilder } from '../UI/component/common/time'
 import {  NodeParam, ParamInstance } from "./NodeParam";
 import { Live2DBuilder, Live2DParam } from "../UI/component/common/live2d";
+import { PowerUsageBuilder, PowerUsageParam } from "../UI/component/common/performance/power";
 
 const TAG = "NodeCtrl"
 
@@ -12,6 +13,7 @@ export const ComponentBuilders:([string,WrappedBuilder<[NodeParam]>])[] = [
   ["Live2D",wrapBuilder<[NodeParam]>(Live2DBuilder)],
 
   ["CPUUsage",wrapBuilder<[NodeParam]>(CPUUsageBuilder)],
+  ["PowerUsage",wrapBuilder<[NodeParam]>(PowerUsageBuilder)],
 ]
 
 export const ParamGenerates:([string,()=>NodeParam])[] = [
@@ -20,6 +22,7 @@ export const ParamGenerates:([string,()=>NodeParam])[] = [
   ["Live2D",()=>{return new Live2DParam()}],
 
   ["CPUUsage",()=>{return new CPUUsageParam()}],
+  ["PowerUsage",()=>{return new PowerUsageParam()}],
 ]
 
 

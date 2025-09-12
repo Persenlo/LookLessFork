@@ -38,7 +38,7 @@ export struct Component_Entry{
       })
       ActionBox({
         icon:$r('sys.symbol.clock'),
-        title:"性能表",
+        title:"性能仪表盘",
         action:()=>{
           PathSack.Main.pop()
           PathSack.Main.pushPathByName("Component_Performance",'')

@@ -5,44 +5,6 @@ import { bytesToMBGB } from "./util/ToolsUtil"
 import { Personal } from "../../../../Data/Personal"
 
 @ComponentV2
-export struct CPUItem{
-
-  @Local minWidth: number = 0
-
-  @Builder
-  descriptionBuilder() {
-    Text('CPU')
-      .maxFontSize(20)
-      .minFontSize(14)
-      .size({width: '80%', height: '100%'})
-      .textAlign(TextAlign.Center)
-      .maxLines(1)
-      .textOverflow({overflow: TextOverflow.Ellipsis})
-  }
-
-  build() {
-    Row(){
-      Stack(){
-        Gauge({
-          min: 0,
-          max: 100,
-          value: PerformanceUtil.cpuUsage
-        })
-          .strokeWidth(Math.max(5, Math.min(20, this.minWidth / 15)))
-          .colors(Personal.ThemeColor)
-          .startAngle(220)
-          .endAngle(140)
-          .description(this.descriptionBuilder())
-
-        Text(PerformanceUtil.cpuUsage.toFixed(1) + '%').maxFontSize(45).minFontSize(16).width('50%').textAlign(TextAlign.Center).fontWeight(FontWeight.Medium).maxLines(1).layoutWeight(1)
-      }.aspectRatio(1)
-    }.onAreaChange((_, newValue)=>{
-      this.minWidth = Math.min(new Number(newValue.width).valueOf(), new Number(newValue.height).valueOf())
-    })
-  }
-}
-
-@ComponentV2
 export struct PowerItem{
 
   getPluggedTypeIcon(pluggedType: batteryInfo.BatteryPluggedType){
@@ -88,7 +50,8 @@ export struct PowerItem{
       .width('100%')
       .alignSelf(ItemAlign.End)
 
-    }.width('100%').height(200)
+    }
+    .width('100%').height(200)
   }
 }
 

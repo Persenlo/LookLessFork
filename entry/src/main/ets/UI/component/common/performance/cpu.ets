@@ -7,6 +7,8 @@ import { NodeCtrl } from "../../../../Class/NodeCtrl"
 import { MenuLayoutMode } from "../../Menus"
 import { DeskCtrl } from "../../../../Class/DeskCtrl"
 import { cLog } from "../../../../Util/cLog"
+import { Personal } from "../../../../Data/Personal"
+import { BlurText } from "blurs"
 
 const TAG = "CPUUsage"
 
@@ -41,13 +43,14 @@ export struct CPUUsage{
 
   @Builder
   descriptionBuilder() {
-    Text('CPU')
-      .maxFontSize(20)
-      .minFontSize(14)
-      .size({width: '80%', height: '100%'})
-      .textAlign(TextAlign.Center)
-      .maxLines(1)
-      .textOverflow({overflow: TextOverflow.Ellipsis})
+   Row(){
+     BlurText({
+       text:"CPU",
+       fontSize:24
+     })
+   }
+   .justifyContent(FlexAlign.Center)
+   .width("100%")
   }
 
   build() {
@@ -64,10 +67,16 @@ export struct CPUUsage{
           .endAngle(140)
           .description(this.descriptionBuilder())
 
-        Text(PerformanceUtil.cpuUsage.toFixed(1) + '%').maxFontSize(45).minFontSize(16).width('50%').textAlign(TextAlign.Center).fontWeight(FontWeight.Medium).maxLines(1).layoutWeight(1)
-      }.aspectRatio(1)
+        BlurText({
+          text:PerformanceUtil.cpuUsage.toFixed(1) + '%',
+          fontSize:24
+        })
+      }
+      .alignContent(Alignment.Center)
+      .aspectRatio(1)
     }
     .id(this.param.id)
+    .padding(7)
     .size({width:this.param.size.width*50,height:this.param.size.height*50})
     .onAreaChange((_, newValue)=>{
       this.minWidth = Math.min(new Number(newValue.width).valueOf(), new Number(newValue.height).valueOf())
@@ -145,12 +154,11 @@ export struct CPUUsageMenu {
               DeskCtrl.deskCurrant.save()
             })
         }.alignItems(HorizontalAlign.Start)
-
     }
+    .padding(10)
+    .borderRadius(15)
+    .backgroundEffect(Personal.backEffect)
     .alignItems(this.toHorizon(this.layoutMode))
-    .onAreaChange((o,n)=>{
-     // cLog.detail(TAG,`size: ${JSON.stringify(n)}`)
-    })
   }
 
 }

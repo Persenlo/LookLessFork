@@ -1,6 +1,7 @@
 import { NodeCtrl } from "../../../Class/NodeCtrl"
 import { NavDes } from "../../component/base/NavAnimateBaseV2"
-import { CPUUsageParam } from "../../component/common/performance/CPU"
+import { CPUUsageParam } from "../../component/common/performance/cpu"
+import { PowerUsageParam } from "../../component/common/performance/power"
 import { TextTimeParam } from "../../component/common/time"
 import { ComponentOption, ComponentPreview } from "./ComponentPreview"
 
@@ -8,6 +9,7 @@ import { ComponentOption, ComponentPreview } from "./ComponentPreview"
 @Builder
 export function Component_TimeBuilder(){
   ComponentPreview({
+    title:"时钟",
     nodes:[
     {
       title:"样式一",
@@ -52,10 +54,16 @@ export function Component_TimeBuilder(){
 @Builder
 export function Component_PerformanceBuilder(){
   ComponentPreview({
+    title:"性能仪表盘",
     nodes:[
       {
         title:"CPU",
         node:new NodeCtrl(new CPUUsageParam()),
+        description:''
+      },
+      {
+        title:"电量",
+        node:new NodeCtrl(new PowerUsageParam()),
         description:''
       }
     ],

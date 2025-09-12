@@ -8,7 +8,8 @@ import { NodeParam } from "../../Class/NodeParam"
 import { ForeDrag } from "./base/ForeDrag"
 import { Dot } from '../../Definition/base/Point'
 import { Zone } from '../../Definition/base/Zone'
-import { CPUUsageMenu } from "./common/performance/CPU"
+import { CPUUsageMenu } from "./common/performance/cpu"
+import { PowerUsageMenu } from "./common/performance/power"
 
 const TAG = "DragMenus"
 
@@ -16,7 +17,8 @@ export type MenuLayoutMode = "t"|"b"|"l"|"r"
 
 const MenuRawSize:Map<string,Size> = new Map([
   ["TextTime",{width:330,height:250} as Size],
-  ["CPUUsage",{width:330,height:150} as Size]
+  ["CPUUsage",{width:150,height:150} as Size],
+  ["PowerUsage",{width:150,height:150} as Size],
 ])
 
 @Entry
@@ -66,6 +68,8 @@ export struct DragMenus{
         .backgroundColor(Color.Pink)
     }else if (DragCtrl.currantNode.type == "CPUUsage"){
       CPUUsageMenu({node:DragCtrl.currantNode,layoutMode:this.layoutMode})
+    }else if (DragCtrl.currantNode.type == "PowerUsage"){
+      PowerUsageMenu({node:DragCtrl.currantNode,layoutMode:this.layoutMode})
     }
   }
 
