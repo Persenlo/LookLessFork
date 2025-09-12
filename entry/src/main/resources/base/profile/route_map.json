@@ -15,6 +15,14 @@
       "data": {
         "description": ""
       }
+    },
+    {
+      "name": "Component_CloseApp",
+      "pageSourceFile": "src/main/ets/UI/pages/component/data.ets",
+      "buildFunction": "Component_CloseAppBuilder",
+      "data": {
+        "description": ""
+      }
     }
   ]
 }

@@ -44,6 +44,14 @@ export struct Component_Entry{
           PathSack.Main.pushPathByName("Component_Performance",'')
         }
       })
+      ActionBox({
+        icon:$r('sys.symbol.clock'),
+        title:"一键退出",
+        action:()=>{
+          PathSack.Main.pop()
+          PathSack.Main.pushPathByName("Component_CloseApp",'')
+        }
+      })
     }
     .size({width:"100%",height:"100%"})
     .justifyContent(FlexAlign.Start)

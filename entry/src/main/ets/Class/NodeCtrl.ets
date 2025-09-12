@@ -5,6 +5,7 @@ import { TextTimeParam, TextTimeParamBuilder } from '../UI/component/common/time
 import {  NodeParam, ParamInstance } from "./NodeParam";
 import { Live2DBuilder, Live2DParam } from "../UI/component/common/live2d";
 import { PowerUsageBuilder, PowerUsageParam } from "../UI/component/common/performance/power";
+import { CloseAppUsageBuilder, CloseAppUsageParam } from "../UI/component/common/closeApp";
 
 const TAG = "NodeCtrl"
 
@@ -14,6 +15,8 @@ export const ComponentBuilders:([string,WrappedBuilder<[NodeParam]>])[] = [
 
   ["CPUUsage",wrapBuilder<[NodeParam]>(CPUUsageBuilder)],
   ["PowerUsage",wrapBuilder<[NodeParam]>(PowerUsageBuilder)],
+
+  ["CloseAppUsage",wrapBuilder<[NodeParam]>(CloseAppUsageBuilder)],
 ]
 
 export const ParamGenerates:([string,()=>NodeParam])[] = [
@@ -23,6 +26,8 @@ export const ParamGenerates:([string,()=>NodeParam])[] = [
 
   ["CPUUsage",()=>{return new CPUUsageParam()}],
   ["PowerUsage",()=>{return new PowerUsageParam()}],
+
+  ["CloseAppUsage",()=>{return new CloseAppUsageParam()}],
 ]
 
 

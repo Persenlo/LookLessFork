@@ -25,123 +25,132 @@ import { LiquidLogo } from '../component/base/LiquidLogo'
 import { NodeCtrl } from '../../Class/NodeCtrl'
 import { HalfSheet } from './sheet'
 import { deviceInfo } from '@kit.BasicServicesKit'
+import { XContext } from '../../Util/XContext'
 
 const TAG = "entry"
 
 @Entry
 @ComponentV2
 struct entry {
-  isHover:boolean = false
-  isTouch:boolean = false
-  pinch:number = 0
-  times:number = 0
-
-  @Local borderCo:boolean = true
-  @Local Mutiple:boolean = false
-  @Local View:boolean = true
-  @Local AppInitDone:boolean = false
-  @Local BlurInitDone:boolean = false
-  @Local fontSize:number = 25
+  isHover: boolean = false
+  isTouch: boolean = false
+  pinch: number = 0
+  times: number = 0
+  @Local borderCo: boolean = true
+  @Local Mutiple: boolean = false
+  @Local View: boolean = true
+  @Local AppInitDone: boolean = false
+  @Local BlurInitDone: boolean = false
+  @Local fontSize: number = 25
   //@Local backUpdate:number = 0
 
-  clint:SweetMusicClint|undefined
+  clint: SweetMusicClint | undefined
 
   aboutToAppear() {
-    cLog.error(TAG,`file path: ${Global.FilesURI}`)
+    cLog.error(TAG, `file path: ${Global.FilesURI}`)
     resourceManager.getSystemResourceManager().getSymbol($r("sys.symbol.plus"))
-    Blurs.init(this.getUIContext()).then(()=>{
+    XContext.init(this.getUIContext());
+    Blurs.init(this.getUIContext()).then(() => {
       this.BlurInitDone = true
-      cLog.info(TAG,"blurs init done")
+      cLog.info(TAG, "blurs init done")
     });
     AppInit()
-      .then(()=>{
-        animateToImmediately({duration:200},()=>{
+      .then(() => {
+        animateToImmediately({ duration: 200 }, () => {
           this.AppInitDone = true
         })
       })
   }
 
   build() {
-    if (this.AppInitDone){
+    if (this.AppInitDone) {
       this.main()
-    }else {
+    } else {
       this.await()
     }
   }
 
   @Builder
-  main(){
-    Stack(){
+  main() {
+    Stack() {
 
-      Back({desk:DeskCtrl.deskCurrant})
+      Back({ desk: DeskCtrl.deskCurrant })
 
-      RelativeContainer(){
-        if(this.BlurInitDone && Global.deskTops.length > 0){
+      RelativeContainer() {
+        if (this.BlurInitDone && Global.deskTops.length > 0) {
           if (Show.mutiple) {
-            Mutiple({onEnter:(desk:Desktop)=>{
-              DeskCtrl.deskCurrant = desk
-              this.showMutiple()
-            }})
+            Mutiple({
+              onEnter: (desk: Desktop) => {
+                DeskCtrl.deskCurrant = desk
+                this.showMutiple()
+              }
+            })
           }
 
           View()
             .clip(true)
-            .opacity(this.View?1:0)
-            .offset({bottom:Show.preview ? 25 : 0})
+            .opacity(this.View ? 1 : 0)
+            .offset({ bottom: Show.preview ? 25 : 0 })
             .hitTestBehavior(HitTestMode.Transparent)
-            .scale({x:Show.preview ? (Show.mutiple? 0.597 :0.75) : 1,y:Show.preview ? (Show.mutiple? 0.597 :0.75) : 1})
+            .scale({
+              x: Show.preview ? (Show.mutiple ? 0.597 : 0.75) : 1,
+              y: Show.preview ? (Show.mutiple ? 0.597 : 0.75) : 1
+            })
             .borderRadius(Show.preview ? 25 : 15)
             .borderWidth(Show.preview ? 3 : 0)
             .borderColor("#32ffffff")
 
         }
       }
-      .size({width:"100%",height:"100%"})
-      .hitTestBehavior( HitTestMode.Transparent)
-      .onClick(()=>{
-        if (Show.mutiple){return}
+      .size({ width: "100%", height: "100%" })
+      .hitTestBehavior(HitTestMode.Transparent)
+      .onClick(() => {
+        if (Show.mutiple) {
+          return
+        }
         this.showMutiple()
         if (Show.preview) {
           DeskCtrl.updatePreview(this.getUIContext())
-          animateToImmediately({duration:200,curve:Personal.springCurve},()=>{
+          animateToImmediately({ duration: 200, curve: Personal.springCurve }, () => {
             Show.preview = false
           })
         }
       })
 
-      if (Show.preview){
+      if (Show.preview) {
         Preview()
       }
 
       DragLayer()
 
       TopBar()
-        .visibility(true?Visibility.Visible:Visibility.Hidden)
+        .visibility(true ? Visibility.Visible : Visibility.Hidden)
     }
-    .size({width:"100%",height:"100%"})
+    .size({ width: "100%", height: "100%" })
     .alignContent(Alignment.TopStart)
     .gesture(
       PinchGesture({ fingers: 2 })
-        .onActionUpdate((event)=>{
+        .onActionUpdate((event) => {
           this.pinch = event.scale
         })
         .onActionEnd((event: GestureEvent) => {
           if (this.pinch < 1) {
             if (!Show.preview) {
               DeskCtrl.updatePreview(this.getUIContext())
-              animateToImmediately({duration:400,curve:Personal.springCurve},()=>{
+              animateToImmediately({ duration: 400, curve: Personal.springCurve }, () => {
                 Show.preview = true
               })
               return
             }
             if (!Show.mutiple) {
               this.Mutiple = true
-              this.getUIContext().animateTo({duration:400,
-              onFinish:()=>{
-                this.Mutiple = true
-                this.View = false
-              },
-              },()=>{
+              this.getUIContext().animateTo({
+                duration: 400,
+                onFinish: () => {
+                  this.Mutiple = true
+                  this.View = false
+                },
+              }, () => {
                 DeskCtrl.updatePreview(this.getUIContext())
                 Show.mutiple = true
               })
@@ -150,67 +159,72 @@ struct entry {
           console.info('Pinch end')
         })
     )
-    .bindSheet(!!Show.Sheet,this.sheet(), {
-      height: deviceInfo.deviceType !== "phone" ? "93%" :"80%",//SheetSize.LARGE, 200,SheetSize.MEDIUM
-      width:deviceInfo.deviceType !== "phone"? "75%" :"100%",
+    .bindSheet(!!Show.Sheet, this.sheet(), {
+      height: deviceInfo.deviceType !== "phone" ? "93%" : "80%", //SheetSize.LARGE, 200,SheetSize.MEDIUM
+      width: deviceInfo.deviceType !== "phone" ? "75%" : "100%",
       backgroundColor: Color.Transparent,
-      maskColor:Color.Transparent,
+      maskColor: Color.Transparent,
       blurStyle: BlurStyle.NONE,
       uiContext: this.getUIContext(),
       mode: SheetMode.EMBEDDED,
-      preferType:SheetType.CENTER,
-      shadow:ShadowStyle.OUTER_DEFAULT_LG,
-      showClose: false ,
-      shouldDismiss:()=>{},  //此处置空为防止关闭后模态页面反弹抽搐
-      scrollSizeMode:ScrollSizeMode.CONTINUOUS,
-      onWillDismiss:((DismissSheetAction) => {
+      preferType: SheetType.CENTER,
+      shadow: ShadowStyle.OUTER_DEFAULT_LG,
+      showClose: false,
+      shouldDismiss: () => {
+      }, //此处置空为防止关闭后模态页面反弹抽搐
+      scrollSizeMode: ScrollSizeMode.CONTINUOUS,
+      onWillDismiss: ((DismissSheetAction) => {
         DismissSheetAction.dismiss()
-        this.getUIContext().animateTo({curve:Personal.springCurve},()=>{
+        this.getUIContext().animateTo({ curve: Personal.springCurve }, () => {
           Show.closeAll()
         })
       }),
-      onDisappear: (() => { }),  //此处为防止关闭后模态页面反弹抽搐
-      onWillSpringBackWhenDismiss:()=>{}  //此处置空为防止关闭后模态页面反弹抽搐
+      onDisappear: (() => {
+      }), //此处为防止关闭后模态页面反弹抽搐
+      onWillSpringBackWhenDismiss: () => {
+      }  //此处置空为防止关闭后模态页面反弹抽搐
     })
     .bindContentCover(!!Show.AniOverlay, this.overlayNode, {
       // 模态页面设置为无转场
       transition: TransitionEffect.IDENTITY,
-      backgroundColor:Color.Transparent,
-      onDisappear:()=>{
+      backgroundColor: Color.Transparent,
+      onDisappear: () => {
         Show.AniOverlay = false
       }
     })
   }
 
   @Builder
-  await(){
-    Column({space:15}){
+  await() {
+    Column({ space: 15 }) {
       Image($r("app.media.startIcon"))
-        .size({width:100,height:100})
+        .size({ width: 100, height: 100 })
       Text("Lookless正在加载中，请稍后...")
         .fontSize(25)
         .fontColor(Color.White)
     }
     .justifyContent(FlexAlign.Center)
-    .size({width:"100%",height:"100%"})
+    .size({ width: "100%", height: "100%" })
   }
 
-  showMutiple(){
+  showMutiple() {
     if (Show.mutiple) {
       this.getUIContext().animateTo({
-        duration:5,
-        onFinish:()=>{
-          animateToImmediately({duration:300,
-            onFinish:()=>{
+        duration: 5,
+        onFinish: () => {
+          animateToImmediately({
+            duration: 300,
+            onFinish: () => {
               this.View = true
-              animateToImmediately({duration:200},()=>{
+              animateToImmediately({ duration: 200 }, () => {
                 this.Mutiple = false
               })
-            }},()=>{
+            }
+          }, () => {
             Show.mutiple = false
           })
         }
-      },()=>{
+      }, () => {
         this.View = true
       })
       return
@@ -218,44 +232,42 @@ struct entry {
   }
 
   @Builder
-  sheet(){
+  sheet() {
     HalfSheet()
   }
 
   @Builder
-  overlayNode(){
-    Column(){
+  overlayNode() {
+    Column() {
       AniOverlay()
     }
   }
-
 }
 
 @ComponentV2
-struct Back{
-  @Require @Param desk:Desktop
-
-  @Local update:number = 0
+struct Back {
+  @Require @Param desk: Desktop
+  @Local update: number = 0
 
   @Monitor("desk")
-  oncahnge(){
-    this.getUIContext().animateTo({duration:500},()=>{
+  oncahnge() {
+    this.getUIContext().animateTo({ duration: 500 }, () => {
       this.update++
     })
   }
 
   build() {
-    if (this.update%2 == 0){
+    if (this.update % 2 == 0) {
       Image(this.desk.Preview)
         .draggable(false)
-        .size({width:"105%",height:"105%"})
-        .foregroundBlurStyle(BlurStyle.Regular,{colorMode:ThemeColorMode.DARK})
+        .size({ width: "105%", height: "105%" })
+        .foregroundBlurStyle(BlurStyle.Regular, { colorMode: ThemeColorMode.DARK })
         .transition(TransitionEffect.opacity(0))
-    }else {
+    } else {
       Image(this.desk.Preview)
         .draggable(false)
-        .size({width:"105%",height:"105%"})
-        .foregroundBlurStyle(BlurStyle.Regular,{colorMode:ThemeColorMode.DARK})
+        .size({ width: "105%", height: "105%" })
+        .foregroundBlurStyle(BlurStyle.Regular, { colorMode: ThemeColorMode.DARK })
         .transition(TransitionEffect.opacity(0))
     }
   }
@@ -264,27 +276,24 @@ struct Back{
 @ObservedV2
 export class AniOverlayCtrl {
   @Trace static currantNode: NodeCtrl | undefined = undefined
-
-  @Trace static x:number = 0
-  @Trace static y:number = 0
+  @Trace static x: number = 0
+  @Trace static y: number = 0
 }
 
 @ComponentV2
-export struct AniOverlay{
-
+export struct AniOverlay {
   build() {
     Stack({ alignContent: Alignment.TopStart }) {
       NodeContainer(AniOverlayCtrl.currantNode)
         .offset({
-          x:`${AniOverlayCtrl.x}px`,
-          y:`${AniOverlayCtrl.y}px`
+          x: `${AniOverlayCtrl.x}px`,
+          y: `${AniOverlayCtrl.y}px`
         })
     }
     .hitTestBehavior(HitTestMode.Block)
     //.backgroundColor(Color.Blue)
-    .size({width:"100%",height:"100%"})
+    .size({ width: "100%", height: "100%" })
   }
-
 }
 
 // Live2D({
