@@ -3,7 +3,7 @@ import PCBackBlur from "../UI/Effect/PCWindowBackBlur"
 
 @ObservedV2
 class _Personal{
-  //@Trace ThemeColor:ResourceColor = $r('app.color.CloudWhite')
+  @Trace ThemeColor:ResourceColor = '#103fb6'
   @Trace BlurNum:number = 0
   @Trace isBlur_Background:boolean = true
   @Trace isBlur_UI:boolean = true

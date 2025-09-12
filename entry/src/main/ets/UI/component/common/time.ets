@@ -28,10 +28,6 @@ export interface customOptions {
 @ObservedV2
 export class TextTimeParam extends NodeParam {
   override readonly type: string = "TextTime"
-  public register = (()=>{
-    NodeCtrl.paramMap.set(this.type,()=>{return new TextTimeParam()})
-    NodeCtrl.builderMap.set(this.type,wrapBuilder<[NodeParam]>(Builder_))
-  })()
 
   @Trace style:string = 'Horizon_mess:2'
   @Trace fontSize:number = 25
@@ -47,7 +43,7 @@ export class TextTimeParam extends NodeParam {
 }
 
 @Builder
-function Builder_(param:NodeParam) {
+export function TextTimeParamBuilder(param:NodeParam) {
   TextTime_({param:param as TextTimeParam})
     .hitTestBehavior(HitTestMode.Transparent)
 }

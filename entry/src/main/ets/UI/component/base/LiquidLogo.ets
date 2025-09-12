@@ -8,7 +8,7 @@ export struct LiquidLogo{
   build() {
     Column(){
       Column()
-        .backgroundEffect({radius:80,brightness:1.05,saturation:1.1})
+        .backgroundEffect({radius:80,brightness:1.05,saturation:1.1,color:"#00000000"})
         .shadow(ShadowStyle.OUTER_DEFAULT_XS)
         .clipShape(new PathShape({commands:commands}))
     }// 缩放什么的放这个层级

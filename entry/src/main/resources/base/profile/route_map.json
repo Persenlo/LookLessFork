@@ -7,6 +7,14 @@
       "data": {
         "description": ""
       }
+    },
+    {
+      "name": "Component_Performance",
+      "pageSourceFile": "src/main/ets/UI/pages/component/data.ets",
+      "buildFunction": "Component_PerformanceBuilder",
+      "data": {
+        "description": ""
+      }
     }
   ]
 }

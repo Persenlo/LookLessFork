@@ -1,5 +1,6 @@
 import { NodeCtrl } from "../../../Class/NodeCtrl"
 import { NavDes } from "../../component/base/NavAnimateBaseV2"
+import { CPUUsageParam } from "../../component/common/performance/CPU"
 import { TextTimeParam } from "../../component/common/time"
 import { ComponentOption, ComponentPreview } from "./ComponentPreview"
 
@@ -44,6 +45,21 @@ export function Component_TimeBuilder(){
   ],
     onAdd:(node)=>{
       (node.param as TextTimeParam).effect.radius = 40
+    }
+  })
+}
+
+@Builder
+export function Component_PerformanceBuilder(){
+  ComponentPreview({
+    nodes:[
+      {
+        title:"CPU",
+        node:new NodeCtrl(new CPUUsageParam()),
+        description:''
+      }
+    ],
+    onAdd:(node)=>{
     }
   })
 }

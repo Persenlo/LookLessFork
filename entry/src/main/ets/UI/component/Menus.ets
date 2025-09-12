@@ -8,13 +8,15 @@ import { NodeParam } from "../../Class/NodeParam"
 import { ForeDrag } from "./base/ForeDrag"
 import { Dot } from '../../Definition/base/Point'
 import { Zone } from '../../Definition/base/Zone'
+import { CPUUsageMenu } from "./common/performance/CPU"
 
 const TAG = "DragMenus"
 
 export type MenuLayoutMode = "t"|"b"|"l"|"r"
 
 const MenuRawSize:Map<string,Size> = new Map([
-  ["TextTime",{width:330,height:250} as Size]
+  ["TextTime",{width:330,height:250} as Size],
+  ["CPUUsage",{width:330,height:150} as Size]
 ])
 
 @Entry
@@ -33,14 +35,7 @@ export struct DragMenus{
     Column(){
       if (this.menuAlignInit(DragCtrl.menuShow)){
         Column(){
-          if (DragCtrl.currantNode == undefined){}
-          else if (DragCtrl.currantNode.type == "TextTime"){
-            TextTimeMenu({node:DragCtrl.currantNode,layoutMode:this.layoutMode})
-          }else if (DragCtrl.currantNode.type == "Live2D"){
-            Column()
-              .size({width:300,height:300})
-              .backgroundColor(Color.Pink)
-          }
+          this.that()
         }
        // .backgroundColor("#270041ff")
         .defaultFocus(true)
@@ -57,8 +52,21 @@ export struct DragMenus{
     .alignItems(this.horizon)
     .justifyContent(this.vertical)
     .onAreaChange((o,area)=>{
-
     })
+  }
+
+  @Builder
+  that(){
+    if (DragCtrl.currantNode == undefined){}
+    else if (DragCtrl.currantNode.type == "TextTime"){
+      TextTimeMenu({node:DragCtrl.currantNode,layoutMode:this.layoutMode})
+    }else if (DragCtrl.currantNode.type == "Live2D"){
+      Column()
+        .size({width:300,height:300})
+        .backgroundColor(Color.Pink)
+    }else if (DragCtrl.currantNode.type == "CPUUsage"){
+      CPUUsageMenu({node:DragCtrl.currantNode,layoutMode:this.layoutMode})
+    }
   }
 
   menuAlignInit(show:boolean):boolean{

@@ -27,13 +27,21 @@ export struct Component_Entry{
 
   @Builder
   select(){
-    Column(){
+    Column({space:15}){
       ActionBox({
         icon:$r('sys.symbol.clock'),
         title:"时钟",
         action:()=>{
           PathSack.Main.pop()
           PathSack.Main.pushPathByName("Component_Time",'')
+        }
+      })
+      ActionBox({
+        icon:$r('sys.symbol.clock'),
+        title:"性能表",
+        action:()=>{
+          PathSack.Main.pop()
+          PathSack.Main.pushPathByName("Component_Performance",'')
         }
       })
     }

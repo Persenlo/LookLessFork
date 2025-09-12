@@ -1,5 +1,29 @@
 import { BuilderNode, NodeController, UIContext } from "@kit.ArkUI";
-import { NodeParam, ParamInstance } from "./NodeParam";
+import { cLog } from "../Util/cLog";
+import { CPUUsageBuilder, CPUUsageParam } from '../UI/component/common/performance/CPU'
+import { TextTimeParam, TextTimeParamBuilder } from '../UI/component/common/time'
+import {  NodeParam, ParamInstance } from "./NodeParam";
+import { Live2DBuilder, Live2DParam } from "../UI/component/common/live2d";
+
+const TAG = "NodeCtrl"
+
+export const ComponentBuilders:([string,WrappedBuilder<[NodeParam]>])[] = [
+  ["TextTime",wrapBuilder<[NodeParam]>(TextTimeParamBuilder)],
+  ["Live2D",wrapBuilder<[NodeParam]>(Live2DBuilder)],
+
+  ["CPUUsage",wrapBuilder<[NodeParam]>(CPUUsageBuilder)],
+]
+
+export const ParamGenerates:([string,()=>NodeParam])[] = [
+  ["ParamInstance",()=>{return new ParamInstance()}],
+  ["TextTime",()=>{return new TextTimeParam()}],
+  ["Live2D",()=>{return new Live2DParam()}],
+
+  ["CPUUsage",()=>{return new CPUUsageParam()}],
+]
+
+
+
 
 export class NodeCtrl extends NodeController {
   public id:string
@@ -8,8 +32,8 @@ export class NodeCtrl extends NodeController {
   public param:NodeParam = new ParamInstance()
   public node: BuilderNode<[NodeParam]> | null = null;
 
-  public static builderMap:Map<string,WrappedBuilder<[NodeParam]>> = new Map()
-  public static paramMap:Map<string,()=>NodeParam> = new Map()
+  public static builderMap:Map<string,WrappedBuilder<[NodeParam]>> = new Map(ComponentBuilders)
+  public static paramMap:Map<string,()=>NodeParam> = new Map(ParamGenerates)
 
   constructor(param:NodeParam) {
     super()
@@ -40,7 +64,9 @@ export class NodeCtrl extends NodeController {
   }
 
 
+
   public static fromJson(json:object):NodeCtrl{
+    cLog.detail(TAG,`type: ${json["type"]}`)
     const obj = (NodeCtrl.paramMap.get(json["type"])??(()=>{return new ParamInstance()}))() as object
     const keys = NodeCtrl.getKeys(obj)
     keys.forEach((prop)=>{
@@ -51,6 +77,7 @@ export class NodeCtrl extends NodeController {
 
   private static getKeys(obj:object){
     const keys = Object.keys(obj)
+    cLog.detail(TAG,`keys: ${JSON.stringify(keys)}`)
     const ignore = ["rectangle","register","id","isDrag"]
     keys.forEach((key,index)=>{
       const prop = key.replace("__ob_","")

@@ -11,10 +11,6 @@ const TAG = "Live2D"
 @ObservedV2
 export class Live2DParam extends NodeParam{
   override type: string = "Live2D"
-  public register = (()=>{
-    NodeCtrl.paramMap.set(this.type,()=>{return new Live2DParam()})
-    NodeCtrl.builderMap.set(this.type,wrapBuilder<[NodeParam]>(Builder_))
-  })()
 
 
   @Trace baseDir:string ="/storage/Users/currentUser/Download/ai.Lookless.Liquid/Resources/"
@@ -56,6 +52,6 @@ export struct Live2D_ {
 }
 
 @Builder
-function Builder_(param:NodeParam) {
+export function Live2DBuilder(param:NodeParam) {
   Live2D_({param:param as Live2DParam})
 }
