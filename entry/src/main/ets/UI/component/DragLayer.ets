@@ -1,9 +1,5 @@
-import { NodeController } from "@ohos.arkui.node"
 import { NodeCtrl } from "../../Class/NodeCtrl"
 import { cLog } from "../../Util/cLog"
-import { get } from "../../Util/SweetMusicController"
-import { TouchEvent } from "@kit.InputKit"
-import { Personal } from "../../Data/Personal"
 import { DeskCtrl } from "../../Class/DeskCtrl"
 import { Zone } from "../../Definition/base/Zone"
 import { Dot } from "../../Definition/base/Point"
@@ -38,6 +34,9 @@ export class DragCtrl{
       nodes[index] = DragCtrl.currantNode
       DragCtrl.currantNode = undefined
       cLog.info(TAG,`node:${nodes[index]?.param.type}${nodes[index]?.param.id} 下树`)
+
+      DeskCtrl.deskCurrant.save()
+
       setTimeout(()=>{
         uiContext.animateTo({duration:200},()=>{
           if (nodes[index] !== undefined) {
@@ -180,7 +179,7 @@ export struct DragLayer{
 
     }
     .size({width:"100%",height:"100%"})
-    .hitTestBehavior(HitTestMode.Transparent)
+    .hitTestBehavior(DragCtrl.currantNode?.param.isDrag??false?HitTestMode.Default : HitTestMode.Transparent)
     .onTouch((event)=>{
         if (event.type == TouchType.Down) {
           if(DragCtrl.currantNode != undefined && !this.judgeFocus(event) ){

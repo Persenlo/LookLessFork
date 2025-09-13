@@ -1,6 +1,7 @@
 {
   "src": [
     "UI/pages/entry",
-    "UI/component/Menus"
+    "UI/component/Menus",
+    "UI/app/app1"
   ]
 }

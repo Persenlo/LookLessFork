@@ -23,6 +23,14 @@
       "data": {
         "description": ""
       }
+    },
+    {
+      "name": "Component_App",
+      "pageSourceFile": "src/main/ets/UI/pages/component/data.ets",
+      "buildFunction": "Component_AppBuilder",
+      "data": {
+        "description": ""
+      }
     }
   ]
 }

@@ -2,7 +2,7 @@ import { NodeCtrl } from "../../Class/NodeCtrl"
 import { cLog } from "../../Util/cLog"
 import { TextTimeMenu } from "./common/time"
 import { DragCtrl } from "./DragLayer"
-import { BuilderNode, componentUtils } from "@kit.ArkUI"
+import { BuilderNode, componentUtils} from "@kit.ArkUI"
 import WindowUtil from "../../Util/WindowUtil"
 import { NodeParam } from "../../Class/NodeParam"
 import { ForeDrag } from "./base/ForeDrag"
@@ -18,8 +18,9 @@ export type MenuLayoutMode = "t" | "b" | "l" | "r"
 const MenuRawSize: Map<string, Size> = new Map([
   ["TextTime", { width: 330, height: 250 } as Size],
   ["CPUUsage", { width: 150, height: 150 } as Size],
-  ["PowerUsage", { width: 150, height: 150 } as Size],
-  ["CloseAppUsage", { width: 0, height: 0 } as Size]
+  ["PowerUsage", { width: 350, height: 250 } as Size],
+  ["CloseAppUsage", { width: 0, height: 0 } as Size],
+  ["App", { width: 1, height: 1 } as Size],
 ])
 
 @Entry
@@ -43,7 +44,7 @@ export struct DragMenus {
         .offset(this.offsets)
         .focusable(true)
         .focusOnTouch(true)
-        .onBlur(() => {
+        .onBlur(()=>{
           DragCtrl.closeMenu()
         })
       }
@@ -52,8 +53,6 @@ export struct DragMenus {
     .size({ width: this.w.toString() + 'px', height: this.h.toString() + 'px' })
     .alignItems(this.horizon)
     .justifyContent(this.vertical)
-    .onAreaChange((o, area) => {
-    })
   }
 
   @Builder

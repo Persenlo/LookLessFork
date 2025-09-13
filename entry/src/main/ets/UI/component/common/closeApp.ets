@@ -36,24 +36,6 @@ export struct CloseAppUsage {
   @Require @Param param: CloseAppUsageParam
   @Local minWidth: number = 0
 
-  aboutToAppear(): void {
-    PerformanceUtil.start()
-    cLog.error(TAG, `cup ${JSON.stringify(this.param)}`)
-  }
-
-  getPluggedTypeIcon(pluggedType: batteryInfo.BatteryPluggedType) {
-    switch (pluggedType) {
-      case batteryInfo.BatteryPluggedType.AC:
-        return $r('sys.symbol.bolt_1')
-      case batteryInfo.BatteryPluggedType.WIRELESS:
-        return $r('sys.symbol.bolt_1_wave_2')
-      case batteryInfo.BatteryPluggedType.USB:
-        return $r('sys.symbol.wired_projection')
-      default:
-        return undefined
-    }
-  }
-
   build() {
     RelativeContainer() {
       SymbolGlyph($r('sys.symbol.house_fill'))

@@ -103,6 +103,7 @@ export struct CPUUsageMenu {
   aboutToAppear(): void {
     this.param = this.node.param as CPUUsageParam
     this._color = this.param.color??"#34ffffff"
+    this._size = this.param.size.width
   }
 
   toHorizon(mode:MenuLayoutMode):HorizontalAlign{
@@ -117,7 +118,7 @@ export struct CPUUsageMenu {
 
 
   build() {
-    Column({space:10}){
+    Column({space:15}){
         Column(){
           Text(`尺寸: ${this._size.toFixed(0)}**`)
             .text4slider()

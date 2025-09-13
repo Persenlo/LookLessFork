@@ -1,5 +1,6 @@
 import { NodeCtrl } from "../../../Class/NodeCtrl"
 import { NavDes } from "../../component/base/NavAnimateBaseV2"
+import { AppParam } from "../../component/common/app"
 import { CloseAppUsageParam } from "../../component/common/closeApp"
 import { CPUUsageParam } from "../../component/common/performance/cpu"
 import { PowerUsageParam } from "../../component/common/performance/power"
@@ -81,6 +82,22 @@ export function Component_CloseAppBuilder(){
       {
         title:"一键退出",
         node:new NodeCtrl(new CloseAppUsageParam()),
+        description:''
+      }
+    ],
+    onAdd:(node)=>{
+    }
+  })
+}
+
+@Builder
+export function Component_AppBuilder(){
+  ComponentPreview({
+    title:"testApp",
+    nodes:[
+      {
+        title:"testApp",
+        node:new NodeCtrl(new AppParam("UI/app/app1")),
         description:''
       }
     ],
