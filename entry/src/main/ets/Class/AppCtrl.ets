@@ -19,7 +19,7 @@ export class AppCtrl{
       }
       AppCtrl.map.set(path,data)
       data.moveWindowTo(300,300);
-      data.resize(300, 300);
+      data.resize(1800, 1200);
       data.setUIContent(path, (err: BusinessError) => {
         if (err.code) {
           cLog.error(TAG,`App:${path} 加载页面失败：${JSON.stringify(err)}`)

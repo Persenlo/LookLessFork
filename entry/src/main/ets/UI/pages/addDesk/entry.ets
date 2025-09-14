@@ -1,11 +1,3 @@
-import { DeskCtrl } from "../../../Class/DeskCtrl"
-import Global from "../../../Data/Global"
-import { ImageUtil } from "../../../Util/imageUtil"
-import { ActionBox } from "../../component/base/ActionBox"
-import { fileIo as fs } from '@kit.CoreFileKit'
-import { cLog } from "../../../Util/cLog"
-import promptAction from "@ohos.promptAction"
-import { ConfirmDialog_Builder } from "../../component/base/theDiaLogs"
 import { deviceInfo } from "@kit.BasicServicesKit"
 import WindowUtil from "../../../Util/WindowUtil"
 import PathSack from "../../../Data/PathSatck"
@@ -15,83 +7,90 @@ import { CounterBox } from "../../component/base/CounterBox"
 const TAG = "AddDesk_Entry"
 
 @ComponentV2
-export struct AddDesk_Entry{
-  @Local tW:number = 0
-  @Local tH:number = 0
-
-
+export struct AddDesk_Entry {
+  @Local initDeviceViewWidth: number = 0
+  @Local initDeviceViewHeight: number = 0
+  @Local currDeviceViewWidth: number = 0
+  @Local currDeviceViewHeight: number = 0
 
   aboutToAppear(): void {
-    this.tW = Math.floor(this.getUIContext().px2vp(WindowUtil.DisplayWidthPx)/50)-1
-    this.tH = Math.floor(this.getUIContext().px2vp(WindowUtil.DisplayHeightPx)/50)-1
+    this.initDeviceViewWidth =
+      this.currDeviceViewWidth = Math.floor(this.getUIContext().px2vp(WindowUtil.DisplayWidthPx) / 50) - 1;
+    this.initDeviceViewHeight =
+      this.currDeviceViewHeight = Math.floor(this.getUIContext().px2vp(WindowUtil.DisplayHeightPx) / 50) - 1;
   }
 
-
   build() {
-    if (WindowUtil.rotation == "vertical" && deviceInfo.deviceType == "phone"){
+    if (WindowUtil.rotation == "vertical" && deviceInfo.deviceType == "phone") {
       NavBase({
-        title:"新建桌面",
-        pageStack:PathSack.Main,
-        content:()=>{this.phone()},
+        title: "新建桌面",
+        pageStack: PathSack.Main,
+        content: () => {
+          this.phone()
+        },
       })
-    }else {
+    } else {
       Nav({
-        Title:"新建桌面",
-        pageStack:PathSack.Main,
-        Content:()=>{this.input()},
-        PlaceHolder:()=>{this.currant()}
+        Title: "新建桌面",
+        pageStack: PathSack.Main,
+        Content: () => {
+          this.input()
+        },
+        PlaceHolder: () => {
+          this.currant()
+        }
       })
     }
   }
 
   @Builder
-  phone(){
-    Column({space:15}){
+  phone() {
+    Column({ space: 15 }) {
       this.currant()
       this.input()
     }
   }
 
   @Builder
-  input(){
-    Column({space:15}){
+  input() {
+    Column({ space: 15 }) {
       CounterBox({
-        num:this.tW,
-        title:"宽度",
-        onAdd:()=>{
-          this.tW++
+        num: this.currDeviceViewWidth,
+        title: "宽度",
+        onAdd: () => {
+          this.currDeviceViewWidth++
         },
-        onReduce:()=>{
-          this.tW--
+        onReduce: () => {
+          this.currDeviceViewWidth--
         }
       })
       CounterBox({
-        num:this.tH,
-        title:"高度",
-        onAdd:()=>{
-          this.tH++
+        num: this.currDeviceViewHeight,
+        title: "高度",
+        onAdd: () => {
+          this.currDeviceViewHeight++
         },
-        onReduce:()=>{
-          this.tH--
+        onReduce: () => {
+          this.currDeviceViewHeight--
         }
       })
     }
-    .size({width:"100%"})
+    .size({ width: "100%" })
     .justifyContent(FlexAlign.Start)
   }
 
   @Builder
-  currant(){
-    Column(){
-      Stack(){
+  currant() {
+    Column() {
+      Stack() {
         Column()
-          .size(this.calP(this.tW*50,this.tH*50))
+          .size(this.calDeviceSize())
           .backgroundColor("#40000000")
           .borderRadius(15)
           .borderWidth(2)
           .borderColor($r("app.color.AdaptiveWB_Transparent"))
         Column()
-          .size(this.calV(this.tW*50,this.tH*50))
+          .size(this.calDesktopSize())
           .backgroundColor($r("app.color.AdaptiveWB_Transparent"))
           .borderRadius(15)
           .borderWidth(2)
@@ -104,51 +103,42 @@ export struct AddDesk_Entry{
     .layoutWeight(1)
     .alignItems(HorizontalAlign.Center)
     .justifyContent(FlexAlign.Center)
-    .constraintSize((WindowUtil.rotation == "vertical" && deviceInfo.deviceType == "phone")?{maxHeight:250}:undefined)
+    .constraintSize((WindowUtil.rotation == "vertical" && deviceInfo.deviceType == "phone") ? { maxHeight: 250 } :
+      undefined)
   }
 
-  calP(vW:number,vH:number):Size{
+  calDeviceSize(): Size {
     let rW = 0 // 手机面
     let rH = 0
     const pW = this.getUIContext().px2vp(WindowUtil.DisplayWidthPx)
     const pH = this.getUIContext().px2vp(WindowUtil.DisplayHeightPx)
-    if ( pH > pW) {
-      rW = pW/pH * 250
+    if (pH > pW) {
+      rW = pW / pH * 250
       rH = 250
-    }else {
+    } else {
       rW = 250
-      rH = pH/pW * 250
+      rH = pH / pW * 250
     }
-    return {width:rW,height:rH}
+    return { width: rW, height: rH }
   }
 
-  calV(vW:number,vH:number):Size{
-    let dW = 0 // 桌面
-    let dH = 0
-    if ( vH > vW) {
-      dW = vW/vH * 250
-      dH = 250
-    }else {
-      dW = 250
-      dH = vH/vW * 250
-    }
-    return {width:dW,height:dH}
-  }
-
-  cal(vW:number,vH:number){
-    let rW = 0
+  calDesktopSize(): Size {
+    let unitLen = 0;
+    let rW = 0 // 手机面
     let rH = 0
     const pW = this.getUIContext().px2vp(WindowUtil.DisplayWidthPx)
     const pH = this.getUIContext().px2vp(WindowUtil.DisplayHeightPx)
-
-    const P = this.calP(vW,vH)
-    const V = this.calV(vW,vH)
-
-    if (vW >= pW) {
-
+    if (pH > pW) {
+      rW = pW / pH * 250
+      rH = 250
+      unitLen = 250 / this.initDeviceViewHeight;
+    } else {
+      rH = pH / pW * 250
+      rW = 250
+      unitLen = 250 / this.initDeviceViewWidth;
     }
-
-
+    rW += (this.currDeviceViewWidth - this.initDeviceViewWidth) * unitLen;
+    rH += (this.currDeviceViewHeight - this.initDeviceViewHeight) * unitLen;
+    return { width: rW, height: rH }
   }
-
 }
