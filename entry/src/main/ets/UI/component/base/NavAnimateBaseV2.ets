@@ -5,6 +5,7 @@ import backgroundBlurModifier from "../../Effect/backGroundEffect"
 import { SymStd } from "./SymStd"
 import { deviceInfo } from "@kit.BasicServicesKit"
 import { cLog } from "../../../Util/cLog"
+import WindowUtil from "../../../Util/WindowUtil"
 
 const TAG = "NavAni"
 
@@ -254,7 +255,7 @@ export struct Nav{
   }
 
   build() {
-    if (deviceInfo.deviceType == "phone"){
+    if (WindowUtil.rotation == "vertical" && deviceInfo.deviceType == "phone"){
       NavBase({
         pageStack:this.pageStack,
         title:this.Title,
@@ -270,7 +271,7 @@ export struct Nav{
           isClose:false,
           transparent:true
         })
-          .size({width:300,height:"100%"})
+          .size({width:"40%",height:"100%"})
 
         NavBase({
           pageStack:this.pageStack,

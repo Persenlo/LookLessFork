@@ -100,8 +100,11 @@ export struct Preview{
   mutiple(){
     this.that(
       $r("sys.symbol.plus"),
-      '新建',
-      ()=>{}
+      '新建桌面',
+      ()=>{
+        HalfSheetCtrl.title = "新建桌面"
+        Show.Sheet = true
+      }
     )
   }
 

@@ -10,6 +10,7 @@ import { deviceInfo } from "@kit.BasicServicesKit"
 import WindowUtil from "../../../Util/WindowUtil"
 import { Nav } from "../../component/base/NavAnimateBaseV2"
 import PathSack from "../../../Data/PathSatck"
+import backgroundBlurModifier from "../../Effect/backGroundEffect"
 
 const TAG = "Background_Entry"
 
@@ -22,12 +23,36 @@ class Back{
 export struct Background_Entry{
 
   build() {
-    Nav({
-      Title:"壁纸",
-      pageStack:PathSack.Main,
-      Content:this.select,
-      PlaceHolder:this.currant
-    })
+    if (WindowUtil.rotation == "vertical" && deviceInfo.deviceType == "phone"){
+      Column({space:10}){
+        ActionBox({
+          icon:$r('sys.symbol.picture_on_square'),
+          title:"从图库添加",
+          action:()=>{``
+            ImageUtil.get5ImagesFromPicker(DeskCtrl.deskCurrant.path+"Pictures/",(paths,err)=>{
+              promptAction.showToast({message:"导入成功！"})
+              if (paths!==undefined) {
+                paths.forEach((path)=>{
+                  DeskCtrl.deskCurrant.background.pictures.push(path)
+                  Back.pictures.push(path)
+                })
+              }
+            })
+          }
+        })
+        this.currant()
+      }
+      .padding({top:20})
+      .attributeModifier(backgroundBlurModifier)
+      .size({width:"100%",height:"100%"})
+    }else {
+      Nav({
+        Title:"壁纸",
+        pageStack:PathSack.Main,
+        Content:this.select,
+        PlaceHolder:this.currant
+      })
+    }
   }
 
   @Builder
@@ -92,7 +117,7 @@ struct PicFlow{
           })
         })
       }
-      .size(deviceInfo.deviceType == "phone"?{width:Math.floor(WindowUtil.Width/150)*155,height:"100%"}:{width:"100%",height:"100%"})
+      .size({width:"100%",height:"100%"})
       .columnsTemplate(deviceInfo.deviceType == "phone"?'repeat(auto-fill,150)':'repeat(auto-fill,210)')
     }
     .layoutWeight(1)

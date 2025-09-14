@@ -26,6 +26,7 @@ import { NodeCtrl } from '../../Class/NodeCtrl'
 import { HalfSheet } from './sheet'
 import { deviceInfo } from '@kit.BasicServicesKit'
 import { XContext } from '../../Util/XContext'
+import WindowUtil from '../../Util/WindowUtil'
 
 const TAG = "entry"
 
@@ -93,8 +94,8 @@ struct entry {
             .offset({ bottom: Show.preview ? 25 : 0 })
             .hitTestBehavior(HitTestMode.Transparent)
             .scale({
-              x: Show.preview ? (Show.mutiple ? 0.597 : 0.75) : 1,
-              y: Show.preview ? (Show.mutiple ? 0.597 : 0.75) : 1
+              x: Show.preview ? (Show.mutiple ? 0.6 : 0.75) : 1,
+              y: Show.preview ? (Show.mutiple ? 0.6 : 0.75) : 1
             })
             .borderRadius(Show.preview ? 25 : 15)
             .borderWidth(Show.preview ? 3 : 0)
@@ -160,8 +161,8 @@ struct entry {
         })
     )
     .bindSheet(!!Show.Sheet, this.sheet(), {
-      height: deviceInfo.deviceType !== "phone" ? "93%" : "80%", //SheetSize.LARGE, 200,SheetSize.MEDIUM
-      width: deviceInfo.deviceType !== "phone" ? "75%" : "100%",
+      height: ( WindowUtil.rotation == "horizon" && deviceInfo.deviceType == "phone"  )? "100%" : "85%",//SheetSize.LARGE, 200,SheetSize.MEDIUM
+      width:( WindowUtil.rotation == "vertical" && deviceInfo.deviceType == "phone"  )? "100%" : "75%",
       backgroundColor: Color.Transparent,
       maskColor: Color.Transparent,
       blurStyle: BlurStyle.NONE,

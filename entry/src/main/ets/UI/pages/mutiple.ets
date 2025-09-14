@@ -95,7 +95,8 @@ export struct Mutiple{
   }
 
   @Builder
-  delete(desk:Desktop,index:number){
+  delete(desk:Desktop,index:number)
+  {
     Column(){
       SymbolGlyph($r("sys.symbol.trash_fill"))
         .fontSize(30)

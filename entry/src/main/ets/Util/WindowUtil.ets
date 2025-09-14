@@ -19,6 +19,7 @@ class _WindowUtil {
   @Trace public DisplayHeightPx:number = 0
   @Trace public ChatPageWidth:number = 0
   @Trace public BottomAvoidHeight:number = 0
+  @Trace public rotation:"horizon"|"vertical" = "vertical"
 
   @Trace public layoutMode:'Phone'|'PC' = 'Phone'
   @Trace public windowState:window.WindowStatusType = window.WindowStatusType.UNDEFINED
@@ -36,14 +37,15 @@ class _WindowUtil {
     Global.UIcontext.getCursorController().setCursor(pointer.PointerStyle.CURSOR_CIRCLE)
 
     this.windowState = this.mainW.getWindowStatus()
+    this.mainW.getPreferredOrientation()
     this.set(this.mainW)
 
     if(deviceInfo.deviceType !== "phone"){
       this.pcMode(context)
     }
     this.updateScreenSize({
-      width:Global.UIcontext.px2vp(this.mainW.getWindowProperties().windowRect.width),
-      height:Global.UIcontext.px2vp(this.mainW.getWindowProperties().windowRect.height)
+      width:this.mainW.getWindowProperties().windowRect.width,
+      height:this.mainW.getWindowProperties().windowRect.height
     })
 
     this.BottomAvoidHeight = Global.UIcontext.px2vp(this.mainW.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR).bottomRect.height)
@@ -63,7 +65,6 @@ class _WindowUtil {
       this.DisplayWidthPx = display.getDisplayByIdSync(id).width
       this.DisplayHeightPx = display.getDisplayByIdSync(id).height
     })
-
     cLog.info(TAG,`设备类型：${deviceInfo.deviceType}`)
   }
 
@@ -113,8 +114,16 @@ class _WindowUtil {
   }
 
   private updateScreenSize(Size:window.Size) {
+    cLog.detail(TAG,`updateWindowSize: ${JSON.stringify(Size)}`)
     WindowUtil.Width = (Global.UIcontext as UIContext).px2vp(Size.width)
     WindowUtil.Height = (Global.UIcontext as UIContext).px2vp(Size.height)
+    this.DisplayWidthPx = display.getDisplayByIdSync(this.mainW?.getWindowProperties().displayId).width
+    this.DisplayHeightPx = display.getDisplayByIdSync(this.mainW?.getWindowProperties().displayId).height
+    if (this.Width > this.Height) {
+      this.rotation = "horizon"
+    }else {
+      this.rotation = "vertical"
+    }
   }
 
 
