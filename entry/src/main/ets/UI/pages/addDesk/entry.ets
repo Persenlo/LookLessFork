@@ -3,6 +3,11 @@ import WindowUtil from "../../../Util/WindowUtil"
 import PathSack from "../../../Data/PathSatck"
 import { Nav, NavBase } from "../../component/base/NavAnimateBaseV2"
 import { CounterBox } from "../../component/base/CounterBox"
+import { ActionBox } from "../../component/base/ActionBox"
+import { ConfirmBox } from "../../component/base/ConfirmBox"
+import { Desktop } from "../../../Class/Desktop"
+import Global from "../../../Data/Global"
+import Show from "../../../Data/Show"
 
 const TAG = "AddDesk_Entry"
 
@@ -72,6 +77,18 @@ export struct AddDesk_Entry {
         },
         onReduce: () => {
           this.currDeviceViewHeight--
+        }
+      })
+      ConfirmBox({
+        title:"确定",
+        action:()=>{
+          const desk = new Desktop()
+          desk.size = { width: this.currDeviceViewWidth, height: this.currDeviceViewHeight }
+          desk.save()
+          Show.Sheet = false
+          animateToImmediately({duration:200},()=>{
+            Global.deskTops.push(desk)
+          })
         }
       })
     }

@@ -29,7 +29,7 @@ export struct ActionBox{
           .fontSize(24)
           .fontColor([$r('app.color.AdaptiveTextColor')])
       }
-      .size({width:'100%,',height:56})
+      .size({height:56})
       .margin({left:15,right:15})
       .backgroundColor($r('app.color.AdaptiveWB_Color'))
       .padding({left:16,right:16, top:10, bottom:10})

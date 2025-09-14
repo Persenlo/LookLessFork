@@ -26,11 +26,7 @@ export class Desktop{
   @Trace public Preview?:PixelMap
 
 
-  @Trace nodes: Array<NodeCtrl |undefined> = [
-    new NodeCtrl(new TextTimeParam()),
-    //new DragMenus_NodeCtrl(new MenusParam()),
-    //new Live2DNodeCtrl(new Live2DParam()),
-  ]
+  @Trace nodes: Array<NodeCtrl |undefined> = []
 
   constructor(toAwait?:boolean,ID?:string) {
     if (toAwait == true) { return }

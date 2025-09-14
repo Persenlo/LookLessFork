@@ -6,6 +6,8 @@ import { CPUUsageParam } from "../../component/common/performance/cpu"
 import { PowerUsageParam } from "../../component/common/performance/power"
 import { TextTimeParam } from "../../component/common/time"
 import { ComponentOption, ComponentPreview } from "./ComponentPreview"
+import { deviceInfo } from "@kit.BasicServicesKit"
+import WindowUtil from "../../../Util/WindowUtil"
 
 
 @Builder
@@ -15,35 +17,35 @@ export function Component_TimeBuilder(){
     nodes:[
     {
       title:"样式一",
-      node:new NodeCtrl(new TextTimeParam("Vertical_text2bottom:2")),
+      node:new NodeCtrl(new TextTimeParam((WindowUtil.rotation == "vertical" && deviceInfo.deviceType == "phone")? "Vertical_text2bottom:2": "Vertical_text2bottom:1")),
       description:''
     },{
     title:"样式二",
-    node:new NodeCtrl(new TextTimeParam("Vertical_text2middle:2")),
+    node:new NodeCtrl(new TextTimeParam((WindowUtil.rotation == "vertical" && deviceInfo.deviceType == "phone")?  "Vertical_text2middle:2" : "Vertical_text2middle:1")),
     description:''
   },{
     title:"样式三",
-    node:new NodeCtrl(new TextTimeParam("Horizon_normal:2")),
+    node:new NodeCtrl(new TextTimeParam( (WindowUtil.rotation == "vertical" && deviceInfo.deviceType == "phone")?  "Horizon_normal:2":"Horizon_normal:1")),
     description:''
   },{
     title:"样式四",
-    node:new NodeCtrl(new TextTimeParam("Horizon_mutiple:2")),
+    node:new NodeCtrl(new TextTimeParam((WindowUtil.rotation == "vertical" && deviceInfo.deviceType == "phone")? "Horizon_mutiple:2":"Horizon_mutiple:1")),
     description:''
   },{
     title:"样式五",
-    node:new NodeCtrl(new TextTimeParam("Horizon_timeAndDate:2")),
+    node:new NodeCtrl(new TextTimeParam((WindowUtil.rotation == "vertical" && deviceInfo.deviceType == "phone")? "Horizon_timeAndDate:2":"Horizon_timeAndDate:1")),
     description:''
   },{
     title:"样式六",
-    node:new NodeCtrl(new TextTimeParam("Horizon_date2left:2")),
+    node:new NodeCtrl(new TextTimeParam((WindowUtil.rotation == "vertical" && deviceInfo.deviceType == "phone")? "Horizon_date2left:2":"Horizon_date2left:1")),
     description:''
   },{
     title:"样式七",
-    node:new NodeCtrl(new TextTimeParam("Horizon_dateInTime:2")),
+    node:new NodeCtrl(new TextTimeParam((WindowUtil.rotation == "vertical" && deviceInfo.deviceType == "phone")? "Horizon_dateInTime:2":"Horizon_dateInTime:1")),
     description:''
   },{
     title:"样式八",
-    node:new NodeCtrl(new TextTimeParam("Horizon_mess:2")),
+    node:new NodeCtrl(new TextTimeParam((WindowUtil.rotation == "vertical" && deviceInfo.deviceType == "phone")? "Horizon_mess:2" : "Horizon_mess:1")),
     description:''
   },
   ],
