@@ -103,8 +103,8 @@ export function Component_AppBuilder(){
         description:''
       },
       {
-        title:"testApp2",
-        node:new NodeCtrl(new AppParam("UI/app/app2",$r("app.media.startIcon"))),
+        title:"计分板",
+        node:new NodeCtrl(new AppParam("UI/app/ScoreBoard",$r("app.media.startIcon"))),
         description:''
       }
     ],

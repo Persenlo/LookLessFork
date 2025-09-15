@@ -1,0 +1,52 @@
+{
+  "color": [
+    {
+      "name": "card_background",
+      "value": "#212224"
+    },
+    {
+      "name": "card_touch_background",
+      "value": "#FF454545"
+    },
+    {
+      "name": "start_window_background",
+      "value": "#FF404040"
+    },
+    {
+      "name": "home_background",
+      "value": "#000000"
+    },
+    {
+      "name": "base_window_background",
+      "value": "#212224"
+    },
+    {
+      "name": "font_3rd",
+      "value": "#FFFFFF"
+    },
+    {
+      "name": "font_2nd",
+      "value": "#FFA2A0A0"
+    },
+    {
+      "name": "button_default",
+      "value": "#FF050505"
+    },
+    {
+      "name": "blur",
+      "value": "#A4393838"
+    },
+    {
+      "name": "button_opacity_1_color",
+      "value": "#A4393838"
+    },
+    {
+      "name": "icon_border",
+      "value": "#FFE3E3E3"
+    },
+    {
+      "name": "canvas_bg",
+      "value": "#dc000000"
+    }
+  ]
+}
