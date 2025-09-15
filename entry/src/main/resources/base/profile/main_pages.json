@@ -3,6 +3,6 @@
     "UI/pages/entry",
     "UI/component/Menus",
     "UI/app/app1",
-    "UI/app/app2"
+    "UI/app/ScoreBoard"
   ]
 }

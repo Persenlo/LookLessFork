@@ -1,0 +1,34 @@
+{
+  "module": {
+    "name": "ScoreBoardEntry",
+    "type": "shared",
+    "deviceTypes": [
+      "phone",
+      "tablet",
+      "2in1",
+    ],
+    "deliveryWithInstall": true,
+    "requestPermissions":[
+      {
+        "name": "ohos.permission.VIBRATE",
+        "reason": "$string:vibrate_reason",
+        "usedScene": {
+          "abilities": [
+            "EntryAbility"
+          ],
+          "when": "always"
+        }
+      },
+      {
+        "name" : "ohos.permission.DISTRIBUTED_DATASYNC",
+        "reason": "$string:distributed_datasync_reason",
+        "usedScene": {
+          "abilities": [
+            "EntryAbility"
+          ],
+          "when": "always"
+        }
+      }
+    ]
+  }
+}

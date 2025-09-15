@@ -1,0 +1,424 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "module description"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "description"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "计分板"
+    },
+    {
+      "name": "history",
+      "value": "记分统计"
+    },
+    {
+      "name": "setting",
+      "value": "设置"
+    },
+    {
+      "name": "mine",
+      "value": "我的"
+    },
+    {
+      "name": "copy_success",
+      "value": "复制成功"
+    },
+    {
+      "name": "copy_fail",
+      "value": "复制失败"
+    },
+    {
+      "name": "app_crash",
+      "value": "嗷，应用发生了崩溃 (T-T)"
+    },
+    {
+      "name": "app_crash_des",
+      "value": "可保存日志并联系开发人员以解决问题"
+    },
+    {
+      "name": "rule_setting",
+      "value": "规则设定"
+    },
+    {
+      "name": "red_group",
+      "value": "红方"
+    },
+    {
+      "name": "blue_group",
+      "value": "蓝方"
+    },
+    {
+      "name": "archive",
+      "value": "归档"
+    },
+    {
+      "name": "next_turn",
+      "value": "下一回合"
+    },
+    {
+      "name": "reset",
+      "value": "重置"
+    },
+    {
+      "name": "next_turn_des",
+      "value": "是否进入下一回合？进入下一回合当前回合将结算，不可更改。"
+    },
+    {
+      "name": "confirm",
+      "value": "确认"
+    },
+    {
+      "name": "cancel",
+      "value": "取消"
+    },
+    {
+      "name": "currentTurn",
+      "value": "当前回合："
+    },
+    {
+      "name": "vibrate_reason",
+      "value": "提供部分按钮的点击振动反馈效果"
+    },
+    {
+      "name": "current",
+      "value": "当前"
+    },
+    {
+      "name": "reset_des",
+      "value": "确认重置计分板吗？当前计分板已记分，重置将清空数据。您可选择保存当前计分板。"
+    },
+    {
+      "name": "confirm_and_save",
+      "value": "确认并保存"
+    },
+    {
+      "name": "reset_ok",
+      "value": "计分板已重置"
+    },
+    {
+      "name": "archive_des",
+      "value": "确认归档计分板吗？归档后该计分板只可读，无法进一步记录。"
+    },
+    {
+      "name": "archive_ok",
+      "value": "计分板已归档"
+    },
+    {
+      "name": "archived",
+      "value": "已归档"
+    },
+    {
+      "name": "vir",
+      "value": "振动"
+    },
+    {
+      "name": "vir_event",
+      "value": "部分按钮点击振动反馈"
+    },
+    {
+      "name": "show",
+      "value": "显示"
+    },
+    {
+      "name": "dark_mode",
+      "value": "深色模式"
+    },
+    {
+      "name": "follow_system",
+      "value": "跟随系统"
+    },
+    {
+      "name": "on",
+      "value": "开启"
+    },
+    {
+      "name": "control",
+      "value": "控制"
+    },
+    {
+      "name": "auto_roate_r",
+      "value": "受限旋转屏幕"
+    },
+    {
+      "name": "auto_roate_r_des",
+      "value": "关闭后，屏幕旋转不受“控制中心-旋转锁定”影响"
+    },
+    {
+      "name": "off",
+      "value": "关闭"
+    },
+    {
+      "name": "general_setting",
+      "value": "全局设置"
+    },
+    {
+      "name": "about",
+      "value": "关于"
+    },
+    {
+      "name": "version_info",
+      "value": "版本信息与功能"
+    },
+    {
+      "name": "rate_us",
+      "value": "为我们评分"
+    },
+    {
+      "name": "email",
+      "value": "电子邮箱"
+    },
+    {
+      "name": "qq",
+      "value": "QQ交流/反馈/内测群"
+    },
+    {
+      "name": "qq_detail",
+      "value": "835854492"
+    },
+    {
+      "name": "bilibili",
+      "value": "Bilibili官方账号"
+    },
+    {
+      "name": "see_us",
+      "value": "关注我们"
+    },
+    {
+      "name": "support_developer",
+      "value": "赞助开发者"
+    },
+    {
+      "name": "support_us",
+      "value": "支持我们"
+    },
+    {
+      "name": "special_thank",
+      "value": "特别鸣谢"
+    },
+    {
+      "name": "user_policy",
+      "value": "用户协议"
+    },
+    {
+      "name": "privacy_policy",
+      "value": "隐私政策"
+    },
+    {
+      "name": "email_detail",
+      "value": "isoneheart@petalmail.com"
+    },
+    {
+      "name": "count",
+      "value": "记分对象数量"
+    },
+    {
+      "name": "base",
+      "value": "基础"
+    },
+    {
+      "name": "count_is_min",
+      "value": "已是最小值"
+    },
+    {
+      "name": "count_is_max",
+      "value": "已是最大值"
+    },
+    {
+      "name": "green_group",
+      "value": "绿方"
+    },
+    {
+      "name": "yellow_group",
+      "value": "黄方"
+    },
+    {
+      "name": "orange_group",
+      "value": "橙方"
+    },
+    {
+      "name": "cyan_group",
+      "value": "青方"
+    },
+    {
+      "name": "purple_group",
+      "value": "紫方"
+    },
+    {
+      "name": "pink_group",
+      "value": "粉方"
+    },
+    {
+      "name": "gary_group",
+      "value": "灰方"
+    },
+    {
+      "name": "rule_setting_des",
+      "value": "规则设定更改后，将在下一个计分板中生效，可点击刷新 󰃜 或归档打开新计分板。"
+    },
+    {
+      "name": "is_bottom",
+      "value": "已经到底啦"
+    },
+    {
+      "name": "so_empty",
+      "value": "这里空空如也"
+    },
+    {
+      "name": "so_clean",
+      "value": "从未如此空旷"
+    },
+    {
+      "name": "continue_scoreboard",
+      "value": "继续记分"
+    },
+    {
+      "name": "copy_scoreboard",
+      "value": "复制计分板"
+    },
+    {
+      "name": "delete",
+      "value": "删除"
+    },
+    {
+      "name": "delete_des",
+      "value": "确认删除该计分板吗？删除后将无法找回。"
+    },
+    {
+      "name": "delete_1_scoreboard",
+      "value": "删除了1个计分板"
+    },
+    {
+      "name": "export",
+      "value": "导出"
+    },
+    {
+      "name": "import",
+      "value": "导入计分板"
+    },
+    {
+      "name": "please_import_by_sbp",
+      "value": "请选则SBP文件导入"
+    },
+    {
+      "name": "import_success",
+      "value": "导入成功"
+    },
+    {
+      "name": "import_fail",
+      "value": "导入失败"
+    },
+    {
+      "name": "score_top",
+      "value": "分数已达上限"
+    },
+    {
+      "name": "support_devoloper_des",
+      "value": "你的赞助，我的动力~"
+    },
+    {
+      "name": "version",
+      "value": "版本"
+    },
+    {
+      "name": "afdian",
+      "value": "爱发电"
+    },
+    {
+      "name": "welcome",
+      "value": "欢迎！"
+    },
+    {
+      "name": "app_saying",
+      "value": "打牌？打球？计分板！"
+    },
+    {
+      "name": "confirm_and_get",
+      "value": "确认并接纳"
+    },
+    {
+      "name": "and",
+      "value": "和"
+    },
+    {
+      "name": "refuse_and_back",
+      "value": "拒绝并退出"
+    },
+    {
+      "name": "agree_and_next",
+      "value": "同意并继续"
+    },
+    {
+      "name": "copy_qq_group_number",
+      "value": "复制群号"
+    },
+    {
+      "name": "goto_qq",
+      "value": "前往QQ"
+    },
+    {
+      "name": "ready",
+      "value": "准备就绪"
+    },
+    {
+      "name": "version_updated",
+      "value": "版本更新啦 (^~^)"
+    },
+    {
+      "name": "distributed_datasync_reason",
+      "value": "自由流转接续计分板"
+    },
+    {
+      "name": "named",
+      "value": "点名表"
+    },
+    {
+      "name": "new_named_table",
+      "value": "新建点名表"
+    },
+    {
+      "name": "import_from_form",
+      "value": "从CSV表格导入"
+    },
+    {
+      "name": "empty_named_table",
+      "value": "空的点名表"
+    },
+    {
+      "name": "add_person",
+      "value": "增加点名人数"
+    },
+    {
+      "name": "delete_person_des",
+      "value": "确定删除该对象吗？"
+    },
+    {
+      "name": "delete_1_person",
+      "value": "删除了1个对象"
+    },
+    {
+      "name": "delete_person_first",
+      "value": "删除了"
+    },
+    {
+      "name": "delete_person_end",
+      "value": "个对象"
+    },
+    {
+      "name": "multiple_choice",
+      "value": "多选"
+    },
+    {
+      "name": "delete_selected_person_des",
+      "value": "确认删除选择的对象吗？"
+    },
+    {
+      "name": "draft",
+      "value": "临时草稿"
+    }
+  ]
+}

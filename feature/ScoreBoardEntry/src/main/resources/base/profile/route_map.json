@@ -1,0 +1,27 @@
+{
+  "routerMap": [
+    {
+      "name": "Mine",
+      "pageSourceFile": "src/main/ets/pages/Mine.ets",
+      "buildFunction": "MineBuilder",
+      "data": {
+        "description": "this is homePage"
+      }
+    },
+    {
+      "name": "Setting",
+      "pageSourceFile": "src/main/ets/pages/Setting.ets",
+      "buildFunction": "SettingBuilder"
+    },
+    {
+      "name": "About",
+      "pageSourceFile": "src/main/ets/pages/About.ets",
+      "buildFunction": "AboutBuilder"
+    },
+    {
+      "name": "Version",
+      "pageSourceFile": "src/main/ets/pages/Version.ets",
+      "buildFunction": "VersionBuilder"
+    }
+  ]
+}
