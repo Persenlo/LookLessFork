@@ -3,6 +3,10 @@
     {
       "name": "app_name",
       "value": "Lookless"
+    },
+    {
+      "name": "app_version",
+      "value": "1.0.0"
     }
   ]
 }

@@ -27,6 +27,8 @@ import { HalfSheet } from './sheet'
 import { deviceInfo } from '@kit.BasicServicesKit'
 import { XContext } from '../../Util/XContext'
 import WindowUtil from '../../Util/WindowUtil'
+import image from '@ohos.multimedia.image'
+import { toVibration } from '../../Util/Vibration'
 
 const TAG = "entry"
 
@@ -48,7 +50,7 @@ struct entry {
   clint: SweetMusicClint | undefined
 
   aboutToAppear() {
-    cLog.error(TAG, `file path: ${Global.FilesURI}`)
+    cLog.info(TAG, `file path: ${Global.FilesURI}`)
     resourceManager.getSystemResourceManager().getSymbol($r("sys.symbol.plus"))
     XContext.init(this.getUIContext());
     Blurs.init(this.getUIContext()).then(() => {
@@ -125,43 +127,73 @@ struct entry {
       DragLayer()
 
       TopBar()
+        .hitTestBehavior(HitTestMode.Transparent)
         .visibility(true ? Visibility.Visible : Visibility.Hidden)
     }
     .size({ width: "100%", height: "100%" })
     .alignContent(Alignment.TopStart)
     .gesture(
-      PinchGesture({ fingers: 2 })
-        .onActionUpdate((event) => {
-          this.pinch = event.scale
-        })
-        .onActionEnd((event: GestureEvent) => {
-          if (this.pinch < 1) {
-            if (!Show.preview) {
-              DeskCtrl.updatePreview(this.getUIContext())
-              animateToImmediately({ duration: 400, curve: Personal.springCurve }, () => {
-                Show.preview = true
-              })
-              return
-            }
-            if (!Show.mutiple) {
-              this.Mutiple = true
-              this.getUIContext().animateTo({
-                duration: 400,
-                onFinish: () => {
-                  this.Mutiple = true
-                  this.View = false
-                },
-              }, () => {
-                DeskCtrl.updatePreview(this.getUIContext())
-                Show.mutiple = true
-              })
-            }
-          }
-          console.info('Pinch end')
-        })
+     GestureGroup(GestureMode.Parallel,
+       PinchGesture({ fingers: 2 })
+         .onActionUpdate((event) => {
+           this.pinch = event.scale
+         })
+         .onActionEnd((event: GestureEvent) => {
+           if (this.pinch < 1) {
+             toVibration()
+             if (!Show.preview) {
+               DeskCtrl.updatePreview(this.getUIContext())
+               animateToImmediately({ duration: 400, curve: Personal.springCurve }, () => {
+                 Show.preview = true
+               })
+               return
+             }
+             if (!Show.mutiple) {
+               this.Mutiple = true
+               this.getUIContext().animateTo({
+                 duration: 400,
+                 onFinish: () => {
+                   this.Mutiple = true
+                   this.View = false
+                 },
+               }, () => {
+                 DeskCtrl.updatePreview(this.getUIContext())
+                 Show.mutiple = true
+               })
+             }
+           }
+           console.info('Pinch end')
+         }),
+       LongPressGesture({ repeat: false })
+         .onAction((event: GestureEvent) => {
+           cLog.detail(TAG,'press')
+           if (event) {
+             toVibration()
+             if (!Show.preview) {
+               DeskCtrl.updatePreview(this.getUIContext())
+               animateToImmediately({ duration: 400, curve: Personal.springCurve }, () => {
+                 Show.preview = true
+               })
+               return
+             }
+             if (!Show.mutiple) {
+               this.Mutiple = true
+               this.getUIContext().animateTo({
+                 duration: 400,
+                 onFinish: () => {
+                   this.Mutiple = true
+                   this.View = false
+                 },
+               }, () => {
+                 DeskCtrl.updatePreview(this.getUIContext())
+                 Show.mutiple = true
+               })
+             }
+           }
+         }))
     )
     .bindSheet(!!Show.Sheet, this.sheet(), {
-      height: ( WindowUtil.rotation == "horizon" && deviceInfo.deviceType == "phone"  )? "100%" : "85%",//SheetSize.LARGE, 200,SheetSize.MEDIUM
+      height: ( WindowUtil.rotation == "horizon" && deviceInfo.deviceType == "phone"  )? "100%" : "93%",//SheetSize.LARGE, 200,SheetSize.MEDIUM
       width:( WindowUtil.rotation == "vertical" && deviceInfo.deviceType == "phone"  )? "100%" : "75%",
       backgroundColor: Color.Transparent,
       maskColor: Color.Transparent,
@@ -258,18 +290,16 @@ struct Back {
   }
 
   build() {
-    if (this.update % 2 == 0) {
+    if (this.update % 2 == 0){
       Image(this.desk.Preview)
         .draggable(false)
         .size({ width: "105%", height: "105%" })
         .foregroundBlurStyle(BlurStyle.Regular, { colorMode: ThemeColorMode.DARK })
-        .transition(TransitionEffect.opacity(0))
-    } else {
+    }else {
       Image(this.desk.Preview)
         .draggable(false)
         .size({ width: "105%", height: "105%" })
         .foregroundBlurStyle(BlurStyle.Regular, { colorMode: ThemeColorMode.DARK })
-        .transition(TransitionEffect.opacity(0))
     }
   }
 }

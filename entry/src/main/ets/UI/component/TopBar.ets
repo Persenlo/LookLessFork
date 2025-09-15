@@ -1,4 +1,6 @@
+import Show from "../../Data/Show";
 import WindowUtil from "../../Util/WindowUtil";
+import { HalfSheetCtrl } from "../pages/sheet";
 import { SymStd } from "./base/SymStd";
 
 
@@ -11,16 +13,9 @@ export struct TopBar{
 
       Row({space:5}){
 
-        if (WindowUtil.freeWindow){
 
-          SymStd({
-            symbol:$r('sys.symbol.minus'),
-            fontColor:["#b2ffffff"],
-            backColor:Color.Transparent,
-            OnClick:async ()=>{
-              WindowUtil.minimize()
-            }
-          })
+
+        if (WindowUtil.freeWindow){
 
           SymStd({
             style:"square",
@@ -34,6 +29,7 @@ export struct TopBar{
           })
         }
       }
+      .hitTestBehavior(HitTestMode.Transparent)
     }
     .padding({right:7})
     .alignItems(VerticalAlign.Center)
@@ -45,10 +41,6 @@ export struct TopBar{
 
   }
 
-  @Builder
-  MainTestPage(){
-    //MainTset()
-  }
 
 
 }

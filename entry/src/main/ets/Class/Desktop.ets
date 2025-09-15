@@ -52,7 +52,7 @@ export class Desktop{
       const path = `${Global.FilesURI}/Desk/${this.id}/Preview.png`
       this.Preview = ImageUtil.getPixelMap(path)
     }catch (err) {
-      cLog.error(TAG,`${this.id} load Preview faile: ${JSON.stringify(err)}`)
+      cLog.error(TAG,`${this.id} 加载预览图失败: ${JSON.stringify(err)}`)
     }
   }
 

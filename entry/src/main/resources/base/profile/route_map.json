@@ -31,6 +31,71 @@
       "data": {
         "description": ""
       }
+    },
+    {
+      "name": "Personal_Entry",
+      "pageSourceFile": "src/main/ets/UI/pages/Setting/personal/entry.ets",
+      "buildFunction": "Personal_EntryBuilder",
+      "data": {
+        "description": ""
+      }
+    },
+    {
+      "name": "Setting_About",
+      "pageSourceFile": "src/main/ets/UI/pages/Setting/about/entry.ets",
+      "buildFunction": "Setting_AboutBuilder",
+      "data": {
+        "description": ""
+      }
+    },
+    {
+      "name": "Setting_Open",
+      "pageSourceFile": "src/main/ets/UI/pages/Setting/about/openProject.ets",
+      "buildFunction": "Setting_OpenBuilder",
+      "data": {
+        "description": ""
+      }
+    },
+    {
+      "name": "Setting_Ours",
+      "pageSourceFile": "src/main/ets/UI/pages/Setting/about/ours.ets",
+      "buildFunction": "Setting_OursBuilder",
+      "data": {
+        "description": ""
+      }
+    },
+    {
+      "name": "Setting_Versions",
+      "pageSourceFile": "src/main/ets/UI/pages/Setting/about/versions.ets",
+      "buildFunction": "Setting_VersionsBuilder",
+      "data": {
+        "description": ""
+      }
+    },
+    {
+      "name": "Setting_Other",
+      "pageSourceFile": "src/main/ets/UI/pages/Setting/other/entry.ets",
+      "buildFunction": "Setting_OtherBuilder",
+      "data": {
+        "description": ""
+      }
+    },
+    {
+      "name": "Setting_Log",
+      "pageSourceFile": "src/main/ets/UI/pages/Setting/other/Log/entry.ets",
+      "buildFunction": "Setting_LogBuilder",
+      "data": {
+        "description": ""
+      }
+    },
+    {
+      "name": "Setting_LogList",
+      "pageSourceFile": "src/main/ets/UI/pages/Setting/other/Log/list.ets",
+      "buildFunction": "Setting_LogListBuilder",
+      "data": {
+        "description": ""
+      }
     }
+
   ]
 }

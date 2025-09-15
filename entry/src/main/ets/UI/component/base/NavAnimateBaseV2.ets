@@ -18,7 +18,7 @@ class NavOper{
 }
 
 export interface MenuParam{
-  icon:string
+  icon:Resource
   onClick:()=>void
 }
 
@@ -43,7 +43,7 @@ export struct NavBase{
   aboutToAppear(): void {
     this.pageStack.setInterception({
       willShow:(from,to,operation)=>{
-        cLog.info(TAG,JSON.stringify(operation))
+        cLog.detail(TAG,`${this.pageStack.getParamByIndex(this.pageStack.size()-1)}  `+JSON.stringify(operation))
         NavOper.value = operation
         if (from == 'navBar') {
           this.getUIContext().animateTo({}, ()=>{this.positionX = -100})
@@ -74,7 +74,7 @@ export struct NavBase{
           Row({space:10}){
             ForEach(this.menu,(theParam:MenuParam)=>{
               SymStd({
-                symbol:$r(theParam.icon),
+                symbol:theParam.icon,
                 OnClick:theParam.onClick
               })
             })
@@ -174,7 +174,7 @@ export struct NavDes{
         Row({space:10}){
           ForEach(this.menu,(theParam:MenuParam)=>{
             SymStd({
-              symbol:$r(theParam.icon),
+              symbol:theParam.icon,
               OnClick:theParam.onClick
             })
           })
@@ -271,7 +271,7 @@ export struct Nav{
           isClose:false,
           transparent:true
         })
-          .size({width:"40%",height:"100%"})
+          .size({width:"35%",height:"100%"})
 
         NavBase({
           pageStack:this.pageStack,

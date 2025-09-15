@@ -3,6 +3,8 @@ import { NavBase } from "../component/base/NavAnimateBaseV2";
 import { AddDesk_Entry } from "./addDesk/entry";
 import { Background_Entry } from "./background/entry";
 import { Component_Entry } from "./component/entry";
+import { More_Entry } from "./More/entry";
+import { Setting_Entry } from "./Setting/entry";
 
 @ObservedV2
 export class HalfSheetCtrl{
@@ -30,7 +32,14 @@ export struct HalfSheet{
       Component_Entry()
     }
     if (HalfSheetCtrl.title == "新建桌面"){
-      AddDesk_Entry()
+      AddDesk_Entry
+      ()
+    }
+    if (HalfSheetCtrl.title == "更多"){
+      More_Entry()
+    }
+    if (HalfSheetCtrl.title == "设置"){
+      Setting_Entry()
     }
   }
 }

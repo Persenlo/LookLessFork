@@ -19,7 +19,7 @@ const MenuRawSize: Map<string, Size> = new Map([
   ["TextTime", { width: 330, height: 250 } as Size],
   ["CPUUsage", { width: 150, height: 150 } as Size],
   ["PowerUsage", { width: 350, height: 250 } as Size],
-  ["CloseAppUsage", { width: 0, height: 0 } as Size],
+  ["CloseAppUsage", { width: 1, height: 1 } as Size],
   ["App", { width: 1, height: 1 } as Size],
 ])
 

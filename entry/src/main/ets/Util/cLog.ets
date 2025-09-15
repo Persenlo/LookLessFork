@@ -18,8 +18,8 @@ export class cLog{
     }
     static detail(TAG:string,str:string) {
         hilog.info(0x1,TAG,'%{public}s',str)
-        if(cLog.errorTimes > 6){
-             cLog.save(TAG,str,'d')
+        if(cLog.errorTimes > 0){
+           cLog.save(TAG,str,'d')
         }
     }
     static error(TAG:string,str:string) {
@@ -33,14 +33,14 @@ export class cLog{
         cLog.errorTimes++
     }
 
-    private static save(TAG:string,str:string,Type:string) {
+    private static save(TAG:string,str:string,Type:string,saveToFile?:boolean) {
       let now = new Date(Date.now())
       cLog.record.push([Type,
 `[${now.getHours()}:${now.getMinutes()}:${now.getSeconds()}]
-[${TAG}] ${str}`])
+    [${TAG}] ${str}`])
       fs.writeSync(cLog.file.fd,
 `[${now.getHours()}:${now.getMinutes()}:${now.getSeconds()}] - ${Type}
-  [${TAG}] ${str}
+    [${TAG}] ${str}
 `)
 
       if (cLog.record.length >1000) {

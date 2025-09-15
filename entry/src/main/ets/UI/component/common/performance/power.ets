@@ -41,7 +41,7 @@ export struct PowerUsage{
 
   aboutToAppear(): void {
     PerformanceUtil.start()
-    cLog.error(TAG,`cup ${JSON.stringify(this.param)}`)
+    //cLog.error(TAG,`cup ${JSON.stringify(this.param)}`)
   }
 
   getPluggedTypeIcon(pluggedType: batteryInfo.BatteryPluggedType){

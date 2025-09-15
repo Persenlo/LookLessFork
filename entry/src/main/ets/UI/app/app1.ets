@@ -14,10 +14,18 @@ export struct App1 {
       AppWindow({
         path:"UI/app/app1",
         icon:$r("app.media.startIcon"),
-        title:'app1'
+        title:'app1',
+        content:()=>{this.content()}
       })
     }.size({ width: "100%", height: "100%" })
   }
+
+  @Builder
+  content(){
+    Text("test")
+      .fontSize(35)
+  }
+
 }
 
 @ComponentV2
@@ -98,6 +106,7 @@ export struct AppWindow {
           })
       }
 
+    if (this.w < 600){
       Row({space:6}){
         if (this.bar){
           // SymStd({
@@ -186,7 +195,7 @@ export struct AppWindow {
           )
         }catch (err) {}
       })
-
+    }
 
 
     }
@@ -197,7 +206,7 @@ export struct AppWindow {
 }
 
 @ComponentV2
-export struct DecorBar {
+struct DecorBar {
   @Require @Param path:string
   @Require @Param title:string
   @Require @Param icon:Resource
@@ -206,6 +215,22 @@ export struct DecorBar {
   @Local isHover: boolean = false
   isClicked: boolean = false
   max:boolean = false
+
+  sX:number = 0
+  sY:number = 0
+
+  oX:number = 0
+  oY:number = 0
+
+  dX:number = 0
+  dY:number = 0
+
+  window?:window.Window
+
+
+  aboutToAppear(): void {
+    this.window = AppCtrl.map.get(this.path)
+  }
 
   click() {
     if (this.isClicked) {
@@ -240,19 +265,19 @@ export struct DecorBar {
         }.hitTestBehavior(HitTestMode.Transparent)
 
         Row({ space: 10 }) {
-          DecorBarButton({
-            //置顶
-            symbol: this.isTop ? $r('sys.symbol.pin_fill') : $r('sys.symbol.pin'),
-            symbolColor: $r('sys.color.font'),
-            symbolColorSelected: $r('sys.color.font'),
-            buttonColorSelected: $r('sys.color.comp_background_tertiary'),
-            symbolSize: 20,
-            buttonSize: 30
-          })
-            .onClick(() => {
-              AppCtrl.map.get(this.path)?.setWindowTopmost(!this.isTop)
-              this.isTop = !this.isTop
-            })
+          // DecorBarButton({
+          //   //置顶
+          //   symbol: this.isTop ? $r('sys.symbol.pin_fill') : $r('sys.symbol.pin'),
+          //   symbolColor: $r('sys.color.font'),
+          //   symbolColorSelected: $r('sys.color.font'),
+          //   buttonColorSelected: $r('sys.color.comp_background_tertiary'),
+          //   symbolSize: 20,
+          //   buttonSize: 30
+          // })
+          //   .onClick(() => {
+          //     AppCtrl.map.get(this.path)?.setWindowTopmost(!this.isTop)
+          //     this.isTop = !this.isTop
+          //   })
 
 
           // DecorBarButton({
@@ -326,7 +351,25 @@ export struct DecorBar {
       .padding({ left: 20, right: 20 })
     }
     .hitTestBehavior(HitTestMode.Transparent)
+    .onTouch((event)=>{
+      if (event.type == TouchType.Down) {
+        this.sX = this.getUIContext().vp2px(event.touches[0].displayX)
+        this.sY = this.getUIContext().vp2px(event.touches[0].displayY)
 
+        this.dX = this.window?.getWindowProperties().windowRect.left??0
+        this.dY = this.window?.getWindowProperties().windowRect.top??0
+
+        return
+      }
+      this.oX = this.getUIContext().vp2px(event.touches[0].displayX) - this.sX
+      this.oY = this.getUIContext().vp2px(event.touches[0].displayY) - this.sY
+      try {
+        this.window?.moveWindowTo(
+          this.dX + this.oX,
+          this.dY + this.oY
+        )
+      }catch (err) {}
+    })
   }
 }
 

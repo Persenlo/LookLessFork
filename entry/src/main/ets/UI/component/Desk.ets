@@ -19,8 +19,6 @@ export struct Desk{
   scroller:Scroller = new Scroller()
 
   aboutToAppear(): void {
-    this.desk.size.width = Math.floor(this.getUIContext().px2vp(WindowUtil.DisplayWidthPx)/50)-1
-    this.desk.size.height = Math.floor(this.getUIContext().px2vp(WindowUtil.DisplayHeightPx)/50)-1
     cLog.detail(TAG,`deskSize: ${JSON.stringify(this.desk.size)}`)
     this.draw = new DotsDraw(this.desk.size,this.getUIContext())
   }

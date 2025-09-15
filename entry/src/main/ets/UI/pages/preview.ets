@@ -39,13 +39,17 @@ export struct Preview{
       //     })
       //   }
       // })
-      // SymStd({
-      //   symbol:$r("sys.symbol.gearshape"),
-      //   backColor: "#32ffffff",
-      //   fontColor:[Color.White]
-      // })
+      SymStd({
+        symbol:$r("sys.symbol.gearshape"),
+        backColor: "#32ffffff",
+        fontColor:[Color.White],
+        OnClick:()=>{
+          HalfSheetCtrl.title = "设置"
+          Show.Sheet = true
+        }
+      })
     }
-    .justifyContent(WindowUtil.freeWindow? FlexAlign.Start : FlexAlign.SpaceBetween)
+    .justifyContent(FlexAlign.Start)
     .padding({left:20,right:20,top:20})
     .size({width:"100%"})
     .alignRules({
@@ -92,7 +96,10 @@ export struct Preview{
     this.that(
       $r("sys.symbol.silent_writing_practice"),
       '更多',
-      ()=>{}
+      ()=>{
+        HalfSheetCtrl.title = "更多"
+        Show.Sheet = true
+      }
     )
   }
 

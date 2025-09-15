@@ -101,6 +101,11 @@ export function Component_AppBuilder(){
         title:"testApp",
         node:new NodeCtrl(new AppParam("UI/app/app1")),
         description:''
+      },
+      {
+        title:"testApp2",
+        node:new NodeCtrl(new AppParam("UI/app/app2",$r("app.media.startIcon"))),
+        description:''
       }
     ],
     onAdd:(node)=>{

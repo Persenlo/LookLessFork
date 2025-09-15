@@ -10,12 +10,14 @@ export class AppCtrl{
 
   static entry(path:string){
     if (AppCtrl.map.has(path)){
+      cLog.detail(TAG,`${path} 已经存在`)
+      AppCtrl.map.get(path)?.showWindow()
       return
     }
     WindowUtil.Stage?.createSubWindowWithOptions("App:"+path, {
       maximizeSupported:true,
       title: "",
-      decorEnabled: true,
+      decorEnabled: false,
       isModal:true
     }).then((data) => {
         AppCtrl.map.set(path,data)
