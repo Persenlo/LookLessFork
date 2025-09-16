@@ -1,4 +1,4 @@
-import { CircleShape, PathShape } from "@kit.ArkUI"
+import { CircleShape, display, PathShape } from "@kit.ArkUI"
 import { BlurText } from "./Text"
 
 
@@ -37,6 +37,8 @@ class bool{
 export struct LiqD{
   @Local bs:bool[] = []
   timer = 0
+  sc = 1
+  of:Position = {x:0,y:0}
   effect:BackgroundEffectOptions = {radius:40,saturation:1.4,brightness:1.3,color: "#19ffffff"
   }
 
@@ -58,6 +60,11 @@ export struct LiqD{
         },100*index)
       })
     },2000)
+
+    this.sc = display.getDefaultDisplaySync().densityDPI/300
+    this.of.x = (display.getDefaultDisplaySync().densityDPI - 300)/7
+    this.of.y = (display.getDefaultDisplaySync().densityDPI - 300)/7
+    console.error(`of: ${JSON.stringify(this.of)}`)
   }
 
   aboutToDisappear(): void {
@@ -82,7 +89,6 @@ export struct LiqD{
         },(b:bool,index:number)=>{return `${b.color}${b.size}${index}`})
       }
       .layoutWeight(1)
-
       .foregroundBlurStyle(BlurStyle.Thin)
 
       Row(){
@@ -91,8 +97,9 @@ export struct LiqD{
             .backgroundEffect(this.effect)
             .shadow(ShadowStyle.OUTER_DEFAULT_XS)
             .clipShape(new PathShape({commands:commands}))
-            .offset({x:-5})
+            .offset(this.of)
             .size({width:80,height:80})
+            .scale({x:this.sc,y:this.sc})
         }
         BlurText({
           text:"LiqD",
