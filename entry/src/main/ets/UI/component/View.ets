@@ -27,19 +27,7 @@ export struct View{
 
   @Builder
   back(){
-    Swiper(){
-      ForEach(DeskCtrl.deskCurrant.background.pictures,(picPath:string)=>{
-        Image("file://"+picPath)
-        .draggable(false)
-        .size({width:"100%",height:"100%"})
-      })
-    }
-    .size({width:"100%",height:"100%"})
-    .interval(5000)
-    .autoPlay(true)
-    .loop(true)
-    .duration(400)
-    .curve(curves.springMotion(0.560,1.1))
-    .indicator(false)
+    NodeContainer(DeskCtrl.deskCurrant.background.node)
+      .size({width:"100%",height:"100%"})
   }
 }

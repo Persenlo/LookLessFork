@@ -1,13 +1,13 @@
 import { Dot } from '../Definition/base/Point'
 import { fileIo as fs } from '@kit.CoreFileKit'
 import { JSON } from '@kit.ArkTS'
+import { NodeCtrl } from './NodeCtrl'
+import { AlbumParam } from '../UI/component/background/album'
 
 @ObservedV2
 export class BackGround{
   @Trace pictures:string[] = []
-  @Trace color:string = '#ff000000'
-  @Trace offset:Dot.Point = {x:0,y:0}
-  @Trace scale:number = 1
+  @Trace node:NodeCtrl = new NodeCtrl(new AlbumParam())
 
   constructor(path?:string,json?:object) {
     if (path==undefined){ return }
@@ -20,19 +20,13 @@ export class BackGround{
     })
 
     if (json != undefined) {
-      this.color = json["color"]
-      this.offset = json["offset"]
-      this.scale = json["scale"]
+      this.node = NodeCtrl.fromJson(json)
     }
 
   }
 
   toJson(){
-    const json = JSON.parse("{}") as object
-    json["color"] = this.color
-    json["offset"] = this.offset
-    json["scale"] = this.scale
-    return JSON.stringify(json)
+    return this.node.toJson()
   }
 
 }

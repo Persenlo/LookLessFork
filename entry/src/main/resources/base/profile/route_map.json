@@ -91,11 +91,22 @@
     {
       "name": "Setting_LogList",
       "pageSourceFile": "src/main/ets/UI/pages/Setting/other/Log/list.ets",
-      "buildFunction": "Setting_LogListBuilder",
-      "data": {
-        "description": ""
-      }
+      "buildFunction": "Setting_LogListBuilder"
+    },
+    {
+      "name": "OOBE_Agreement",
+      "pageSourceFile": "src/main/ets/UI/pages/OOBE/Agreement.ets",
+      "buildFunction": "OOBE_AgreementBuilder"
+    },
+    {
+      "name": "OOBE_HowTo",
+      "pageSourceFile": "src/main/ets/UI/pages/OOBE/HowTo.ets",
+      "buildFunction": "OOBE_HowToBuilder"
+    },
+    {
+      "name": "OOBE_Welcome",
+      "pageSourceFile": "src/main/ets/UI/pages/OOBE/Welcome.ets",
+      "buildFunction": "OOBE_WelcomeBuilder"
     }
-
   ]
 }

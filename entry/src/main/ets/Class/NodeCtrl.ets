@@ -7,6 +7,7 @@ import { Live2DBuilder, Live2DParam } from "../UI/component/common/live2d";
 import { PowerUsageBuilder, PowerUsageParam } from "../UI/component/common/performance/power";
 import { CloseAppUsageBuilder, CloseAppUsageParam } from "../UI/component/common/closeApp";
 import { AppBuilder, AppParam } from "../UI/component/common/app";
+import { AlbumBuilder, AlbumParam } from "../UI/component/background/album";
 
 const TAG = "NodeCtrl"
 
@@ -19,6 +20,8 @@ export const ComponentBuilders:([string,WrappedBuilder<[NodeParam]>])[] = [
 
   ["CloseAppUsage",wrapBuilder<[NodeParam]>(CloseAppUsageBuilder)],
   ["App",wrapBuilder<[NodeParam]>(AppBuilder)],
+
+  ["Album",wrapBuilder<[NodeParam]>(AlbumBuilder)],
 ]
 
 export const ParamGenerates:([string,()=>NodeParam])[] = [
@@ -31,6 +34,8 @@ export const ParamGenerates:([string,()=>NodeParam])[] = [
 
   ["CloseAppUsage",()=>{return new CloseAppUsageParam()}],
   ["App",()=>{return new AppParam('')}],
+
+  ["Album",()=>{return new AlbumParam()}],
 ]
 
 

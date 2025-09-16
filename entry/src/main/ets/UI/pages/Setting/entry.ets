@@ -36,15 +36,15 @@ export struct Setting_Entry {
   @Builder
   content() {
     Column({ space: 15 }) {
-      ActionBox({
-        title:"个性化",
-        icon:$r("sys.symbol.brush_fill"),
-        describe:"显示方向等",
-        action:()=>{
-          PathSack.Main.pop()
-          PathSack.Main.pushPathByName("Personal_Entry",'')
-        }
-      })
+      // ActionBox({
+      //   title:"个性化",
+      //   icon:$r("sys.symbol.brush_fill"),
+      //   describe:"显示方向等",
+      //   action:()=>{
+      //     PathSack.Main.pop()
+      //     PathSack.Main.pushPathByName("Personal_Entry",'')
+      //   }
+      // })
 
       ActionBox({
         title:"其他",

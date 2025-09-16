@@ -10,7 +10,7 @@ import { command, get, SweetMusicClint, SweetMusicSever } from '../../Util/Sweet
 import { cLog } from '../../Util/cLog'
 import { drawing } from '@kit.ArkGraphics2D'
 import { fileIo as fs, fileUri } from "@kit.CoreFileKit"
-import { DragLayer } from '../component/DragLayer'
+import { DragCtrl, DragLayer } from '../component/DragLayer'
 import { Dot } from '../../Definition/base/Point'
 import { View } from '../component/View'
 import { Preview } from './preview'
@@ -23,7 +23,7 @@ import { Desktop } from '../../Class/Desktop'
 import { Mutiple } from './mutiple'
 import { LiquidLogo } from 'blurs/src/main/ets/Component/LiquidLogo'
 import { NodeCtrl } from '../../Class/NodeCtrl'
-import { HalfSheet } from './sheet'
+import { HalfSheet, HalfSheetCtrl } from './sheet'
 import { deviceInfo } from '@kit.BasicServicesKit'
 import { XContext } from '../../Util/XContext'
 import WindowUtil from '../../Util/WindowUtil'
@@ -62,6 +62,10 @@ struct entry {
         animateToImmediately({ duration: 200 }, () => {
           this.AppInitDone = true
         })
+        // setTimeout(()=>{
+        //   HalfSheetCtrl.title = "OOBE"
+        //   Show.Sheet = true
+        // },50)
       })
   }
 
@@ -167,6 +171,9 @@ struct entry {
        LongPressGesture({ repeat: false })
          .onAction((event: GestureEvent) => {
            cLog.detail(TAG,'press')
+           if (DragCtrl.currantNode?.param.isDrag == true){
+             return
+           }
            if (event) {
              toVibration()
              if (!Show.preview) {

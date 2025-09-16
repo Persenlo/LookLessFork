@@ -2,6 +2,7 @@ import { CustomContentDialog, promptAction } from '@kit.ArkUI'
 import { LiqD } from 'blurs/src/main/ets/Component/LiqD';
 import PathSack from '../../../../Data/PathSatck';
 import { CopyToPasteboard } from '../../../../Util/CopyToPastboard';
+import { ActionBox } from '../../../component/base/ActionBox';
 import { NavDes } from "../../../component/base/NavAnimateBaseV2";
 
 @Builder
@@ -57,7 +58,7 @@ struct Setting_About {
         // logo区
         Column(){
           Image($r('app.media.startIcon'))
-            .width(80)
+            .width(150)
             .margin({bottom:8})
             .borderRadius(20)
             .clickEffect({level:ClickEffectLevel.LIGHT,scale:0.9})
@@ -79,47 +80,47 @@ struct Setting_About {
             })
 
           Text('LookLess')
-            .fontSize(20)
-            .fontWeight(FontWeight.Medium)
+            .fontSize(35)
+            .fontWeight(FontWeight.Bolder)
             .margin({bottom:4})
           Text(){
             Span('版本：')
             Span($r('app.string.app_version'))
           }
-          .fontSize(14)
+          .fontSize(18)
           .fontColor('#606162')
           .fontWeight(FontWeight.Regular)
         }
         .padding({top:16,bottom:16})
 
-        // 中上两个
-        Column(){
-          this.Box_About('特别鸣谢',()=>{PathSack.Main.pushPathByName('Setting_Ours','')})
-          this.X_Divider()
-          this.Box_About('开源项目引用',()=>{PathSack.Main.pushPathByName('Setting_Open','')})
-        }
-        .backgroundColor($r('app.color.AdaptiveWB_Color'))
-        .padding({left:12,right:12}) // 这里少，没抽离，方便看
-        .borderRadius(24)
-
-        // 中下四个
-        Column(){
-          this.Box_About('历史版本',()=>{PathSack.Main.pushPathByName('Setting_Versions','')})
-          this.X_Divider()
-          this.Box_About('电子邮件',()=>{CopyToPasteboard('liquidstudio@163.com')})
-          this.X_Divider()
-          this.Box_About('交流反馈群',()=>{CopyToPasteboard('982227756')})
-          // this.X_Divider()
-          // this.Box_About('MeoW频道',)
-          // this.theDivider()
-          // this.Box_Normal('打赏开发者','')
-
-        }
-        .backgroundColor($r('app.color.AdaptiveWB_Color'))
-        .padding({left:12,right:12}) // 这里少，没抽离，方便看
-        .borderRadius(24)
+        ActionBox({
+          icon:$r("sys.symbol.flower"),
+          title:"特别鸣谢",
+          action:()=>{PathSack.Main.pushPathByName('Setting_Ours','')}
+        })
+        ActionBox({
+          icon:$r("sys.symbol.globe_badge_heart"),
+          title:"开源项目引用",
+          action:()=>{PathSack.Main.pushPathByName('Setting_Open','')}
+        })
+        ActionBox({
+          icon:$r("sys.symbol.book_1"),
+          title:"历史版本",
+          action:()=>{PathSack.Main.pushPathByName('Setting_Versions','')}
+        })
+        ActionBox({
+          icon:$r("sys.symbol.envelope_on_envelope_badge_arrow_left"),
+          title:"电子邮件",
+          action:()=>{CopyToPasteboard('liquidstudio@163.com')}
+        })
+        ActionBox({
+          icon:$r("sys.symbol.portrait_3_fill"),
+          title:"交流反馈群",
+          action:()=>{CopyToPasteboard('982227756')}
+        })
 
         LiqD()
+          .margin({left:15,right:15})
 
         // 底部
         Column({space:8}){
@@ -137,10 +138,9 @@ struct Setting_About {
           this.Box_bottom('郴州液态科技有限公司 版权所有 © 2025','#919293',()=>{})
         }
       }
-
     }
     .scroll_S()
-    .padding({left:16,right:16,top:8,bottom:8})
+    .padding({top:20,bottom:20})
 
   }
 

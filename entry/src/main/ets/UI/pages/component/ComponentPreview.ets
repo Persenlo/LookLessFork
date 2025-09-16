@@ -9,6 +9,7 @@ import { DeskCtrl } from "../../../Class/DeskCtrl"
 import { NodeCtrl } from "../../../Class/NodeCtrl"
 import { NavDes } from "../../component/base/NavAnimateBaseV2"
 import { Personal } from "../../../Data/Personal"
+import { ConfirmBox } from "../../component/base/ConfirmBox"
 
 export interface ComponentOption{
   node:NodeCtrl|undefined
@@ -21,7 +22,6 @@ export interface ComponentOption{
 export struct ComponentPreview{
   @Param title:string = ""
   @Param nodes:ComponentOption[] = []
-
   @Event onAdd?:(nodes:NodeCtrl)=>void
 
   build() {
@@ -69,53 +69,49 @@ struct that{
       Column(){
         NodeContainer(this.node)
           .id("ComponentPreview"+this.title)
-        //.constraintSize({minHeight:400})
       }
       .layoutWeight(1)
       .alignItems(HorizontalAlign.Center)
       .justifyContent(FlexAlign.Center)
 
-      Button(){
-        Text("添加")
-          .fontSize(24)
-          .fontWeight(500)
-          .fontColor(Color.White)
-      }
-      .size({width:"80%",height:45})
-      .onClick(()=>{
-        if (this.node !== undefined) {
-          const re = this.getUIContext().getComponentUtils().getRectangleById("ComponentPreview"+this.title)
-          Show.AniOverlay = true
-          AniOverlayCtrl.currantNode = this.node
-          this.node = undefined
-          AniOverlayCtrl.x = re.screenOffset.x
-          AniOverlayCtrl.y = re.screenOffset.y + WindowUtil.DisplayHeightPx*(deviceInfo.deviceType !== "phone" ? 0.07 :0.2)
-          Show.Sheet = false
-          setTimeout(()=>{
-            this.getUIContext().animateTo({
-              duration:400,
-              curve:Personal.springCurve,
-              onFinish:()=>{
-                const node = AniOverlayCtrl.currantNode
-                AniOverlayCtrl.currantNode = undefined
-                if (node !== undefined) {
-                  node.param.position = {x:0,y:0}
+      ConfirmBox({
+        title:"添加",
+        action:()=>{
+          if (this.node !== undefined) {
+            const re = this.getUIContext().getComponentUtils().getRectangleById("ComponentPreview"+this.title)
+            Show.AniOverlay = true
+            AniOverlayCtrl.currantNode = this.node
+            this.node = undefined
+            AniOverlayCtrl.x = re.screenOffset.x
+            AniOverlayCtrl.y = re.screenOffset.y + WindowUtil.DisplayHeightPx*(deviceInfo.deviceType !== "phone" ? 0.07 :0.2)
+            Show.Sheet = false
+            setTimeout(()=>{
+              this.getUIContext().animateTo({
+                duration:400,
+                curve:Personal.springCurve,
+                onFinish:()=>{
+                  const node = AniOverlayCtrl.currantNode
+                  AniOverlayCtrl.currantNode = undefined
+                  if (node !== undefined) {
+                    node.param.position = {x:0,y:0}
+                  }
+                  if (this.onAdd !== undefined) {
+                    this.onAdd(node)
+                  }
+                  DeskCtrl.deskCurrant.nodes.push(node)
+                  Show.AniOverlay = false
+                  DeskCtrl.deskCurrant.save()
                 }
-                if (this.onAdd !== undefined) {
-                  this.onAdd(node)
-                }
-                DeskCtrl.deskCurrant.nodes.push(node)
-                Show.AniOverlay = false
-                DeskCtrl.deskCurrant.save()
-              }
-            },()=>{
-              Show.preview = false
-              AniOverlayCtrl.x = (WindowUtil.DisplayWidthPx - this.getUIContext().vp2px(DeskCtrl.deskCurrant.size.width*50))/2
-              AniOverlayCtrl.y = (WindowUtil.DisplayHeightPx - this.getUIContext().vp2px(DeskCtrl.deskCurrant.size.height*50))/2
-            })
-          },100)
+              },()=>{
+                Show.preview = false
+                AniOverlayCtrl.x = (WindowUtil.DisplayWidthPx - this.getUIContext().vp2px(DeskCtrl.deskCurrant.size.width*50))/2
+                AniOverlayCtrl.y = (WindowUtil.DisplayHeightPx - this.getUIContext().vp2px(DeskCtrl.deskCurrant.size.height*50))/2
+              })
+            },100)
+          }
         }
       })
+
     }
     .padding({top:25,bottom:25})
     .size({width:"100%",height:"100%"})

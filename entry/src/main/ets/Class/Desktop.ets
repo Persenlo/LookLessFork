@@ -25,10 +25,13 @@ export class Desktop{
   @Trace public background:BackGround = new BackGround()
   @Trace public Preview?:PixelMap
 
-
   @Trace nodes: Array<NodeCtrl |undefined> = []
 
+
+
+
   constructor(toAwait?:boolean,ID?:string) {
+
     if (toAwait == true) { return }
     if (ID != undefined) { this.id = ID }
     //return
@@ -43,7 +46,6 @@ export class Desktop{
     this.nodes = Desktop.jsonToNode(json["nodes"] as object[])
     this.background = new BackGround(path,json["background"])
   }
-
 
 
   async updatePreview(){

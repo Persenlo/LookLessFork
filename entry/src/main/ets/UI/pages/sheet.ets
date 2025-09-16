@@ -4,6 +4,7 @@ import { AddDesk_Entry } from "./addDesk/entry";
 import { Background_Entry } from "./background/entry";
 import { Component_Entry } from "./component/entry";
 import { More_Entry } from "./More/entry";
+import { OOBE_Entry } from "./OOBE/entry";
 import { Setting_Entry } from "./Setting/entry";
 
 @ObservedV2
@@ -40,6 +41,9 @@ export struct HalfSheet{
     }
     if (HalfSheetCtrl.title == "设置"){
       Setting_Entry()
+    }
+    if (HalfSheetCtrl.title == "OOBE"){
+      OOBE_Entry()
     }
   }
 }

@@ -16,6 +16,7 @@ export class AppParam extends NodeParam {
   constructor(path:string,image?:Resource) {
     super()
     this.path = path
+    this.image = image??$r("app.media.startIcon")
     this.size = {width:2,height:2}
   }
 }

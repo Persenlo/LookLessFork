@@ -37,7 +37,7 @@ export struct Component_Entry{
         }
       })
       ActionBox({
-        icon:$r('sys.symbol.clock'),
+        icon:$r('sys.symbol.average_pace'),
         title:"性能仪表盘",
         action:()=>{
           PathSack.Main.pop()
@@ -45,7 +45,7 @@ export struct Component_Entry{
         }
       })
       ActionBox({
-        icon:$r('sys.symbol.clock'),
+        icon:$r('sys.symbol.house'),
         title:"一键退出",
         action:()=>{
           PathSack.Main.pop()
@@ -53,8 +53,8 @@ export struct Component_Entry{
         }
       })
       ActionBox({
-        icon:$r('sys.symbol.clock'),
-        title:"testApp",
+        icon:$r('sys.symbol.text_clipboard'),
+        title:"计分板",
         action:()=>{
           PathSack.Main.pop()
           PathSack.Main.pushPathByName("Component_App",'')

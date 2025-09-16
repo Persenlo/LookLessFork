@@ -43,7 +43,7 @@ export struct LiqD{
   }
 
   aboutToAppear(): void {
-    for (let i = 0;i < 10; i++){
+    for (let i = 0;i < 15; i++){
       this.bs.push(new bool())
     }
     this.timer = setInterval(()=>{
