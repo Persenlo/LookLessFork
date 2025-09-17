@@ -29,6 +29,7 @@ import { XContext } from '../../Util/XContext'
 import WindowUtil from '../../Util/WindowUtil'
 import image from '@ohos.multimedia.image'
 import { toVibration } from '../../Util/Vibration'
+import { common } from '@kit.AbilityKit'
 
 const TAG = "entry"
 
@@ -57,15 +58,20 @@ struct entry {
       this.BlurInitDone = true
       cLog.info(TAG, "blurs init done")
     });
-    AppInit()
+    AppInit(this.getUIContext())
       .then(() => {
         animateToImmediately({ duration: 200 }, () => {
           this.AppInitDone = true
         })
-        // setTimeout(()=>{
-        //   HalfSheetCtrl.title = "OOBE"
-        //   Show.Sheet = true
-        // },50)
+        if (!Global.isOOBE) {
+          setTimeout(()=>{
+            HalfSheetCtrl.title = "OOBE"
+            Show.Sheet = true
+          },50)
+        }
+      })
+      .catch((err:Error)=>{
+
       })
   }
 
@@ -201,7 +207,7 @@ struct entry {
     )
     .bindSheet(!!Show.Sheet, this.sheet(), {
       height: ( WindowUtil.rotation == "horizon" && deviceInfo.deviceType == "phone"  )? "100%" : "93%",//SheetSize.LARGE, 200,SheetSize.MEDIUM
-      width:( WindowUtil.rotation == "vertical" && deviceInfo.deviceType == "phone"  )? "100%" : "75%",
+      width:( WindowUtil.rotation == "vertical" && deviceInfo.deviceType == "phone"  )? "100%" : "76%",
       backgroundColor: Color.Transparent,
       maskColor: Color.Transparent,
       blurStyle: BlurStyle.NONE,

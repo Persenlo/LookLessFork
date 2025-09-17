@@ -39,8 +39,7 @@ export struct LiqD{
   timer = 0
   sc = 1
   of:Position = {x:0,y:0}
-  effect:BackgroundEffectOptions = {radius:40,saturation:1.4,brightness:1.3,color: "#19ffffff"
-  }
+  effect:BackgroundEffectOptions = {radius:40,saturation:1.4,brightness:1.3,color: "#19ffffff" }
 
   aboutToAppear(): void {
     for (let i = 0;i < 15; i++){

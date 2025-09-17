@@ -4,6 +4,7 @@ export struct ActionBox{
   @Require @Param icon:Resource
   @Require @Param title:string
   @Param describe?:string = undefined
+  @Param check:boolean = false
   @Event action?:()=>void
 
   build() {
@@ -31,9 +32,13 @@ export struct ActionBox{
       }
       .size({height:56})
       .margin({left:15,right:15})
-      .backgroundColor($r('app.color.AdaptiveWB_Color'))
       .padding({left:16,right:16, top:10, bottom:10})
       .borderRadius(24)
       .onClick(this.action)
+
+      .backgroundColor(this.check?$r("app.color.AdaptiveWB_Transparent"):$r('app.color.AdaptiveWB_Color'))
+      .borderWidth(this.check?3:undefined)
+      .borderColor(this.check?$r('app.color.AdaptiveWB_Color'):undefined)
+
   }
 }

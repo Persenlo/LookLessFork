@@ -6,15 +6,16 @@ import { cLog } from "../../Util/cLog"
 import WindowUtil from "../../Util/WindowUtil"
 import { SymStd } from "../component/base/SymStd"
 import { HalfSheet, HalfSheetCtrl } from "./sheet"
-import deviceInfo from "@ohos.deviceInfo"
-import { NodeCtrl } from "../../Class/NodeCtrl"
-import { get } from "../../Util/SweetMusicController"
-import { LengthMetrics, LengthMetricsUnit, LengthUnit } from "@ohos.arkui.node"
+import { fileIo as fs } from '@kit.CoreFileKit'
+import { promptAction } from "@kit.ArkUI"
+import { ConfirmDialog_Builder } from "../component/base/theDiaLogs"
+import { DeskCtrl } from "../../Class/DeskCtrl"
 
 const TAG = "Preview"
 
 @ComponentV2
 export struct Preview{
+  theDialogID:number = 0
 
   build() {
     RelativeContainer(){
@@ -113,6 +114,26 @@ export struct Preview{
         Show.Sheet = true
       }
     )
+
+    this.that(
+      $r("sys.symbol.xmark"),
+      '删除该桌面',
+      ()=>{
+        let index = -1
+        Global.deskTops.forEach((d,i)=>{
+          if (d.id == DeskCtrl.deskCurrant.id) {
+            index = i
+          }
+        })
+        if (index !== -1) {
+          promptAction.openCustomDialog({builder:()=>{this.theDeleteDialog(DeskCtrl.deskCurrant,index)}})
+            .then((id)=>{
+              this.theDialogID = id
+            })
+          cLog.detail(TAG,'delete')
+        }
+      }
+    )
   }
 
   @Builder
@@ -136,4 +157,27 @@ export struct Preview{
     ))
   }
 
+  @Builder
+  theDeleteDialog(desk:Desktop,index:number){
+    ConfirmDialog_Builder({
+      operation:'删除',
+      yesFunc:()=>{
+        animateToImmediately({duration:200},()=>{
+          Global.deskTops.splice(index,1)
+        })
+        fs.rmdir(`${Global.FilesURI}/Desk/${desk.id}`).then(()=>{
+          promptAction.closeCustomDialog(this.theDialogID)
+          promptAction.showToast({message:'删除成功！'})
+        }).catch((err:Error)=>{
+          promptAction.closeCustomDialog(this.theDialogID)
+          promptAction.showToast({message:`删除失败！err：${JSON.stringify(err)}`})
+        })
+      },
+      notFunc:()=>{
+        promptAction.closeCustomDialog(this.theDialogID)
+      },
+      Symbol:$r('sys.symbol.rectangle_3_group'),
+      item:desk.name
+    })
+  }
 }

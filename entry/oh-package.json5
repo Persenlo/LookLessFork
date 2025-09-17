@@ -8,7 +8,7 @@
   "dependencies": {
     "live2d": "file:../feature/Live2d",
     "blurs" : "file:../feature/Blurs",
-    "ScoreBoardEntry": "file:../feature/ScoreBoardEntry"
+    "score_board_entry": "file:../feature/ScoreBoardEntry"
   }
 }
 

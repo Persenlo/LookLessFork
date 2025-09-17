@@ -7,6 +7,7 @@ import { cLog } from "../../Util/cLog"
 import { Dot } from "../../Definition/base/Point"
 import { vibrator } from "@kit.SensorServiceKit"
 import { BusinessError } from "@kit.BasicServicesKit"
+import { toVibration } from "../../Util/Vibration"
 
 
 const TAG = "Desk"
@@ -60,10 +61,10 @@ export struct Desk{
             .onAction((event: GestureEvent) => {
               cLog.detail(TAG,'press')
               if (event && node) {
-                node.param.updateRectangle(this.getUIContext())
-                DragCtrl.moveTo(this.getUIContext(),node)
-                vibrator.startVibration({type:"preset",effectId:'h'},{usage:'notification'},(e:BusinessError)=>{
-                })
+                try {
+                  node.param.updateRectangle(this.getUIContext())
+                  DragCtrl.moveTo(this.getUIContext(),node)
+                }catch (err){}
               }
             })
         )

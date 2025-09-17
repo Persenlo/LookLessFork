@@ -46,27 +46,27 @@ export struct HandWritingComponent {
   build() {
     Row() {
       Stack({ alignContent: Alignment.TopStart }) {
-        HandwriteComponent({
-          handwriteController: this.controller,
-          defaultPenType: this.lasso,
-          defaultPenInfo: [{ penType: this.pen, penWidth: this.penWidth },
-            { penType: this.ballpointPen, penWidth: this.ballpointPenWidth },
-            { penType: this.pencil, penWidth: this.pencilWidth }, { penType: this.marker, penWidth: this.markerWidth },
-            { penType: this.highlighterBrush, penWidth: this.highlighterBrushWidth },
-            { penType: this.mosaic, penWidth: this.mosaicWidth },
-            { penType: this.rubber, penWidth: this.rubberWidth }, { penType: this.laser, penWidth: this.laserWidth }],
-          onInit: () => {
-            // Callback when canvas initialization is complete. In this case, you can call the interface to load and display the note content.
-            try {
-              this.controller?.load(this.initPath);
-            } catch (err) {
-              console.error(`load failed. Code is ${err.code}, message is ${err.message}`)
-            }
-          },
-          onScale: (scale: number) => {
-            // Callback method for scaling the canvas. The scaling ratio of the current handwriting control is returned. You can customize the behavior here.
-          }
-        })
+        // HandwriteComponent({
+        //   handwriteController: this.controller,
+        //   defaultPenType: this.lasso,
+        //   defaultPenInfo: [{ penType: this.pen, penWidth: this.penWidth },
+        //     { penType: this.ballpointPen, penWidth: this.ballpointPenWidth },
+        //     { penType: this.pencil, penWidth: this.pencilWidth }, { penType: this.marker, penWidth: this.markerWidth },
+        //     { penType: this.highlighterBrush, penWidth: this.highlighterBrushWidth },
+        //     { penType: this.mosaic, penWidth: this.mosaicWidth },
+        //     { penType: this.rubber, penWidth: this.rubberWidth }, { penType: this.laser, penWidth: this.laserWidth }],
+        //   onInit: () => {
+        //     // Callback when canvas initialization is complete. In this case, you can call the interface to load and display the note content.
+        //     try {
+        //       this.controller?.load(this.initPath);
+        //     } catch (err) {
+        //       console.error(`load failed. Code is ${err.code}, message is ${err.message}`)
+        //     }
+        //   },
+        //   onScale: (scale: number) => {
+        //     // Callback method for scaling the canvas. The scaling ratio of the current handwriting control is returned. You can customize the behavior here.
+        //   }
+        // })
         // Button("save")
         //   .onClick(async () => {
         //     // save.

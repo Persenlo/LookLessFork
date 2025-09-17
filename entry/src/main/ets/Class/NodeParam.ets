@@ -18,7 +18,7 @@ export abstract class NodeParam{
 
   updateRectangle(uiContext:UIContext){
     this.rectangle = uiContext.getComponentUtils().getRectangleById(this.id)
-    cLog.detail(TAG,`rectangle changed: ${JSON.stringify(this.rectangle)}`)
+    cLog.detail(TAG,`updatedRectangle`)
   }
 
 }

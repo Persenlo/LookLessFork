@@ -107,6 +107,16 @@
       "name": "OOBE_Welcome",
       "pageSourceFile": "src/main/ets/UI/pages/OOBE/Welcome.ets",
       "buildFunction": "OOBE_WelcomeBuilder"
+    },
+    {
+      "name": "Background_Album",
+      "pageSourceFile": "src/main/ets/UI/pages/background/album.ets",
+      "buildFunction": "Background_AlbumBuilder"
+    },
+    {
+      "name": "Background_LiquidFlow",
+      "pageSourceFile": "src/main/ets/UI/pages/background/liquidFlow.ets",
+      "buildFunction": "Background_LiquidFlowBuilder"
     }
   ]
 }

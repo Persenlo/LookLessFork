@@ -15,7 +15,7 @@ export class AppCtrl{
       return
     }
     WindowUtil.Stage?.createSubWindowWithOptions("App:"+path, {
-      maximizeSupported:true,
+     //maximizeSupported:true,
       title: "",
       decorEnabled: false,
       isModal:true

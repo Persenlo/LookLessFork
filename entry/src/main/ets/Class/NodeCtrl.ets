@@ -8,6 +8,7 @@ import { PowerUsageBuilder, PowerUsageParam } from "../UI/component/common/perfo
 import { CloseAppUsageBuilder, CloseAppUsageParam } from "../UI/component/common/closeApp";
 import { AppBuilder, AppParam } from "../UI/component/common/app";
 import { AlbumBuilder, AlbumParam } from "../UI/component/background/album";
+import { LiquidFlowBuilder, LiquidFlowParam } from "../UI/component/background/liquidFlow";
 
 const TAG = "NodeCtrl"
 
@@ -22,6 +23,7 @@ export const ComponentBuilders:([string,WrappedBuilder<[NodeParam]>])[] = [
   ["App",wrapBuilder<[NodeParam]>(AppBuilder)],
 
   ["Album",wrapBuilder<[NodeParam]>(AlbumBuilder)],
+  ["LiquidFlow",wrapBuilder<[NodeParam]>(LiquidFlowBuilder)],
 ]
 
 export const ParamGenerates:([string,()=>NodeParam])[] = [
@@ -36,6 +38,7 @@ export const ParamGenerates:([string,()=>NodeParam])[] = [
   ["App",()=>{return new AppParam('')}],
 
   ["Album",()=>{return new AlbumParam()}],
+  ["LiquidFlow",()=>{return new LiquidFlowParam()}],
 ]
 
 

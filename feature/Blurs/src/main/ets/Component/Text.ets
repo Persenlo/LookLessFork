@@ -1,5 +1,6 @@
 import { Blurs } from "../Blurs"
 import { deviceInfo } from "@kit.BasicServicesKit"
+import display from "@ohos.display"
 
 
 @ComponentV2
@@ -14,6 +15,8 @@ export struct BlurText{
   @Local private shapes:PathShape[] = []
   private Sizes:Size[] = []
   private textSplit:string[] = []
+
+  private DPI = display.getDefaultDisplaySync().densityDPI
 
   @Monitor("text","font","fontSize")
   onChange(){
@@ -104,10 +107,10 @@ export struct BlurText{
       .shadow(ShadowStyle.OUTER_DEFAULT_XS)
       .clipShape(shape)
       .size({width:size.width,height: size.height - (
-        deviceInfo.deviceType == 'phone' ? size.height/8 : size.height/8
+        size.height/8
       )})
       .offset({top:size.height - (
-        deviceInfo.deviceType == 'phone' ? size.height/7.5 : size.height/15
+        size.height/4 * this.DPI/1000
       )})
   }
 

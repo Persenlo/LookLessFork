@@ -15,7 +15,6 @@ export class AlbumParam extends NodeParam {
 
   constructor() {
     super()
-    this.size = {width:4,height:3}
   }
 }
 

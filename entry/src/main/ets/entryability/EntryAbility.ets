@@ -1,7 +1,8 @@
 import { AbilityConstant, Configuration,  ConfigurationConstant, UIAbility, Want } from '@kit.AbilityKit';
-import { hilog } from '@kit.PerformanceAnalysisKit';
+import { hiAppEvent, hilog } from '@kit.PerformanceAnalysisKit';
 import { window,KeyboardAvoidMode } from '@kit.ArkUI';
 import WindowUtil from '../Util/WindowUtil';
+import { cLog } from '../Util/cLog';
 
 const DOMAIN = 0x0000;
 
@@ -18,6 +19,18 @@ export default class EntryAbility extends UIAbility {
   onWindowStageCreate(windowStage: window.WindowStage): void {
     // Main window is created, set main page for this ability
     hilog.info(DOMAIN, 'testTag', '%{public}s', 'Ability onWindowStageCreate');
+
+    hiAppEvent.addWatcher({
+      name: 'CloudCrash',
+      appEventFilters: [{
+        domain: hiAppEvent.domain.OS,
+        names: [hiAppEvent.event.APP_CRASH]
+      }],
+      onReceive: (domain: string, appEventGroups: Array<hiAppEvent.AppEventGroup>) => {
+        if (appEventGroups.length < 1) { return };
+        cLog.fatal("CRASH",JSON.stringify(appEventGroups))
+      },
+    })
 
     this.onConfigurationUpdate(this.context.config)
     WindowUtil.Stage = windowStage

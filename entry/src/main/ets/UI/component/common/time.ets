@@ -572,6 +572,15 @@ export struct TextTime_{
       ){
         this.point()
       }
+      // Row(){
+      //   BlurText({
+      //     text:"123abcABC液态(（,，",
+      //     fontSize:40
+      //   })
+      //   Row()
+      //     .size({width:40,height:40})
+      //     .backgroundColor(Color.Black)
+      // }
     }
     .id(this.param.id)
     .padding(10)
@@ -687,7 +696,7 @@ export struct TextTimeMenu {
   @Require @Param node:NodeCtrl
   @Require @Param layoutMode:MenuLayoutMode
 
-  @Local param:TextTimeParam = this.node.param as TextTimeParam
+  @Local param:TextTimeParam = new TextTimeParam()
   @Local mode:"layout"|"font"|"color"|"other" = "layout"
 
   @Local _radius:number = 0

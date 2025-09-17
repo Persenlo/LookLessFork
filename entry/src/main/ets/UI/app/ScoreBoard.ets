@@ -1,6 +1,7 @@
 import { AppWindow } from "./app1"
-import { Home } from 'ScoreBoardEntry/src/main/ets/pages/Home'
+
 import { AppCtrl } from "../../Class/AppCtrl"
+import { Home } from "score_board_entry";
 
 @Entry
 @ComponentV2

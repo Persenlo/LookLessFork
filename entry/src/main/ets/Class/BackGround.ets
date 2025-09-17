@@ -3,11 +3,12 @@ import { fileIo as fs } from '@kit.CoreFileKit'
 import { JSON } from '@kit.ArkTS'
 import { NodeCtrl } from './NodeCtrl'
 import { AlbumParam } from '../UI/component/background/album'
+import { LiquidFlowParam } from '../UI/component/background/liquidFlow'
 
 @ObservedV2
 export class BackGround{
   @Trace pictures:string[] = []
-  @Trace node:NodeCtrl = new NodeCtrl(new AlbumParam())
+  @Trace node:NodeCtrl = new NodeCtrl(new LiquidFlowParam())
 
   constructor(path?:string,json?:object) {
     if (path==undefined){ return }

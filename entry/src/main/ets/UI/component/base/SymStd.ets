@@ -18,7 +18,7 @@ export struct SymStd{
   @Local private isHover:boolean = false
   @Local private trigger:number = 0
   @Local private effect:SymbolEffect = new ScaleSymbolEffect(EffectScope.LAYER,EffectDirection.UP)
-  private symbolV:Resource = this.symbol
+  private symbolV:Resource = $r("sys.symbol.checkmark")
 
   @Monitor("symbol")
   onSymbolChange(){
@@ -26,6 +26,10 @@ export struct SymStd{
     this.symbolV = this.symbol
     this.trigger++
     this.effect = new ScaleSymbolEffect(EffectScope.LAYER,EffectDirection.UP)
+  }
+
+  aboutToAppear(): void {
+    this.symbolV = this.symbol
   }
 
   build() {

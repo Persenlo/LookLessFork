@@ -116,7 +116,7 @@ struct Setting_About {
         ActionBox({
           icon:$r("sys.symbol.portrait_3_fill"),
           title:"交流反馈群",
-          action:()=>{CopyToPasteboard('982227756')}
+          action:()=>{CopyToPasteboard('274208038')}
         })
 
         LiqD()
@@ -125,10 +125,9 @@ struct Setting_About {
         // 底部
         Column({space:8}){
           Row({space:6}){
-            //this.Box_bottom('用户协议','#0A59F7',()=>{})
-            Hyperlink('https://docs.qq.com/doc/DTWtjdXFaRm16ZUtr?u=7b1b4c8770774b1280d3be9a1b417248&no_promotion=1','隐私政策')
+            Hyperlink('https://docs.qq.com/doc/DTUhseFVmVVRHWHd5','隐私政策')
+            Hyperlink('https://docs.qq.com/doc/DTUJDVUZRTXhIVFRx','用户协议')
             // this.theDividerTwo()
-            // this.Box_bottom('隐私政策','#0A59F7',()=>{})
             // this.theDividerTwo()
             // this.Box_bottom('会员服务条款','#0A59F7',()=>{})
           }

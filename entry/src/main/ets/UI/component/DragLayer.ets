@@ -51,10 +51,14 @@ export class DragCtrl{
       cLog.info(TAG,`node:${node?.param.type}${node?.param.id} 上树`)
       setTimeout(()=>{
         uiContext.animateTo({duration:200},()=>{
-          if (DragCtrl.currantNode) {
-            DragCtrl.currantNode.param.isDrag = true
-            cLog.error(TAG,"drag:"+String(DragCtrl.currantNode.param.isDrag))
-          }
+         try {
+           if (DragCtrl.currantNode) {
+             DragCtrl.currantNode.param.isDrag = true
+             cLog.detail(TAG,"drag:"+String(DragCtrl.currantNode.param.isDrag))
+           }
+         }catch (err) {
+           cLog.error(TAG,`drag failed: ${JSON.stringify(err)}`)
+         }
         })
       },200)
     }

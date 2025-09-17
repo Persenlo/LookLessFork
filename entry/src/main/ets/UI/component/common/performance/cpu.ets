@@ -89,7 +89,7 @@ export struct CPUUsageMenu {
   @Require @Param node:NodeCtrl
   @Require @Param layoutMode:MenuLayoutMode
 
-  @Local param:CPUUsageParam = this.node.param as CPUUsageParam
+  @Local param:CPUUsageParam = new CPUUsageParam()
   @Local mode:"layout"|"font"|"color"|"other" = "layout"
 
   @Local _size:number = 0

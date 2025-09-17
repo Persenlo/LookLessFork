@@ -24,7 +24,7 @@ export class VersionType {
 export const versionList:VersionType[] = [
   new VersionType({
     version: '1.0.0',
-    date: '2025- - ',
+    date: '2025年9月17日',
     content: '开始邀请测试',
     isExpanded: false
   })

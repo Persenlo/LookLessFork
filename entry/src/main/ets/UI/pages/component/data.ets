@@ -97,11 +97,6 @@ export function Component_AppBuilder(){
   ComponentPreview({
     title:"计分板",
     nodes:[
-      // {
-      //   title:"testApp",
-      //   node:new NodeCtrl(new AppParam("UI/app/app1")),
-      //   description:''
-      // },
       {
         title:"计分板",
         node:new NodeCtrl(new AppParam("UI/app/ScoreBoard",$r("app.media.scoreBoard"))),

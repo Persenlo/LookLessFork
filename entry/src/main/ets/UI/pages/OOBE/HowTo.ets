@@ -16,14 +16,19 @@ export struct OOBE_HowTo{
         return true
       },
       onNext:()=>{
-        PathSack.OOBE.pushPathByName("OOBE_HowTo","")
+        PathSack.OOBE.pushPathByName("OOBE_Welcome","")
       }
     })
   }
 
   @Builder
   Content(){
-    Column()
+    Column(){
+      Text("Tips：在桌面进行捏合，长按等操作可呼出设置项(～￣▽￣)～")
+        .fontSize(26)
+    }
+    .alignItems(HorizontalAlign.Center)
+    .justifyContent(FlexAlign.Center)
       .layoutWeight(1)
   }
 }

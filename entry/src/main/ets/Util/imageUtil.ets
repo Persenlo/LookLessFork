@@ -10,6 +10,7 @@ const TAG = "ImageUtil"
 export namespace ImageUtil{
 
   export function saveComponentSnapshot(uiContext:UIContext,ComponentID:string,savePath:string,fileName:string){
+  try {
     cLog.detail(TAG,`saveComponentSnapshot Dtart`)
     const img = uiContext.getComponentSnapshot().getSync(ComponentID,{scale:1,waitUntilRenderFinished : true })
     const picFile = fs.openSync(`${savePath}${fileName}.png`,fs.OpenMode.CREATE|fs.OpenMode.READ_WRITE|fs.OpenMode.TRUNC)
@@ -20,6 +21,10 @@ export namespace ImageUtil{
     })
     cLog.detail(TAG,`saveComponentSnapshot Done`)
     return img
+  }catch (err) {
+    cLog.error(TAG,JSON.stringify(err))
+    return image.createPixelMapSync({size:{width:1,height:1}})
+  }
   }
 
   export function getPixelMap(path:string){

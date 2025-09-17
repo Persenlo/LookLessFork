@@ -52,14 +52,14 @@ export struct Component_Entry{
           PathSack.Main.pushPathByName("Component_CloseApp",'')
         }
       })
-      ActionBox({
-        icon:$r('sys.symbol.text_clipboard'),
-        title:"计分板",
-        action:()=>{
-          PathSack.Main.pop()
-          PathSack.Main.pushPathByName("Component_App",'')
-        }
-      })
+      // ActionBox({
+      //   icon:$r('sys.symbol.text_clipboard'),
+      //   title:"计分板",
+      //   action:()=>{
+      //     PathSack.Main.pop()
+      //     PathSack.Main.pushPathByName("Component_App",'')
+      //   }
+      // })
     }
     .size({width:"100%",height:"100%"})
     .justifyContent(FlexAlign.Start)

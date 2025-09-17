@@ -48,7 +48,7 @@ export struct AppMenu {
   @Require @Param node:NodeCtrl
   @Require @Param layoutMode:MenuLayoutMode
 
-  @Local param:AppParam = this.node.param as AppParam
+  @Local param:AppParam = new AppParam('')
   @Local mode:"layout"|"font"|"color"|"other" = "layout"
 
   @Local _size:number = 0

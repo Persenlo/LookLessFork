@@ -4,10 +4,6 @@ import Global from "../../Data/Global"
 import { cLog } from "../../Util/cLog"
 import WindowUtil from "../../Util/WindowUtil"
 import { JSON } from "@kit.ArkTS"
-import { fileIo as fs } from '@kit.CoreFileKit'
-import { ConfirmDialog_Builder } from "../component/base/theDiaLogs"
-import { promptAction } from "@kit.ArkUI"
-import { ImageUtil } from "../../Util/imageUtil"
 
 const TAG = "Mutiple"
 
@@ -50,7 +46,6 @@ export struct Mutiple{
         .hitTestBehavior( HitTestMode.Transparent)
         .size({width:WindowUtil.Width*0.6,height:WindowUtil.Height*0.6})
         .translate(this.getTranslate(this.offsetS,index))
-        .swipeAction({end:this.delete(desk,index)})
         .transition(TransitionEffect.opacity(0).combine(TransitionEffect.translate({z:150})))
         .onClick(()=>{
           if (this.nowIndex == index) {
@@ -94,53 +89,8 @@ export struct Mutiple{
     })
   }
 
-  @Builder
-  delete(desk:Desktop,index:number)
-  {
-    Column(){
-      SymbolGlyph($r("sys.symbol.trash_fill"))
-        .fontSize(30)
-        .fontColor([Color.White])
 
-    }
-    .justifyContent(FlexAlign.Center)
-    .padding(7)
-    .backgroundColor(Color.Red)
-    .margin({top:25,bottom:30})
-    .borderRadius(30)
-      .onClick(()=>{
-        promptAction.openCustomDialog({builder:()=>{this.theDeleteDialog(desk,index)}})
-          .then((id)=>{
-            this.theDialogID = id
-          })
-        cLog.detail(TAG,'delete')
-      })
 
-  }
-
-  @Builder
-  theDeleteDialog(desk:Desktop,index:number){
-    ConfirmDialog_Builder({
-      operation:'删除',
-      yesFunc:()=>{
-        animateToImmediately({duration:200},()=>{
-          Global.deskTops.splice(index,1)
-        })
-        fs.rmdir(`${Global.FilesURI}/Desk/${desk.id}`).then(()=>{
-          promptAction.closeCustomDialog(this.theDialogID)
-          promptAction.showToast({message:'删除成功！'})
-        }).catch((err:Error)=>{
-          promptAction.closeCustomDialog(this.theDialogID)
-          promptAction.showToast({message:`删除失败！err：${JSON.stringify(err)}`})
-        })
-      },
-      notFunc:()=>{
-        promptAction.closeCustomDialog(this.theDialogID)
-      },
-      Symbol:$r('sys.symbol.rectangle_3_group'),
-      item:desk.name
-    })
-  }
 
 
   getTranslate(offset:number,index:number){

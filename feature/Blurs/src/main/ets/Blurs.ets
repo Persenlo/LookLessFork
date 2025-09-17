@@ -42,7 +42,7 @@ export namespace Blurs{
     fonts.set(name,font)
   }
 
-  export function getPath(str:string,x:number,y:number,fontSize:number,font?:string):PathShape{
+  export function getPath(str:string,x:number,y:number,fontSize:number,font?:string,uiContext?:UIContext):PathShape{
     const F = fonts.get(font==undefined?"default":font)
     if (F == undefined) {
       throw Error(`字体:${font}未注册！！！`)
@@ -51,4 +51,40 @@ export namespace Blurs{
     //console.log(`commands: ${commands}`)
     return new PathShape({commands:commands})
   }
+
+  function toVpPath(path: string,uic:UIContext): string {
+    const arr: (string | number)[] = [];
+
+    // 正则表达式匹配命令和数字（包括负数和小数）
+    const regex = /[a-df-z]|[-+]?(?:\d*\.\d+|\d+\.?)(?:[eE][-+]?\d+)?/gi;
+
+    let match:RegExpExecArray|null
+    while ((match = regex.exec(path)) !== null) {
+      const token = match[0];
+      // 检查是否为字母（命令）
+      if (/[a-df-z]/i.test(token)) {
+        arr.push(token);
+      } else {
+        // 转换为数字
+        arr.push(parseFloat(token));
+      }
+    }
+    let result = ""
+
+    arr.forEach((s)=>{
+      if (typeof s == "string") {
+        result = result +s
+      }else if (typeof s == "number") {
+        result = result + uic.px2vp(s) +" "
+      }
+    })
+
+    return result
+  }
+  //
+  // // 示例用法
+  // const pathString = "M100 0 L200 240 C100 240 100 120 200 120 Z";
+  // const parsed = parseSvgPath(pathString);
+  // console.log(parsed);
+
 }

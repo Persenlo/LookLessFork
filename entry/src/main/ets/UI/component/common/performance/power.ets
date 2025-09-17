@@ -103,7 +103,7 @@ export struct PowerUsageMenu {
   @Require @Param node:NodeCtrl
   @Require @Param layoutMode:MenuLayoutMode
 
-  @Local param:PowerUsageParam = this.node.param as PowerUsageParam
+  @Local param:PowerUsageParam = new PowerUsageParam()
   @Local mode:"react"|"color"|"other" = "react"
 
   @Local _size:Size = {width:1,height:1}

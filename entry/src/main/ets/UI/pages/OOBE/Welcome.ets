@@ -1,5 +1,7 @@
+import Global from "../../../Data/Global";
 import PathSack from "../../../Data/PathSatck";
 import { Personal } from "../../../Data/Personal";
+import Show from "../../../Data/Show";
 import neoPreferencesUtil from "../../../Util/PreferanceUtil";
 import { OOBEBase, OOBEDesBase } from "./Base";
 
@@ -18,7 +20,9 @@ export struct OOBE_Welcome {
         return true
       },
       onNext:()=>{
-        neoPreferencesUtil.putPreferencesValue('Personal','isOOBE',true )
+        neoPreferencesUtil.putPreferencesValue('LookLess','OOBE',true )
+        Global.isOOBE = true
+        Show.Sheet = false
       }
     })
   }
