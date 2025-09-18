@@ -1,5 +1,4 @@
 import { Blurs } from "../Blurs"
-import { deviceInfo } from "@kit.BasicServicesKit"
 import display from "@ohos.display"
 
 
@@ -16,7 +15,7 @@ export struct BlurText{
   private Sizes:Size[] = []
   private textSplit:string[] = []
 
-  private DPI = display.getDefaultDisplaySync().densityDPI
+  private DPI:number = display.getDefaultDisplaySync().densityDPI
 
   @Monitor("text","font","fontSize")
   onChange(){
@@ -46,7 +45,7 @@ export struct BlurText{
     if (w < max) {
       return [text]
     }
-    w += this.fontSize*2
+    //w += this.fontSize*2
     //const extra = Math.ceil((w-max)/this.fontSize)
     //const mutiple = Math.ceil(w/max)
     let sumText = text
@@ -60,7 +59,7 @@ export struct BlurText{
     return result;
   }
 
-  toShape(str:string){
+  toShape(str:string):PathShape{
     //console.log(`text :${str}`)
     const size = this.getUIContext().getMeasureUtils().measureTextSize({
       textContent:str,
@@ -68,7 +67,7 @@ export struct BlurText{
       letterSpacing:1
     })
     //console.log(`text size:${JSON.stringify(size)}`)
-    const width = this.getUIContext().px2vp(Number(size.width?.valueOf()))
+    const width = this.getUIContext().px2vp(Number(size.width?.valueOf())) + Number(size.width?.valueOf())/300 * 5000/this.DPI
     const height = this.getUIContext().px2vp(Number(size.height?.valueOf()))
     this.Sizes.push({width:width,height:height})
     //console.log(`w:${width} h:${height}`)
@@ -111,7 +110,9 @@ export struct BlurText{
       )})
       .offset({top:size.height - (
         size.height/4 * this.DPI/1000
-      )})
+      ),
+        left:(size.width/35)
+      })
   }
 
 

@@ -8,6 +8,7 @@ import { Dot } from "../../Definition/base/Point"
 import { vibrator } from "@kit.SensorServiceKit"
 import { BusinessError } from "@kit.BasicServicesKit"
 import { toVibration } from "../../Util/Vibration"
+import Show from "../../Data/Show"
 
 
 const TAG = "Desk"
@@ -59,6 +60,7 @@ export struct Desk{
         .gesture(
           LongPressGesture({ repeat: false })
             .onAction((event: GestureEvent) => {
+              if (Show.preview){ return }
               cLog.detail(TAG,'press')
               if (event && node) {
                 try {

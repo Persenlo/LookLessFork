@@ -1,6 +1,6 @@
 import curves from "@ohos.curves"
 import { TextTimeParam } from "../../component/common/time"
-import { DragCtrl } from "../../component/DragLayer"
+import { DragCtrl } from "../DragLayer"
 import Show from "../../../Data/Show"
 import { deviceInfo } from "@kit.BasicServicesKit"
 import WindowUtil from "../../../Util/WindowUtil"

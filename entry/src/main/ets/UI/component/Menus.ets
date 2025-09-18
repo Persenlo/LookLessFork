@@ -1,7 +1,7 @@
 import { NodeCtrl } from "../../Class/NodeCtrl"
 import { cLog } from "../../Util/cLog"
 import { TextTimeMenu } from "./common/time"
-import { DragCtrl } from "./DragLayer"
+import { DragCtrl } from "../pages/DragLayer"
 import { BuilderNode, componentUtils} from "@kit.ArkUI"
 import WindowUtil from "../../Util/WindowUtil"
 import { NodeParam } from "../../Class/NodeParam"

@@ -71,7 +71,7 @@ class _WindowUtil {
   private pcMode(context: Context) {
     const wetherPCmode = ()=>{return settings.getValueSync(context, 'window_pcmode_switch_status', 'false', settings.domainName.USER_PROPERTY) === 'true'}
     const update = ()=>{
-//        WindowUtil.maximize()
+        WindowUtil.maximize()
     }
 
     if (deviceInfo.deviceType == 'PC' || deviceInfo.deviceType == '2IN1') {

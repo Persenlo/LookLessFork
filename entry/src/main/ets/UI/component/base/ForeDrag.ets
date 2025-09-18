@@ -7,7 +7,7 @@ import { cLog } from "../../../Util/cLog"
 import { DragCorner } from "./DragCorner"
 import { ConfirmDialog_Builder } from "./theDiaLogs"
 import promptAction from "@ohos.promptAction"
-import { DragCtrl } from "../DragLayer"
+import { DragCtrl } from "../../pages/DragLayer"
 
 const TAG = 'ForeDrag'
 @ComponentV2

@@ -7,7 +7,7 @@ import { BackGround } from "./BackGround"
 import Global from "../Data/Global"
 import { fileIo as fs } from '@kit.CoreFileKit'
 import { NodeParam, ParamInstance } from "./NodeParam"
-import { DragCtrl } from "../UI/component/DragLayer"
+import { DragCtrl } from "../UI/pages/DragLayer"
 import { JSON } from "@kit.ArkTS"
 import { ImageUtil } from "../Util/imageUtil"
 import { photoAccessHelper } from "@kit.MediaLibraryKit"
