@@ -67,6 +67,7 @@ export struct Background_Album{
       ActionBox({
         icon:$r('sys.symbol.picture_on_square'),
         title:"从图库添加",
+        describe:"点击以删除",
         action:()=>{``
           ImageUtil.get5ImagesFromPicker(DeskCtrl.deskCurrant.path+"Pictures/",(paths,err)=>{
             if (paths!==undefined) {
@@ -83,21 +84,12 @@ export struct Background_Album{
       WaterFlow(){
         ForEach(Back.pictures,(path:string)=>{
           FlowItem(){
-            Image("file://"+path)
-              .draggable(false)
-              .borderRadius(15)
-              .borderWidth(2)
-              .borderColor("#32ffffff")
+            toDelete({path:path,pictures:Back.pictures})
           }
           .constraintSize({maxWidth:deviceInfo.deviceType == "phone"?140:200})
           .margin(5)
-          .bindContextMenu(this.deleteMenu(path),ResponseType.LongPress,{
-            placement:Placement.BottomRight,
-            backgroundBlurStyle:BlurStyle.Thin
-          })
         })
       }
-     // .size({width:"100%",height:"100%"})
       .layoutWeight(1)
       .columnsTemplate(deviceInfo.deviceType == "phone"?'repeat(auto-fill,150)':'repeat(auto-fill,210)')
     }
@@ -105,29 +97,93 @@ export struct Background_Album{
     .size({width:"100%",height:"100%"})
   }
 
-  @Builder
-  deleteMenu(path:string){
-    deleteMenu({path:path,pictures:Back.pictures})
-  }
 }
 
 
 @ComponentV2
-struct deleteMenu{
+struct toDelete{
   @Require @Param path:string
   @Require @Param pictures:string[]
 
+  @Local de:boolean = false
+  theDialogID:number = 0
+
   build() {
-    Column(){
-      Text("删除")
-        .fontSize(19)
-        .margin({right:15,left:15,top:7,bottom:7})
+   Stack(){
+     Image("file://"+this.path)
+       .draggable(false)
+       .borderRadius(15)
+       .borderWidth(2)
+       .layoutWeight(1)
+       .foregroundBlurStyle(this.de?BlurStyle.Thin:BlurStyle.NONE)
+       .borderColor("#32ffffff")
+       .onClick(()=>{
+         this.getUIContext().animateTo({duration:300},()=>{
+           this.de = !this.de
+         })
+       })
+       // .gesture(
+       //   LongPressGesture({ repeat: false })
+       //     .onAction((event: GestureEvent) => {
+       //       this.getUIContext().animateTo({duration:300},()=>{
+       //         this.de = !this.de
+       //       })
+       //     })
+       // )
+
+    if (this.de){
+      this.delete()
     }
-    .onClick(()=>{
-      cLog.error(TAG,"99999")
-      fs.unlinkSync(this.path)
-      DeskCtrl.deskCurrant.background.pictures.splice(DeskCtrl.deskCurrant.background.pictures.indexOf(this.path),1)
-      this.pictures.splice(this.pictures.indexOf(this.path),1)
+   }
+   .layoutWeight(1)
+    .focusable(true)
+    .focusOnTouch(true)
+  }
+
+  @Builder
+  delete(){
+    Column(){
+      Button({type:ButtonType.Capsule}){
+        Text("  删除  ")
+          .fontSize(18)
+          .fontColor(Color.White)
+      }
+      .hitTestBehavior(HitTestMode.Block)
+      .backgroundColor(Color.Red)
+      .padding(7)
+      .onClick(()=>{
+        promptAction.openCustomDialog({builder:()=>{this.theDeleteDialog()}})
+          .then((id)=>{
+            this.theDialogID = id
+          })
+      })
+    }
+    .hitTestBehavior(HitTestMode.Transparent)
+    .alignItems(HorizontalAlign.Center)
+    .justifyContent(FlexAlign.Center)
+    .layoutWeight(1)
+  }
+
+  @Builder
+  theDeleteDialog(){
+    ConfirmDialog_Builder({
+      operation:'删除',
+      yesFunc:()=>{
+        fs.unlink(this.path).then(()=>{
+          DeskCtrl.deskCurrant.background.pictures.splice(DeskCtrl.deskCurrant.background.pictures.indexOf(this.path),1)
+          this.pictures.splice(this.pictures.indexOf(this.path),1)
+          promptAction.closeCustomDialog(this.theDialogID)
+          promptAction.showToast({message:'删除成功！'})
+        }).catch((err:Error)=>{
+          promptAction.closeCustomDialog(this.theDialogID)
+          promptAction.showToast({message:`删除失败！err：${JSON.stringify(err)}`})
+        })
+      },
+      notFunc:()=>{
+        promptAction.closeCustomDialog(this.theDialogID)
+      },
+      Symbol:$r('sys.symbol.picture'),
+      item:"这张图片"
     })
   }
 

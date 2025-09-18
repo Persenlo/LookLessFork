@@ -123,8 +123,9 @@ export struct TextTime_{
           this.timeMuti = 6
         }
         if (size == 2) {
-          this.param.size = {width:4,height:7}
-          this.param.fontSize = 20
+          this.param.size = {width:3,height:6}
+          this.param.fontSize = 15
+          this.timeMuti = 7
         }
         if (size == 3) {
           this.param.size = {width:5,height:9}
