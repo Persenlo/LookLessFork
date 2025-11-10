@@ -1,9 +1,10 @@
 {
   "app": {
     "bundleName": "ai.Lookless.Liquid",
-    "vendor": "example",
-    "versionCode": 1000000,
-    "versionName": "1.0.0",
+    "vendor": "Liquid",
+    "versionCode": 1000001,
+    "versionName": "1.0.1",
+    "configuration": "$profile:configuration",
     "icon": "$media:layered_image",
     "label": "$string:app_name"
   }

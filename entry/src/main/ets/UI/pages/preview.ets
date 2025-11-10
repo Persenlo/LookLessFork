@@ -6,10 +6,16 @@ import { cLog } from "../../Util/cLog"
 import WindowUtil from "../../Util/WindowUtil"
 import { SymStd } from "../component/base/SymStd"
 import { HalfSheet, HalfSheetCtrl } from "./sheet"
-import { fileIo as fs } from '@kit.CoreFileKit'
+import { fileIo as fs ,fileUri} from '@kit.CoreFileKit'
 import { promptAction } from "@kit.ArkUI"
 import { ConfirmDialog_Builder } from "../component/base/theDiaLogs"
 import { DeskCtrl } from "../../Class/DeskCtrl"
+import { portUtil } from "../../Util/portUtil"
+import { application } from "@kit.AbilityKit"
+import zlib from "@ohos.zlib"
+import { uniformTypeDescriptor as utd } from '@kit.ArkData';
+import { common, ConfigurationConstant } from "@kit.AbilityKit"
+import { systemShare } from "@kit.ShareKit"
 
 const TAG = "Preview"
 
@@ -28,27 +34,63 @@ export struct Preview{
 
   @Builder
   top(){
-    Row(){
-      // SymStd({
-      //   symbol:$r("sys.symbol.plus"),
-      //   backColor: "#32ffffff",
-      //   fontColor:[Color.White],
-      //   OnClick:()=>{
-      //     animateToImmediately({duration:200},()=>{
-      //       cLog.detail(TAG,"add")
-      //       Global.deskTops.push(new Desktop())
-      //     })
-      //   }
-      // })
+    Row({space:15}){
       SymStd({
         symbol:$r("sys.symbol.gearshape"),
         backColor: "#32ffffff",
         fontColor:[Color.White],
         OnClick:()=>{
           HalfSheetCtrl.title = "设置"
-          Show.Sheet = true
+          Show.Sheet = !Show.Sheet
         }
       })
+
+      SymStd({
+        symbol:$r("sys.symbol.share"),
+        backColor: "#32ffffff",
+        fontColor:[Color.White],
+        OnClick:()=>{
+          HalfSheetCtrl.title = "导出"
+          //Show.Sheet = !Show.Sheet
+          const inP = Global.FilesURI+"/Desk/"+DeskCtrl.deskCurrant.id.toString()
+          const outP = application.getApplicationContext().tempDir+"/壁纸"+DeskCtrl.deskCurrant.id.toString()
+          zlib.compressFile(inP,outP,{},()=>{
+            try {
+              let data: systemShare.SharedData = new systemShare.SharedData({
+                utd: utd.UniformDataType.ZIP_ARCHIVE,
+                uri: fileUri.getUriFromPath(outP+".zip"),
+                thumbnailUri:fileUri.getUriFromPath(inP+"/Preview.png")
+              });
+              let controller: systemShare.ShareController = new systemShare.ShareController(data);
+              // 获取UIAbility上下文对象
+              let context: common.UIAbilityContext = this.getUIContext().getHostContext() as common.UIAbilityContext;
+
+
+              controller.show(context, {
+                previewMode: systemShare.SharePreviewMode.DETAIL,
+                selectionMode: systemShare.SelectionMode.SINGLE
+              });
+
+              cLog.detail(TAG,Global.FilesURI+"/Desk/"+DeskCtrl.deskCurrant.id.toString()+"\n"+application.getApplicationContext().tempDir+"/"+DeskCtrl.deskCurrant.id.toString())
+            }catch (err) {
+              cLog.error(TAG,"分享失败："+JSON.stringify(err))
+            }
+          })
+        }
+      })
+
+      SymStd({
+        symbol:$r("sys.symbol.cube_and_arrow_down"),
+        backColor: "#32ffffff",
+        fontColor:[Color.White],
+        OnClick:()=>{
+          HalfSheetCtrl.title = "导入"
+          //Show.Sheet = !Show.Sheet
+
+        }
+      })
+
+
     }
     .justifyContent(FlexAlign.Start)
     .padding({left:20,right:20,top:20})
@@ -83,7 +125,7 @@ export struct Preview{
       '壁纸',
       ()=>{
         HalfSheetCtrl.title = "壁纸"
-        Show.Sheet = true
+        Show.Sheet = !Show.Sheet
       }
     )
     this.that(
@@ -91,7 +133,7 @@ export struct Preview{
       '组件',
       ()=>{
         HalfSheetCtrl.title = "组件"
-        Show.Sheet = true
+        Show.Sheet = !Show.Sheet
       }
     )
     this.that(
@@ -99,7 +141,7 @@ export struct Preview{
       '更多',
       ()=>{
         HalfSheetCtrl.title = "更多"
-        Show.Sheet = true
+        Show.Sheet = !Show.Sheet
       }
     )
   }
@@ -111,7 +153,7 @@ export struct Preview{
       '新建桌面',
       ()=>{
         HalfSheetCtrl.title = "新建桌面"
-        Show.Sheet = true
+        Show.Sheet = !Show.Sheet
       }
     )
 

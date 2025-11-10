@@ -5,6 +5,7 @@ import { Background_Entry } from "./background/entry";
 import { Component_Entry } from "./component/entry";
 import { More_Entry } from "./More/entry";
 import { OOBE_Entry } from "./OOBE/entry";
+import { History_Versions } from "./Setting/about/versions";
 import { Setting_Entry } from "./Setting/entry";
 
 @ObservedV2
@@ -44,6 +45,9 @@ export struct HalfSheet{
     }
     if (HalfSheetCtrl.title == "OOBE"){
       OOBE_Entry()
+    }
+    if (HalfSheetCtrl.title == "Version"){
+      History_Versions({sheet:true})
     }
   }
 }

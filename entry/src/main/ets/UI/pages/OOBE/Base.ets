@@ -1,4 +1,5 @@
 import { Personal } from "../../../Data/Personal"
+import WindowUtil from "../../../Util/WindowUtil"
 import backgroundBlurModifier from "../../Effect/backGroundEffect"
 
 /**
@@ -193,7 +194,7 @@ export struct OOBEDesBase{
             })
           }
           .width("100%")
-          .padding({left:35,right:35,bottom:60,top:20})
+          .padding({left:35,right:35,bottom:WindowUtil.rotation=="horizon"?15:60,top:20})
           .justifyContent(FlexAlign.SpaceBetween)
         }
       }.edgeEffect(EdgeEffect.Spring)

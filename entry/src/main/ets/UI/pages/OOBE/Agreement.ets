@@ -115,6 +115,8 @@ struct all{
               this.check1 = cg
               if (this.check1 && this.check2) {
                 this.isCheck = true
+              }else {
+                this.isCheck = false
               }
             })
         }
@@ -132,6 +134,8 @@ struct all{
               this.check2 = cg
               if (this.check2 && this.check1) {
                 this.isCheck = true
+              }else {
+                this.isCheck = false
               }
             })
         }

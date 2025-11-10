@@ -40,6 +40,7 @@ export class LiquidFlowParam extends NodeParam {
 
   @Trace scope:Scope = {min:100,max:800}
   @Trace count:number = 10
+  @Trace delay:number = 1500
   @Trace backColor:string = "#ffffffff"
   @Trace effect:BackgroundEffectOptions = {radius:40,saturation:1.4,brightness:1,color: "#00ffffff"}
 
@@ -62,6 +63,9 @@ export struct LiquidFlow{
   timer = 0
 
   aboutToAppear(): void {
+    if (this.param.delay == undefined || this.param.delay < 1000) {
+      this.param.delay = 1000
+    }
     for (let i = 0;i < this.param.count; i++){
       this.bs.push(new bool())
     }
@@ -71,22 +75,24 @@ export struct LiquidFlow{
       this.bs.forEach((b,index)=>{
         setTimeout(()=>{
        //   console.info(`t: ${JSON.stringify(t)}`)
-          this.getUIContext().animateTo({duration:1000},()=>{
-            b.updateE(this.param.scope)
+          this.getUIContext().animateTo({duration:this.param.delay - 500},()=>{
+           b.updateE(this.param.scope)
           })
-          this.getUIContext().animateTo({duration:1500},()=>{
+          this.getUIContext().animateTo({duration:this.param.delay},()=>{
             b.updateP(t)
           })
         },100*index)
       })
-    },1500)
+    },this.param.delay)
   }
 
   @Monitor("param.count")
   onChange(){
     if (this.param.count > this.bs.length) {
       while (this.param.count > this.bs.length) {
-        this.bs.push(new bool())
+        const b = new bool()
+        b.updateE(this.param.scope)
+        this.bs.push()
         //console.error(`p:${this.param.count}  b:${this.bs.length}`)
       }
     }

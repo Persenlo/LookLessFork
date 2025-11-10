@@ -1,6 +1,7 @@
 import { Personal } from "../../../../Data/Personal"
 import { versionList, VersionType } from "../../../../Data/Versions"
 import { NavDes } from "../../../component/base/NavAnimateBaseV2"
+import backgroundBlurModifier from "../../../Effect/backGroundEffect"
 
 
 @Builder
@@ -24,7 +25,9 @@ struct Setting_Versions {
 }
 
 @ComponentV2
-struct History_Versions {
+export struct History_Versions {
+  @Param sheet:boolean = false
+
   build() {
     Scroll() {
       Column({space:10}) {
@@ -76,14 +79,14 @@ struct History_Versions {
       .margin({bottom:30})
       .borderRadius(24)
     }
-    .padding({left:16,right:16})
-    .margin({top:8})
+    .padding({left:16,right:16,top:8})
     .size({width:'100%',height:'100%'})
     .backgroundColor(Color.Transparent)
     .align(Alignment.Top)
     .expandSafeArea([SafeAreaType.SYSTEM])
     .edgeEffect(EdgeEffect.Spring,{alwaysEnabled:true})
     .scrollBar(BarState.Off)
+    .attributeModifier(this.sheet?backgroundBlurModifier:undefined)
   }
 
   @Builder X_Divider(){

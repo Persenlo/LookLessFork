@@ -42,7 +42,9 @@ export class Desktop{
     }
     const json = JSON.parse(fs.readTextSync(path+'desk')) as object
     this.name = json["name"]??"desk"
-    this.size = json["size"]?? { width: 1, height: 1 }
+    this.size = json["size"]?? { width: 3, height: 3 }
+    this.size.width < 3?this.size.width = 5:0;
+    this.size.height < 3?this.size.width = 5:0;
     this.nodes = Desktop.jsonToNode(json["nodes"] as object[])
     this.background = new BackGround(path,json["background"])
   }

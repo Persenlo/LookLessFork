@@ -35,8 +35,8 @@ export async function AppInit(context:UIContext) {
     })
     if (Global.deskTops.length < 1 ){
       const d = new Desktop()
-      d.size.width = Math.floor(context.px2vp(WindowUtil.DisplayWidthPx) / 50) - 1;
-      d.size.height = Math.floor(context.px2vp(WindowUtil.DisplayHeightPx) / 50) - 1;
+      d.size.width = Math.floor(context.px2vp(display.getDefaultDisplaySync().width) / 50) - 1;
+      d.size.height = Math.floor(context.px2vp(display.getDefaultDisplaySync().height) / 50) - 1;
       d.save()
       Global.deskTops.push(d)
       DeskCtrl.deskCurrant = d

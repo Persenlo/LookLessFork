@@ -62,6 +62,9 @@ export class NodeCtrl extends NodeController {
   }
 
   makeNode(context: UIContext): FrameNode | null {
+    if(this.node !== null){
+      return this.node.getFrameNode()
+    }
     this.node = new BuilderNode(context);
     this.node.build(NodeCtrl.builderMap.get(this.param.type),this.param)
     return this.node.getFrameNode();

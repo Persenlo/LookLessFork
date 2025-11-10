@@ -56,6 +56,7 @@ export struct Desk{
   node(node:NodeCtrl|undefined){
     if (node !== undefined) {
       NodeContainer(node)
+        .hitTestBehavior(HitTestMode.Default)
         .size({width:node.param.size.width*50,height:node.param.size.height*50})
         .gesture(
           LongPressGesture({ repeat: false })

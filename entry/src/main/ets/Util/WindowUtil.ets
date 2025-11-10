@@ -1,4 +1,4 @@
-import { display, window } from '@kit.ArkUI'
+import { display, font, window } from '@kit.ArkUI'
 import { common, ConfigurationConstant, Context } from '@kit.AbilityKit'
 import { BusinessError, deviceInfo, settings } from '@kit.BasicServicesKit'
 import Global from '../Data/Global'
@@ -47,7 +47,10 @@ class _WindowUtil {
       width:this.mainW.getWindowProperties().windowRect.width,
       height:this.mainW.getWindowProperties().windowRect.height
     })
-
+    font.registerFont({
+      familyName: 'HarmonyOS_Sans_SC',  // 字体族名
+      familySrc: '/system/fonts/HarmonyOS_Sans_SC.ttf'  // 字体文件路径
+    });
     this.BottomAvoidHeight = Global.UIcontext.px2vp(this.mainW.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR).bottomRect.height)
 
     this.mainW.on('windowSizeChange', (size) => {

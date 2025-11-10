@@ -179,8 +179,8 @@ export struct TextTime_{
         break
       case "Horizon_timeAndDate" :
         if (size == 1) {
-          this.param.size = {width:5,height:3}
-          this.param.fontSize = 18
+          this.param.size = {width:5,height:2}
+          this.param.fontSize = 15
           this.dateMuti = 3
           this.timeMuti = 3
         }

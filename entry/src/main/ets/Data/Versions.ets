@@ -23,6 +23,17 @@ export class VersionType {
 
 export const versionList:VersionType[] = [
   new VersionType({
+    version: '1.0.1',
+    date: '2025年9月20日',
+    content: `新增组件 - Live2D
+水球壁纸新增两个参数： 播放速度，背景色
+！！如遇时间组件错位，请将系统系统设为默认即可！！
+修复些许Bug
+`,
+    isExpanded: true
+  })
+  ,
+  new VersionType({
     version: '1.0.0',
     date: '2025年9月17日',
     content: '开始邀请测试',

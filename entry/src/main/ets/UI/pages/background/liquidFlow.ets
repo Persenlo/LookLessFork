@@ -20,6 +20,8 @@ export struct Background_LiquidFlow{
   @Local node:NodeCtrl = new NodeCtrl(this.param)
   @Local edited:boolean = false
 
+  timer:number = 0
+
   aboutToAppear(): void {
     if (DeskCtrl.deskCurrant.background.node.param.type == "LiquidFlow") {
       const p = DeskCtrl.deskCurrant.background.node.param as LiquidFlowParam
@@ -45,19 +47,18 @@ export struct Background_LiquidFlow{
   @Builder
   context(){
    Column(){
-    Column(){
-      NodeContainer(this.node)
-        .clip(true)
-        .scale({x:0.3,y:0.3})
-        .size({width:WindowUtil.DisplayWidthPx+"px",height:WindowUtil.DisplayHeightPx+"px"})
-        .offset({bottom:this.getUIContext().px2vp(WindowUtil.DisplayHeightPx*0.3)+40})
-        .borderRadius(70)
-    }
-    .size({width:this.getUIContext().px2vp(WindowUtil.DisplayWidthPx*0.3),height:this.getUIContext().px2vp(WindowUtil.DisplayHeightPx*0.3)})
-    .margin(25)
-
      Scroll(){
        Column({space:10}){
+         Column(){
+           NodeContainer(this.node)
+             .clip(true)
+             .scale({x:0.3,y:0.3})
+             .size({width:WindowUtil.DisplayWidthPx+"px",height:WindowUtil.DisplayHeightPx+"px"})
+             .offset({bottom:this.getUIContext().px2vp(WindowUtil.DisplayHeightPx*0.3)+40})
+             .borderRadius(70)
+         }
+         .size({width:this.getUIContext().px2vp(WindowUtil.DisplayWidthPx*0.3),height:this.getUIContext().px2vp(WindowUtil.DisplayHeightPx*0.3)})
+         .margin(25)
          if (DeskCtrl.deskCurrant.background.node.param.type !== "LiquidFlow"){
            this.apply()
          }
@@ -145,7 +146,20 @@ export struct Background_LiquidFlow{
              this.param.effect = {radius:this.param.effect.radius,saturation:this.param.effect.saturation,brightness:value,color:this.param.effect.color}
            }
          })
+         SliderBox({
+           title:"播放速度",
+           describe:"当前数值："+this.param.delay?.toFixed(0)+"毫秒",
+           value:this.param.delay,
+           step:100,
+           min:1000,
+           max:20000,
+           onchange:(value)=>{
+             this.edited = true
+             this.param.delay = value
+           }
+         })
 
+         this.colorInput()
 
          if (this.edited){
            this.apply()
@@ -169,6 +183,44 @@ export struct Background_LiquidFlow{
         this.edited = false
       }
     })
+  }
+
+  @Builder
+  colorInput(){
+    Row(){
+      Column(){
+        Text("背景色")
+          .fontSize(16)
+          .fontWeight(FontWeight.Medium)
+      }
+      .layoutWeight(1)
+      .alignItems(HorizontalAlign.Start)
+
+      TextArea({placeholder:"背景色",text:this.param.backColor})
+        .placeholderColor($r("app.color.AdaptiveTextColor"))
+        .placeholderFont({size:18})
+        .textAlign(TextAlign.Center)
+        .fontColor($r("app.color.AdaptiveTextColor"))
+        .fontSize(16)
+        .backgroundColor('#27000000')
+        .size({width:"50%",height:27})
+        .constraintSize({maxWidth:150})
+        .borderRadius(15)
+        .padding({left:10,right:10,top:3,bottom:3})
+        .onChange((str)=>{
+          this.edited = true
+          clearTimeout(this.timer)
+          this.param.backColor = str
+          this.timer = setTimeout(()=>{
+            DeskCtrl.deskCurrant.save()
+          },100)
+        })
+    }
+    .size({height:56})
+    .margin({left:15,right:15})
+    .padding({left:16,right:16, top:10, bottom:10})
+    .backgroundColor($r('app.color.AdaptiveWB_Color'))
+    .borderRadius(24)
   }
 
 }

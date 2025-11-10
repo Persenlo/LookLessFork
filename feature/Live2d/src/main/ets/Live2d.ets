@@ -27,6 +27,7 @@ export struct Live2D {
   async aboutToAppear() {
     const moduleContext = await application.createModuleContext(this.uiContext.getHostContext() as Context,"Live2d")
     this.live2dReMg = moduleContext.resourceManager
+    console.error("live2d path: "+JSON.stringify(this.live2dReMg.getRawFileListSync('dist/Resources/')))
   }
 
   @Monitor("model")
@@ -47,7 +48,7 @@ export struct Live2D {
             throw Error("reMg未初始化！！")
           }
           const pure = event.request.getRequestUrl().replace(this.base,"")
-          //console.debug("pure: "+pure)
+          console.debug("pure: "+pure)
           let url = pure
 
           if (pure == "index.html"){
@@ -56,15 +57,13 @@ export struct Live2D {
           }
 
           try{
-            // 默认Live2D
-            if (this.baseDir == undefined || this.model == undefined) {
-              return ResponseRawfile(this.live2dReMg,"dist/Resource",url)
-            }
-
             //自定义资源
             if (pure.split("/")[0] == "Local") {
               url = url.replace("Local/","")
-              if (this.isRawFile) {
+              // 默认Live2D
+              if (this.baseDir == undefined || this.model == undefined) {
+                return ResponseRawfile(this.live2dReMg,"dist/Resources/",url)
+              }else if (this.isRawFile) {
                 return ResponseRawfile(this.uiContext.getHostContext()?.resourceManager as resourceManager.ResourceManager ,this.baseDir,url)
               }else {
                 return ResponseFs(this.baseDir,url)
@@ -88,9 +87,13 @@ export struct Live2D {
 function ResponseRawfile(reMg:resourceManager.ResourceManager,dir:string,url:string){
   const fileExtention = url.split(".").pop()??''
   const response = new WebResourceResponse()
-  const fileData = reMg.getRawFileContentSync(dir+url);
-  const buffer = fileData.buffer;
-  response.setResponseData(buffer);
+  //console.error(dir+url)
+  try {
+    const fileData = reMg.getRawFileContentSync(dir+url);
+    const buffer = fileData.buffer;
+    response.setResponseData(buffer);
+  }catch (err) {
+  }
   response.setResponseEncoding('utf-8');
   response.setResponseMimeType(toMime(fileExtention??"txt"))
   response.setResponseCode(200);
@@ -106,10 +109,13 @@ function ResponseRawfile(reMg:resourceManager.ResourceManager,dir:string,url:str
 function ResponseFs(dir:string,url:string){
   const fileExtention = url.split(".").pop()??''
   const response = new WebResourceResponse()
-  const file = fs.openSync(dir+url)
-  const buffer = new ArrayBuffer(fs.statSync(file.fd).size)
-  fs.readSync(file.fd,buffer)
-  response.setResponseData(buffer);
+  try {
+    const file = fs.openSync(dir+url)
+    const buffer = new ArrayBuffer(fs.statSync(file.fd).size)
+    fs.readSync(file.fd,buffer)
+    response.setResponseData(buffer);
+  }catch (err) {
+  }
   response.setResponseEncoding('utf-8');
   response.setResponseMimeType(toMime(fileExtention??"txt"))
   response.setResponseCode(200);

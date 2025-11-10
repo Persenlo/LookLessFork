@@ -12,6 +12,7 @@ export class AlbumParam extends NodeParam {
   override readonly type: string = "Album"
 
   @Trace isBack:boolean = true
+  @Trace interval:number = 8000
 
   constructor() {
     super()
@@ -41,7 +42,7 @@ export struct Album{
     .id(this.param.id)
     .layoutWeight(1)
     .size(this.param.isBack?undefined:{width:this.param.size.width*50,height:this.param.size.height*50})
-    .interval(5000)
+    .interval(this.param.interval)
     .autoPlay(true)
     .loop(true)
     .duration(400)

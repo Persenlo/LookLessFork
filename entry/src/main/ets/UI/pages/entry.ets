@@ -30,6 +30,7 @@ import WindowUtil from '../../Util/WindowUtil'
 import image from '@ohos.multimedia.image'
 import { toVibration } from '../../Util/Vibration'
 import { common } from '@kit.AbilityKit'
+import neoPreferencesUtil from '../../Util/PreferanceUtil'
 
 const TAG = "entry"
 
@@ -59,10 +60,19 @@ struct entry {
       cLog.info(TAG, "blurs init done")
     });
     AppInit(this.getUIContext())
-      .then(() => {
+      .then(async () => {
         animateToImmediately({ duration: 200 }, () => {
           this.AppInitDone = true
         })
+
+        if (await neoPreferencesUtil.getPreferencesValue("LookLess","Version",false) as string != this.getUIContext().getHostContext()!.resourceManager.getStringSync($r('app.string.app_version')) ) {
+          setTimeout(()=>{
+            HalfSheetCtrl.title = "Version"
+            Show.Sheet = true
+          },50)
+          neoPreferencesUtil.putPreferencesValue('LookLess','Version',this.getUIContext().getHostContext()!.resourceManager.getStringSync($r('app.string.app_version')) )
+        }
+
         if (!Global.isOOBE) {
           setTimeout(()=>{
             HalfSheetCtrl.title = "OOBE"
@@ -99,6 +109,8 @@ struct entry {
               }
             })
           }
+
+          Text()
 
           View()
             .clip(true)
@@ -220,6 +232,7 @@ struct entry {
       }, //此处置空为防止关闭后模态页面反弹抽搐
       scrollSizeMode: ScrollSizeMode.CONTINUOUS,
       onWillDismiss: ((DismissSheetAction) => {
+        if(!Global.isOOBE){ return }
         DismissSheetAction.dismiss()
         this.getUIContext().animateTo({ curve: Personal.springCurve }, () => {
           Show.closeAll()

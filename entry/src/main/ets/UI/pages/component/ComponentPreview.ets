@@ -1,6 +1,3 @@
-import curves from "@ohos.curves"
-import { TextTimeParam } from "../../component/common/time"
-import { DragCtrl } from "../DragLayer"
 import Show from "../../../Data/Show"
 import { deviceInfo } from "@kit.BasicServicesKit"
 import WindowUtil from "../../../Util/WindowUtil"
@@ -66,6 +63,9 @@ struct that{
       Text(this.title)
         .fontSize(26)
         .fontWeight(500)
+      Text(this.description)
+        .fontSize(14)
+        .fontColor(Color.Gray)
       Column(){
         NodeContainer(this.node)
           .id("ComponentPreview"+this.title)

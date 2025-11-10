@@ -60,6 +60,14 @@ export struct Component_Entry{
       //     PathSack.Main.pushPathByName("Component_App",'')
       //   }
       // })
+      ActionBox({
+        icon:$r('sys.symbol.AI_best_expression'),
+        title:"Live2D",
+        action:()=>{
+          PathSack.Main.pop()
+          PathSack.Main.pushPathByName("Component_Live2D",'')
+        }
+      })
     }
     .size({width:"100%",height:"100%"})
     .justifyContent(FlexAlign.Start)

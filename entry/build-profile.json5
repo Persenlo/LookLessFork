@@ -1,6 +1,12 @@
 {
   "apiType": "stageMode",
   "buildOption": {
+    "sourceOption": {
+      "workers": [
+        './src/main/ets/Workers/ScannerWorker.ets',
+        './src/main/ets/Workers/CompressWorker.ets'
+      ]
+    }
   },
   "buildOptionSet": [
     {

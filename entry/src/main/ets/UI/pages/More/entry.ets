@@ -67,7 +67,9 @@ export struct More_Entry {
           this.currDeviceViewWidth++
         },
         onReduce: () => {
-          this.currDeviceViewWidth--
+          if (this.currDeviceViewWidth>5) {
+            this.currDeviceViewWidth--
+          }
         }
       })
       CounterBox({
@@ -77,7 +79,9 @@ export struct More_Entry {
           this.currDeviceViewHeight++
         },
         onReduce: () => {
-          this.currDeviceViewHeight--
+          if (this.currDeviceViewHeight>5) {
+            this.currDeviceViewHeight--
+          }
         }
       })
       ConfirmBox({

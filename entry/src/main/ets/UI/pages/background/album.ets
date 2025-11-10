@@ -13,6 +13,7 @@ import PathSack from "../../../Data/PathSatck"
 import backgroundBlurModifier from "../../Effect/backGroundEffect"
 import { AlbumParam } from "../../component/background/album"
 import { NodeCtrl } from "../../../Class/NodeCtrl"
+import { SliderBox } from "../../component/base/SliderBox"
 
 const TAG = "Background_Album"
 
@@ -28,6 +29,11 @@ class Back{
 
 @ComponentV2
 export struct Background_Album{
+  @Local param:AlbumParam = new AlbumParam()
+ // @Local node:NodeCtrl = new NodeCtrl(this.param)
+  @Local edited:boolean = false
+
+  timer:number = 0
 
   aboutToAppear(): void {
     Back.pictures = []
@@ -40,34 +46,29 @@ export struct Background_Album{
     list.forEach((str)=>{
       Back.pictures.push(DeskCtrl.deskCurrant.path+`Pictures/${str}`)
     })
+
+    if (DeskCtrl.deskCurrant.background.node.param.type == "Album") {
+      const p = DeskCtrl.deskCurrant.background.node.param as AlbumParam
+      cLog.error(TAG,`pa:${JSON.stringify(this.param)},npa:${JSON.stringify(DeskCtrl.deskCurrant.background.node.param)}`)
+      this.param.interval = p.interval??800
+    }
   }
+
 
   build() {
     NavDes({
       title:"相册",
-      content:this.context
+      content:()=>{this.context()}
     })
   }
 
   @Builder
   context(){
     Column({space:10}){
-
-      if (DeskCtrl.deskCurrant.background.node.param.type !== "Album"){
-        ActionBox({
-          icon:$r('sys.symbol.desktop'),
-          title:"应用至当前",
-          action:()=>{
-            DeskCtrl.deskCurrant.background.node = new NodeCtrl(new AlbumParam())
-            DeskCtrl.deskCurrant.save()
-          }
-        })
-      }
-
       ActionBox({
         icon:$r('sys.symbol.picture_on_square'),
         title:"从图库添加",
-        describe:"点击以删除",
+        describe:"点击图片以删除",
         action:()=>{``
           ImageUtil.get5ImagesFromPicker(DeskCtrl.deskCurrant.path+"Pictures/",(paths,err)=>{
             if (paths!==undefined) {
@@ -80,6 +81,30 @@ export struct Background_Album{
           })
         }
       })
+
+      SliderBox({
+        title:"播放时延",
+        describe:"当前数值："+this.param.interval.toFixed(0)+"毫秒",
+        value:this.param.interval,
+        step:100,
+        min:500,
+        max:100000,
+        onchange:(value)=>{
+          this.edited = true
+          this.param.interval = value
+        }
+      })
+
+      if (DeskCtrl.deskCurrant.background.node.param.type !== "Album" || this.edited){
+        ActionBox({
+          icon:$r('sys.symbol.desktop'),
+          title:"应用至当前",
+          action:()=>{
+            DeskCtrl.deskCurrant.background.node = new NodeCtrl(this.param)
+            DeskCtrl.deskCurrant.save()
+          }
+        })
+      }
 
       WaterFlow(){
         ForEach(Back.pictures,(path:string)=>{

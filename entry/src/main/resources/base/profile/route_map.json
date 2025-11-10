@@ -33,6 +33,14 @@
       }
     },
     {
+      "name": "Component_Live2D",
+      "pageSourceFile": "src/main/ets/UI/pages/component/data.ets",
+      "buildFunction": "Component_Live2dBuilder",
+      "data": {
+        "description": ""
+      }
+    },
+    {
       "name": "Personal_Entry",
       "pageSourceFile": "src/main/ets/UI/pages/Setting/personal/entry.ets",
       "buildFunction": "Personal_EntryBuilder",
@@ -100,8 +108,13 @@
     },
     {
       "name": "OOBE_HowTo",
-      "pageSourceFile": "src/main/ets/UI/pages/OOBE/HowTo.ets",
+      "pageSourceFile": "src/main/ets/UI/pages/OOBE/HowTo1.ets",
       "buildFunction": "OOBE_HowToBuilder"
+    },
+    {
+      "name": "OOBE_HowTo2",
+      "pageSourceFile": "src/main/ets/UI/pages/OOBE/HowTo2.ets",
+      "buildFunction": "OOBE_HowTo2Builder"
     },
     {
       "name": "OOBE_Welcome",
