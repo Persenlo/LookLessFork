@@ -1,0 +1,109 @@
+{
+  "app": {
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "",
+          "keyAlias": "debugKey",
+          "keyPassword": "",
+          "profile": "",
+          "signAlg": "",
+          "storeFile": "",
+          "storePassword": ""
+        }
+      },
+      {
+        "name": "Release",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "",
+          "keyAlias": "debugKey",
+          "keyPassword": "",
+          "profile": "",
+          "signAlg": "",
+          "storeFile": "",
+          "storePassword": ""
+        }
+      }
+    ],
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "targetSdkVersion": "5.0.5(17)",
+        "compatibleSdkVersion": "5.0.5(17)",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          }
+        }
+      },
+      {
+        "name": "Release",
+        "signingConfig": "Release",
+        "targetSdkVersion": "5.0.5(17)",
+        "compatibleSdkVersion": "5.0.5(17)",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          }
+        }
+      }
+    ],
+    "buildModeSet": [
+      {
+        "name": "debug",
+      },
+      {
+        "name": "release"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default",
+            "Release"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Live2d",
+      "srcPath": "./feature/Live2d",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default",
+            "Release"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Blurs",
+      "srcPath": "./feature/Blurs",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default",
+            "Release"
+          ]
+        }
+      ]
+    }
+  ]
+}
