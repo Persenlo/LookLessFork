@@ -7,7 +7,7 @@
 
 > 一个为HarmonyOS设备打造的优雅桌搭摆件应用，在设备空闲时展示精美的静态壁纸或动态图像，提升桌面的美感与趣味性。
 
-[**>> 点此在华为应用市场下载 <<**]([https://appgallery.huawei.com/app/detail?id=ai.Lookless.Liquid&channelId=SHARE&source=appshare])
+[**>> 点此在华为应用市场下载 <<**](https://appgallery.huawei.com/app/detail?id=ai.Lookless.Liquid&channelId=SHARE&source=appshare)
 
 ---
 
