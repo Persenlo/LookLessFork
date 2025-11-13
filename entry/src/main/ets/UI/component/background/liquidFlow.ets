@@ -1,8 +1,5 @@
-import { netQuality } from "@kit.NetworkBoostKit"
-import { batteryInfo, thermal } from "@kit.BasicServicesKit"
 import { NodeParam } from "../../../Class/NodeParam"
-import { CircleShape, curves } from "@kit.ArkUI"
-import { DeskCtrl } from "../../../Class/DeskCtrl"
+import { CircleShape } from "@kit.ArkUI"
 
 const TAG = "LiquidFlow"
 
@@ -92,7 +89,7 @@ export struct LiquidFlow{
       while (this.param.count > this.bs.length) {
         const b = new bool()
         b.updateE(this.param.scope)
-        this.bs.push()
+        this.bs.push(new bool())
         //console.error(`p:${this.param.count}  b:${this.bs.length}`)
       }
     }

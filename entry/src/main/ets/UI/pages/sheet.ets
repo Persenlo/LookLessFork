@@ -34,8 +34,7 @@ export struct HalfSheet{
       Component_Entry()
     }
     if (HalfSheetCtrl.title == "新建桌面"){
-      AddDesk_Entry
-      ()
+      AddDesk_Entry()
     }
     if (HalfSheetCtrl.title == "更多"){
       More_Entry()

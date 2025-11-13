@@ -60,7 +60,7 @@ export class cLog{
        logFileList.sort((a,b)=>{return Number(a) - Number(b)})
        if (logFileList.length > 5) {
          for (let index = 0; index < (logFileList.length - 5); index++) {
-           fs.unlinkSync(basePath+"/"+logFileList[index])
+           fs.unlink(basePath+"/"+logFileList[index])
          }
        }
        logFileList.forEach((str)=>{

@@ -43,7 +43,6 @@ export const ParamGenerates:([string,()=>NodeParam])[] = [
 
 
 
-
 export class NodeCtrl extends NodeController {
   public id:string
   public index:number = 0 //

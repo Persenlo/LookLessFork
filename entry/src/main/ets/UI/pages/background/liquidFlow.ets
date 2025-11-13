@@ -27,6 +27,7 @@ export struct Background_LiquidFlow{
       const p = DeskCtrl.deskCurrant.background.node.param as LiquidFlowParam
       this.param.scope = {min:p.scope.min,max:p.scope.max}
       this.param.count = p.count
+      this.param.delay = p.delay
       this.param.backColor = p.backColor
       this.param.effect = {
         radius:p.effect.radius,
@@ -128,7 +129,7 @@ export struct Background_LiquidFlow{
            value:this.param.effect.saturation,
            step:0.1,
            min:0,
-           max:10,
+           max:5,
            onchange:(value)=>{
              this.edited = true
              this.param.effect = {radius:this.param.effect.radius,saturation:value,brightness:this.param.effect.brightness,color:this.param.effect.color}
@@ -178,7 +179,7 @@ export struct Background_LiquidFlow{
       icon:$r('sys.symbol.desktop'),
       title:"应用至当前",
       action:()=>{
-        DeskCtrl.deskCurrant.background.node = this.node
+        DeskCtrl.deskCurrant.background.node = new NodeCtrl(this.param) //this.node
         DeskCtrl.deskCurrant.save()
         this.edited = false
       }

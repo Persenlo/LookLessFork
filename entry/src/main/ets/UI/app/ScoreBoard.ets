@@ -1,7 +1,7 @@
 import { AppWindow } from "./app1"
 
 import { AppCtrl } from "../../Class/AppCtrl"
-import { Home } from "score_board_entry";
+//import { Home } from "score_board_entry";
 
 @Entry
 @ComponentV2
@@ -30,7 +30,7 @@ export struct AppScoreBoard {
   @Builder
   content() {
     Column() {
-      Home()
+     // Home()
     }.padding({ top: 30 })
     .borderRadius(20)
     .clip(true)
