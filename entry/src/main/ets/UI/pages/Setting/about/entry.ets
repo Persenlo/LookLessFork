@@ -2,8 +2,8 @@ import { CustomContentDialog, promptAction } from '@kit.ArkUI'
 import { LiqD } from 'blurs/src/main/ets/Component/LiqD';
 import PathSack from '../../../../Data/PathSatck';
 import { CopyToPasteboard } from '../../../../Util/CopyToPastboard';
-import { ActionBox } from '../../../component/base/ActionBox';
-import { NavDes } from "../../../component/base/NavAnimateBaseV2";
+import { ActionBox } from '../../../components/base/ActionBox';
+import { NavDes } from "../../../components/base/NavAnimateBaseV2";
 
 @Builder
 export function Setting_AboutBuilder(){

@@ -1,14 +1,14 @@
 import { BuilderNode, NodeController, UIContext } from "@kit.ArkUI";
 import { cLog } from "../Util/cLog";
-import { CPUUsageBuilder, CPUUsageParam } from '../UI/component/common/performance/cpu'
-import { TextTimeParam, TextTimeParamBuilder } from '../UI/component/common/time'
+import { CPUUsageBuilder, CPUUsageParam } from '../UI/components/common/performance/cpu'
+import { TextTimeParam, TextTimeParamBuilder } from '../UI/components/common/time'
 import {  NodeParam, ParamInstance } from "./NodeParam";
-import { Live2DBuilder, Live2DParam } from "../UI/component/common/live2d";
-import { PowerUsageBuilder, PowerUsageParam } from "../UI/component/common/performance/power";
-import { CloseAppUsageBuilder, CloseAppUsageParam } from "../UI/component/common/closeApp";
-import { AppBuilder, AppParam } from "../UI/component/common/app";
-import { AlbumBuilder, AlbumParam } from "../UI/component/background/album";
-import { LiquidFlowBuilder, LiquidFlowParam } from "../UI/component/background/liquidFlow";
+import { Live2DBuilder, Live2DParam } from "../UI/components/common/live2d";
+import { PowerUsageBuilder, PowerUsageParam } from "../UI/components/common/performance/power";
+import { CloseAppUsageBuilder, CloseAppUsageParam } from "../UI/components/common/closeApp";
+import { AppBuilder, AppParam } from "../UI/components/common/app";
+import { AlbumBuilder, AlbumParam } from "../UI/components/background/album";
+import { LiquidFlowBuilder, LiquidFlowParam } from "../UI/components/background/liquidFlow";
 
 const TAG = "NodeCtrl"
 

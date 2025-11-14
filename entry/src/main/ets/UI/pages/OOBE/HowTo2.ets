@@ -1,6 +1,6 @@
 import PathSack from "../../../Data/PathSatck";
 import WindowUtil from "../../../Util/WindowUtil";
-import { DragCorner } from "../../component/base/DragCorner";
+import { DragCorner } from "../../components/base/DragCorner";
 import { OOBEBase, OOBEDesBase } from "./Base";
 import { promptAction } from "@kit.ArkUI";
 import { MarkdownV2 } from "@lidary/markdown";

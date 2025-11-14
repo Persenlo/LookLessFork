@@ -6,7 +6,7 @@ import { Dot } from "../../Definition/base/Point"
 import WindowUtil from "../../Util/WindowUtil"
 import { componentUtils, promptAction, window } from "@kit.ArkUI"
 import { BusinessError } from "@kit.BasicServicesKit"
-import { ForeDrag } from "../component/base/ForeDrag"
+import { ForeDrag } from "../components/base/ForeDrag"
 
 const TAG = "DragLayer"
 

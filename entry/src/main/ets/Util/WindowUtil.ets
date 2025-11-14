@@ -5,7 +5,7 @@ import Global from '../Data/Global'
 import { pointer } from '@kit.InputKit'
 import Show from '../Data/Show'
 import { cLog } from './cLog'
-import backgroundBlurModifier from '../UI/Effect/backGroundEffect'
+import backgroundBlurModifier from '../UI/effects/backGroundEffect'
 
 const TAG = "WindowUtil"
 

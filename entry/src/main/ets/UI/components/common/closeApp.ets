@@ -1,17 +1,11 @@
-import { netQuality } from "@kit.NetworkBoostKit"
-import { batteryInfo, thermal } from "@kit.BasicServicesKit"
-import { DeviceInfoUtil, PerformanceUtil } from "./performance/util/InfoUtil"
-import { bytesToMBGB } from "./performance/util/ToolsUtil"
+
 import { NodeParam } from "../../../Class/NodeParam"
-import { NodeCtrl } from "../../../Class/NodeCtrl"
-import { DeskCtrl } from "../../../Class/DeskCtrl"
 import { cLog } from "../../../Util/cLog"
 import { Personal } from "../../../Data/Personal"
-import { BlurText } from "blurs"
 import { XRelativeAlignRules } from "../../../Util/XRelativeAlignRules"
 import { XContext } from "../../../Util/XContext"
 
-const TAG = "PowerUsage"
+const TAG = "closeApp"
 
 
 @ObservedV2
@@ -34,7 +28,6 @@ export function CloseAppUsageBuilder(param: NodeParam) {
 @ComponentV2
 export struct CloseAppUsage {
   @Require @Param param: CloseAppUsageParam
-  @Local minWidth: number = 0
 
   build() {
     RelativeContainer() {
@@ -75,20 +68,4 @@ export struct CloseAppUsage {
       XContext.kill();
     })
   }
-}
-
-@Extend(Text)
-function text4slider() {
-  .fontSize(14)
-  .fontColor(Color.White)
-  .fontWeight(500)
-  .margin({ left: 10 })
-}
-
-@Extend(Slider)
-function theSlider() {
-  .width(140)
-  .blockColor('#ffffffff')
-  .trackColor('#27000000')
-  .selectedColor('#59000000')
 }

@@ -1,7 +1,7 @@
 import { curves, promptAction } from "@kit.ArkUI"
 import PathSack from "../../../Data/PathSatck"
 import Show from "../../../Data/Show"
-import backgroundBlurModifier from "../../Effect/backGroundEffect"
+import backgroundBlurModifier from "../../effects/backGroundEffect"
 import { SymStd } from "./SymStd"
 import { deviceInfo } from "@kit.BasicServicesKit"
 import { cLog } from "../../../Util/cLog"

@@ -4,9 +4,9 @@ import WindowUtil from "../../../Util/WindowUtil"
 import { AniOverlayCtrl } from "../entry"
 import { DeskCtrl } from "../../../Class/DeskCtrl"
 import { NodeCtrl } from "../../../Class/NodeCtrl"
-import { NavDes } from "../../component/base/NavAnimateBaseV2"
+import { NavDes } from "../../components/base/NavAnimateBaseV2"
 import { Personal } from "../../../Data/Personal"
-import { ConfirmBox } from "../../component/base/ConfirmBox"
+import { ConfirmBox } from "../../components/base/ConfirmBox"
 
 export interface ComponentOption{
   node:NodeCtrl|undefined

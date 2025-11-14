@@ -1,6 +1,6 @@
 import { fileIo as fs, fileUri } from '@kit.CoreFileKit';
 import { unifiedDataChannel } from "@kit.ArkData";
-import { NavDes } from "../../../../component/base/NavAnimateBaseV2";
+import { NavDes } from "../../../../components/base/NavAnimateBaseV2";
 
 @Builder
 export function Setting_LogListBuilder(){

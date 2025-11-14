@@ -1,4 +1,4 @@
-import { TextTimeParam } from "../UI/component/common/time"
+import { TextTimeParam } from "../UI/components/common/time"
 import { NodeCtrl } from "./NodeCtrl"
 import { cLog } from "../Util/cLog"
 import { componentUtils, promptAction } from "@kit.ArkUI"

@@ -1,15 +1,6 @@
-import { DeskCtrl } from "../../../Class/DeskCtrl"
-import Global from "../../../Data/Global"
-import { ImageUtil } from "../../../Util/imageUtil"
-import { ActionBox } from "../../component/base/ActionBox"
-import { fileIo as fs } from '@kit.CoreFileKit'
-import { cLog } from "../../../Util/cLog"
-import promptAction from "@ohos.promptAction"
-import { ConfirmDialog_Builder } from "../../component/base/theDiaLogs"
-import { deviceInfo } from "@kit.BasicServicesKit"
-import WindowUtil from "../../../Util/WindowUtil"
+import { ActionBox } from "../../components/base/ActionBox"
 import PathSack from "../../../Data/PathSatck"
-import { Nav } from "../../component/base/NavAnimateBaseV2"
+import { Nav } from "../../components/base/NavAnimateBaseV2"
 
 const TAG = "Component_Entry"
 

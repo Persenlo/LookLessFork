@@ -1,6 +1,6 @@
 import { Personal } from "../../../Data/Personal"
 import WindowUtil from "../../../Util/WindowUtil"
-import backgroundBlurModifier from "../../Effect/backGroundEffect"
+import backgroundBlurModifier from "../../effects/backGroundEffect"
 
 /**
  * 此类用于传递页面栈操作（PUSH，POP，REPLACE等）

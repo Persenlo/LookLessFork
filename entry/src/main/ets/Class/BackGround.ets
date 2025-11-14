@@ -2,8 +2,8 @@ import { Dot } from '../Definition/base/Point'
 import { fileIo as fs } from '@kit.CoreFileKit'
 import { JSON } from '@kit.ArkTS'
 import { NodeCtrl } from './NodeCtrl'
-import { AlbumParam } from '../UI/component/background/album'
-import { LiquidFlowParam } from '../UI/component/background/liquidFlow'
+import { AlbumParam } from '../UI/components/background/album'
+import { LiquidFlowParam } from '../UI/components/background/liquidFlow'
 
 @ObservedV2
 export class BackGround{

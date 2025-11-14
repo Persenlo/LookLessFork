@@ -1,5 +1,5 @@
 import PathSack from "../../Data/PathSatck";
-import { NavBase } from "../component/base/NavAnimateBaseV2";
+import { NavBase } from "../components/base/NavAnimateBaseV2";
 import { AddDesk_Entry } from "./addDesk/entry";
 import { Background_Entry } from "./background/entry";
 import { Component_Entry } from "./component/entry";

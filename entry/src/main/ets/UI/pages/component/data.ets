@@ -1,14 +1,14 @@
 import { NodeCtrl } from "../../../Class/NodeCtrl"
-import { NavDes } from "../../component/base/NavAnimateBaseV2"
-import { AppParam } from "../../component/common/app"
-import { CloseAppUsageParam } from "../../component/common/closeApp"
-import { CPUUsageParam } from "../../component/common/performance/cpu"
-import { PowerUsageParam } from "../../component/common/performance/power"
-import { TextTimeParam } from "../../component/common/time"
+import { NavDes } from "../../components/base/NavAnimateBaseV2"
+import { AppParam } from "../../components/common/app"
+import { CloseAppUsageParam } from "../../components/common/closeApp"
+import { CPUUsageParam } from "../../components/common/performance/cpu"
+import { PowerUsageParam } from "../../components/common/performance/power"
+import { TextTimeParam } from "../../components/common/time"
 import { ComponentOption, ComponentPreview } from "./ComponentPreview"
 import { deviceInfo } from "@kit.BasicServicesKit"
 import WindowUtil from "../../../Util/WindowUtil"
-import { Live2DParam } from "../../component/common/live2d"
+import { Live2DParam } from "../../components/common/live2d"
 
 
 @Builder

@@ -1,7 +1,7 @@
 import { Personal } from "../../../../Data/Personal"
 import { versionList, VersionType } from "../../../../Data/Versions"
-import { NavDes } from "../../../component/base/NavAnimateBaseV2"
-import backgroundBlurModifier from "../../../Effect/backGroundEffect"
+import { NavDes } from "../../../components/base/NavAnimateBaseV2"
+import backgroundBlurModifier from "../../../effects/backGroundEffect"
 
 
 @Builder

@@ -1,5 +1,5 @@
 import PathSack from "../../../../Data/PathSatck";
-import { NavDes } from "../../../component/base/NavAnimateBaseV2";
+import { NavDes } from "../../../components/base/NavAnimateBaseV2";
 
 @Builder
 export function Setting_OtherBuilder(){

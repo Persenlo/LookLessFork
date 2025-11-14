@@ -1,9 +1,9 @@
-import { DragCorner } from "../component/base/DragCorner"
+import { DragCorner } from "../components/base/DragCorner"
 import { window } from "@kit.ArkUI"
 import { AppCtrl } from "../../Class/AppCtrl"
 import { ClickType } from "@kit.MediaLibraryKit"
 import { common } from "@kit.AbilityKit"
-import { SymStd } from "../component/base/SymStd"
+import { SymStd } from "../components/base/SymStd"
 import { Personal } from "../../Data/Personal"
 
 @Entry

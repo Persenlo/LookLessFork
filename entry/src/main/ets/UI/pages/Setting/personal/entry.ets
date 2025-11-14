@@ -1,5 +1,5 @@
 import { SymbolGlyphModifier } from "@kit.ArkUI"
-import { NavBase, NavDes } from "../../../component/base/NavAnimateBaseV2"
+import { NavBase, NavDes } from "../../../components/base/NavAnimateBaseV2"
 
 @Builder
 export function Personal_EntryBuilder(){

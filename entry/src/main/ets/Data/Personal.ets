@@ -1,5 +1,5 @@
 import { curves } from "@kit.ArkUI"
-import PCBackBlur from "../UI/Effect/PCWindowBackBlur"
+import PCBackBlur from "../UI/effects/PCWindowBackBlur"
 
 @ObservedV2
 class _Personal{

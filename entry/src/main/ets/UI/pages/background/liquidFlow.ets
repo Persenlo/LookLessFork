@@ -1,11 +1,11 @@
 import { DeskCtrl } from "../../../Class/DeskCtrl"
-import { ActionBox } from "../../component/base/ActionBox"
+import { ActionBox } from "../../components/base/ActionBox"
 import WindowUtil from "../../../Util/WindowUtil"
-import { Nav, NavDes } from "../../component/base/NavAnimateBaseV2"
+import { Nav, NavDes } from "../../components/base/NavAnimateBaseV2"
 import { NodeCtrl } from "../../../Class/NodeCtrl"
-import { LiquidFlowParam, Scope } from "../../component/background/liquidFlow"
-import { CounterBox } from "../../component/base/CounterBox"
-import { SliderBox } from "../../component/base/SliderBox"
+import { LiquidFlowParam, Scope } from "../../components/background/liquidFlow"
+import { CounterBox } from "../../components/base/CounterBox"
+import { SliderBox } from "../../components/base/SliderBox"
 
 const TAG = "Background_LiquidFlow"
 
